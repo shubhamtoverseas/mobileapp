@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="onClick"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.VisaExpiryDateActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <TextView
+                android:id="@+id/txtTitle"
+                style="@style/tvTitleStyleCooperLight"
+                android:layout_width="wrap_content"
+                android:drawablePadding="@dimen/_5sdp"
+                android:paddingBottom="@dimen/_10sdp"
+                android:onClick="onClick"
+                android:text="@string/expected_salary"
+                app:drawableEndCompat="@drawable/ic_info_new" />
+
+            <include
+                android:id="@+id/layoutSalary"
+                style="@style/includeSelectionStyle"
+                layout="@layout/layout_selection" />
+
+            <TextView
+                android:id="@+id/tvErrorSalary"
+                style="@style/tvErrorStyle"
+                android:text="@string/please_select_expected_salary"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/salary_range_layout"
+                layout="@layout/dialog_sub_salary_offering"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <include
+            android:id="@+id/layoutNext"
+            layout="@layout/layout_button_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

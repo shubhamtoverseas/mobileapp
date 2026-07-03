@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="item"
+            type="ai.maidmatch.models.InterviewDetailResponse" />
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+        <import type="android.view.View" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginEnd="8dp"
+            android:fontFamily="@font/cooper_medium"
+            android:gravity="center"
+            android:singleLine="true"
+
+            android:text=""
+            android:textColor="@color/black"
+            android:textSize="@dimen/_17sdp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+
+
+            android:layout_marginStart="@dimen/_24sdp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:layout_marginEnd="@dimen/_24sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="center"
+
+
+            android:text="@string/your_reschedule_request_message"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+
+        <RelativeLayout
+            android:id="@+id/rlProfile"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_70sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvMessage">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                app:civ_border_color="@color/_F2F2F2"
+                app:civ_border_width="@dimen/_1sdp" />
+
+            <de.hdodenhof.circleimageview.CircleImageView
+
+                url="@{item.showSkillImage()}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="@dimen/dimen_1dp"
+                android:layout_marginTop="@dimen/dimen_1dp"
+                android:layout_marginEnd="@dimen/dimen_1dp"
+                android:src="@drawable/ic_placeholder_profile"
+                android:layout_marginBottom="@dimen/dimen_1dp"
+                app:civ_border_color="@color/white"
+                app:civ_border_width="@dimen/dimen_4dp" />
+        </RelativeLayout>
+        <TextView
+            android:id="@+id/file_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:ellipsize="end"
+            android:fontFamily="@font/cooper_medium"
+            android:lineSpacingExtra="@dimen/_2sdp"
+            android:text="@{item.head_line}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_18sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/rlProfile"
+            app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
+        <TextView
+            android:id="@+id/txtLastMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="start"
+            android:text="@{item.showEmployerNationality(context)}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/rlProfile"
+            app:layout_constraintTop_toBottomOf="@id/file_title" />
+        <TextView
+            android:id="@+id/txtAddress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@{item.showEmployerDistrict()}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/rlProfile"
+            app:layout_constraintTop_toBottomOf="@id/txtLastMessage" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/btnJObDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|center"
+            android:ellipsize="start"
+            android:fontFamily="@font/mabry_pro_bold"
+            android:gravity="top|start"
+            android:singleLine="true"
+            android:text="@string/see_job_details"
+            android:onClick="onClick"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:textColor="@color/_009AFA"
+            app:layout_constraintStart_toEndOf="@+id/rlProfile"
+            app:layout_constraintTop_toBottomOf="@id/txtAddress"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="normal" />
+
+
+        <View
+            android:id="@+id/view"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_5sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:background="@drawable/dashed_line"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnJObDetails" />
+
+        <ImageView
+            android:id="@+id/ivCalendar"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_17sdp"
+            android:src="@drawable/ic_interview_icon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/view" />
+
+        <TextView
+            android:id="@+id/datetxt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:ellipsize="end"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@string/date_and_time"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivCalendar"
+            app:layout_constraintTop_toBottomOf="@+id/view" />
+
+        <TextView
+            android:id="@+id/date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@{item.showDate()}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivCalendar"
+            app:layout_constraintTop_toBottomOf="@id/datetxt" />
+
+        <ImageView
+            android:id="@+id/ivLocation"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_17sdp"
+            android:src="@{item.interviewType == 1 ? @drawable/ic_video_interview : @drawable/ic_location_interview}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/date" />
+
+        <TextView
+            android:id="@+id/txtLocation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:ellipsize="end"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@string/location"
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintStart_toEndOf="@+id/ivLocation"
+            app:layout_constraintTop_toBottomOf="@+id/date" />
+
+        <ImageView
+            android:id="@+id/ivedit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:onClick="onClick"
+            android:src="@drawable/ic_edit_color"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/date" />
+
+        <TextView
+            android:id="@+id/txtAddressLocation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:ellipsize="end"
+            android:fontFamily="@font/mabry_pro"
+            android:lineSpacingExtra="@dimen/_5sdp"
+            android:text="@{item.showInterviewAddress(context)}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintEnd_toStartOf="@+id/ivedit"
+            app:layout_constraintStart_toEndOf="@+id/ivLocation"
+            app:layout_constraintTop_toBottomOf="@+id/txtLocation" />
+
+        <TextView
+            android:id="@+id/directionsLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:ellipsize="end"
+            android:fontFamily="@font/mabry_pro_bold"
+            android:onClick="onClick"
+            android:text="@{item.showDirectionText(context)}"
+            android:textColor="@color/_009AFA"
+            android:textSize="@dimen/_12sdp"
+            android:visibility="@{item.showDirections().empty?View.GONE:View.VISIBLE}"
+            app:layout_constraintEnd_toStartOf="@+id/ivedit"
+            app:layout_constraintStart_toEndOf="@+id/ivLocation"
+            app:layout_constraintTop_toBottomOf="@+id/txtAddressLocation" />
+
+
+        <ImageView
+            android:id="@+id/ivAgency"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_17sdp"
+            android:src="@drawable/ic_helper_role_select"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/directionsLayout" />
+
+        <TextView
+            android:id="@+id/agency_title_txt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:ellipsize="end"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@string/agency"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivAgency"
+            app:layout_constraintTop_toBottomOf="@+id/directionsLayout" />
+
+        <TextView
+            android:id="@+id/agency_name_txt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@{item.showAgencyName(context)}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivCalendar"
+            app:layout_constraintTop_toBottomOf="@id/agency_title_txt" />
+        <TextView
+            android:id="@+id/agency_license_txt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@{item.agencyDetails.agency_license}"
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivCalendar"
+            app:layout_constraintTop_toBottomOf="@id/agency_name_txt" />
+
+        <ImageView
+            android:id="@+id/ivAccountManager"
+            android:layout_width="@dimen/_27sdp"
+            android:layout_height="@dimen/_27sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_17sdp"
+            android:src="@drawable/ic_customer_care"
+            android:visibility="visible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/agency_license_txt" />
+
+        <TextView
+            android:id="@+id/account_manager_title_txt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:ellipsize="end"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@string/account_manager"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_12sdp"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivAccountManager"
+            app:layout_constraintTop_toBottomOf="@+id/agency_license_txt" />
+
+        <TextView
+            android:id="@+id/account_manager_name_txt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@{item.showAccountManagerName()}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_13sdp"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivAccountManager"
+            app:layout_constraintTop_toBottomOf="@id/account_manager_title_txt" />
+
+        <TextView
+            android:id="@+id/account_manager_id_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/mabry_pro"
+            android:text='@{item.showJobRefId()}'
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_10sdp"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivAccountManager"
+            app:layout_constraintTop_toBottomOf="@id/account_manager_name_txt" />
+
+        <ImageView
+            android:id="@+id/ivtick"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/ic_check_green"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/account_manager_id_text" />
+
+        <TextView
+            android:id="@+id/txtOffer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@string/what_we_offer"
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintStart_toEndOf="@+id/ivtick"
+            app:layout_constraintTop_toBottomOf="@+id/account_manager_id_text" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:clipToPadding="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivtick"
+            app:layout_constraintTop_toBottomOf="@+id/txtOffer" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/llInputBoxSmallStyle"
+    android:layout_width="wrap_content">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cv"
+        style="@style/cvInputBoxSmallStyle">
+
+        <EditText
+            android:id="@+id/et"
+            style="@style/etInputBoxSmallStyle"
+            android:maxLength="5" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/tv"
+        style="@style/tvInputBoxSmallStyle"
+        android:textColor="@color/black"
+        android:lineSpacingExtra="@dimen/_5sdp" />
+
+</LinearLayout>

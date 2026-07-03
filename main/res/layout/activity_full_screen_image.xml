@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+
+    <data>
+
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.WorkerProfileDetailResponse" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/constraint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:onClick="@{(v)->clickListener.onClick(v)}">
+
+        <FrameLayout
+            android:id="@+id/blurView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+    <!--        <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/ivProfile"
+                android:layout_width="@dimen/dimen_250dp"
+                android:layout_height="@dimen/dimen_250dp"
+                android:src="@drawable/ic_placeholder_profile"
+                app:civ_border_color="@color/white"
+                app:civ_border_width="@dimen/dimen_4dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                placeholder="@{@drawable/ic_placeholder_profile}"
+                url="@{item.image}"
+                tools:ignore="ChildInNonViewGroup" />
+-->
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

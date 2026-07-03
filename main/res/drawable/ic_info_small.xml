@@ -1,0 +1,9 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:width="@dimen/_16sdp"
+        android:height="@dimen/_16sdp"
+        android:gravity="center"
+        android:drawable="@drawable/ic_info_new"/>
+
+</layer-list>

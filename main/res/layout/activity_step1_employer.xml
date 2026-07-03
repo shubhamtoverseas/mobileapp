@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.activities.Step4Activity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/layoutSeeking"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:text="@string/i_am_seeking" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_100sdp"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginTop="@dimen/margin_top_content_inner"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:background="@drawable/drawable_edit_text_grey"
+                    android:baselineAligned="false"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <RelativeLayout
+                        android:id="@+id/helperLayout"
+                        android:layout_width="@dimen/_150sdp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/drawable_edit_text_bg"
+                        android:onClick="onClick"
+                        android:orientation="vertical"
+                        android:padding="@dimen/_3sdp">
+
+                        <ImageView
+                            android:id="@+id/imvHelper"
+                            android:layout_width="@dimen/_40sdp"
+                            android:layout_height="@dimen/_40sdp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/_15sdp"
+                            android:background="@drawable/ic_helper_role_select"
+                            android:importantForAccessibility="no" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtHelper"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:layout_centerHorizontal="true"
+                            android:layout_gravity="bottom|center"
+                            android:layout_marginBottom="@dimen/_14sdp"
+                            android:fontFamily="@font/mabry_pro"
+                            android:gravity="bottom"
+                            android:letterSpacing="0.01"
+                            android:singleLine="true"
+                            android:text="@string/helper"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="normal" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/driverlayout"
+                        android:layout_width="@dimen/_150sdp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:onClick="onClick"
+                        android:orientation="vertical"
+                        android:padding="@dimen/_5sdp">
+
+                        <ImageView
+                            android:id="@+id/imvDriver"
+                            android:layout_width="@dimen/_40sdp"
+                            android:layout_height="@dimen/_40sdp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/_15sdp"
+                            android:background="@drawable/ic_driver_unselect_new"
+                            android:importantForAccessibility="no" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtDriver"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:layout_centerHorizontal="true"
+                            android:layout_gravity="bottom|center"
+                            android:layout_marginBottom="@dimen/_14sdp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/mabry_pro"
+                            android:gravity="center_horizontal"
+                            android:letterSpacing="0.01"
+                            android:singleLine="true"
+                            android:text="@string/driver"
+                            android:textColor="@color/_898989"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="normal" />
+                    </RelativeLayout>
+                </LinearLayout>
+
+
+                <TextView
+                    android:id="@+id/txtSpeak"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:text="@string/should_speak" />
+
+                <include
+                    android:id="@+id/layoutSpeak"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorSpeak"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_select_should_speak" />
+
+                <TextView
+                    android:id="@+id/txtNationality"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:text="@string/helpers_nationality" />
+
+                <include
+                    android:id="@+id/layoutNationality"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorNationality"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_select_helpers_nationality" />
+
+                <TextView
+                    android:id="@+id/txtLocation"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:text="@string/helpers_current_location" />
+
+                <include
+                    android:id="@+id/layoutLocation"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorLocation"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_select_current_location" />
+
+
+                <TextView
+                    android:id="@+id/layoutExperience"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:text="@string/overseas_experience" />
+
+
+                <LinearLayout
+                    android:layout_width="@dimen/_180sdp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginTop="@dimen/margin_top_content_inner"
+                    android:layout_marginEnd="@dimen/_1sdp"
+                    android:background="@drawable/drawable_edittext_gray_round"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <TextView
+                        android:id="@+id/tvExperienceYes"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:background="@drawable/drawable_edit_text_bg_round"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="center"
+                        android:letterSpacing="0.01"
+                        android:onClick="onClick"
+                        android:padding="@dimen/dimen_7dp"
+                        android:text="@string/yes"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp" />
+
+                    <TextView
+                        android:id="@+id/tvExperienceNo"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="center"
+                        android:letterSpacing="0.01"
+                        android:onClick="onClick"
+                        android:padding="@dimen/_8sdp"
+                        android:text="@string/no"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_14sdp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtContract"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:text="@string/contract_status" />
+
+                <include
+                    android:id="@+id/layoutContract"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorContract"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_select_contract_status" />
+
+                <include
+                    android:id="@+id/layoutNext"
+                    layout="@layout/layout_button_next"
+
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rlFlexibleDate" />
+
+            </LinearLayout>
+        </ScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,18 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:id="@+id/txtCount"
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:layout_gravity="top|center_horizontal"
+        android:background="@drawable/ic_round_light_green"
+        android:fontFamily="@font/mabry_pro"
+        android:gravity="center"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:padding="@dimen/_1sdp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_9sdp"
+        android:visibility="gone" />
+</merge>

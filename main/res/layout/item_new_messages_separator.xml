@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/_8sdp">
+
+
+    <TextView
+        android:id="@+id/tvNewMsg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+           android:gravity="center"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_new_messages_separator"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:textColor="@color/_3B566E"
+        android:textSize="@dimen/_12sdp"
+
+        android:fontFamily="@font/mabry_pro_medium"
+       />
+
+
+</LinearLayout>

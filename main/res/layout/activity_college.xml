@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.activities.CollegeActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <TextView
+                android:id="@+id/textView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_25sdp"
+                android:fontFamily="@font/cooper_light"
+                android:text="@string/college_university_name"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_16sdp"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+            <EditText
+                android:id="@+id/edtCollege"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/box_height"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/drawable_edittext_gray_round"
+                android:fontFamily="@font/mabry_pro"
+                android:hint="@string/type_school_name"
+                android:inputType="text"
+                android:maxLength="60"
+                android:maxLines="1"
+                android:paddingStart="@dimen/_15sdp"
+                android:paddingEnd="@dimen/_15sdp"
+                android:textColorHint="@color/_898989"
+                android:singleLine="true"
+                android:textSize="@dimen/_14sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+ <!--           <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtErrorCollege"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="start"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:paddingStart="@dimen/_8sdp"
+                android:text="@string/please_enter_college_name"
+                android:textColor="@color/red"
+                android:textSize="@dimen/_12sdp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnNext" />-->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_25sdp"
+                android:fontFamily="@font/cooper_light"
+                android:text="@string/what_you_study"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_16sdp"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+            <EditText
+                android:id="@+id/edtStudy"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/box_height"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/drawable_edittext_gray_round"
+                android:fontFamily="@font/mabry_pro"
+                android:hint="@string/example"
+                android:inputType="text"
+                android:maxLength="30"
+                android:maxLines="1"
+                android:paddingStart="@dimen/_15sdp"
+                android:paddingEnd="@dimen/_15sdp"
+                android:singleLine="true"
+                android:textSize="@dimen/_14sdp"
+                android:textColorHint="@color/_898989"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textView" />
+        </LinearLayout>
+        <include
+            layout="@layout/layout_button_next"
+            android:id="@+id/layoutNext"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+<!--        <TextView
+            android:id="@+id/btnContinue"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_46sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:background="@drawable/drawable_button_bg"
+            android:gravity="center"
+            android:fontFamily="@font/cooper_medium"
+            android:lineSpacingExtra="6.5sp"
+            android:onClick="onClick"
+            android:stateListAnimator="@null"
+            android:text="@string/_continue"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_16sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtErrorNext"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="start"
+            android:paddingStart="@dimen/_8sdp"
+            android:text="@string/please_fill_all_required_fields"
+            android:textColor="@color/red"
+            android:textSize="@dimen/_8sdp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnContinue" />-->
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "status": 200,
+  "token": null,
+  "message": "OK",
+  "data": [
+    {
+      "id": 1,
+      "name": "Cooking",
+      "description": "Prepare daily meals",
+      "job_id": 10,
+      "image": "https://mobileapi.maidmatch.ai/img/cooking.png",
+      "code": "COOK"
+    }
+  ]
+}

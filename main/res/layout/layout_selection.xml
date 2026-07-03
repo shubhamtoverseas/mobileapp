@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/linear_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+
+    <RelativeLayout
+        android:id="@+id/rlSelection"
+        style="@style/rvSelectionStyle">
+
+        <TextView
+            android:id="@+id/tvSelection"
+            style="@style/tvSelectionStyle" />
+
+        <ImageView
+            android:id="@+id/ivArrow"
+            style="@style/ivArrowSelectionStyle" />
+    </RelativeLayout>
+
+
+</LinearLayout>

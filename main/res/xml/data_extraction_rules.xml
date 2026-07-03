@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Backup is disabled outright via android:allowBackup="false", so these rules are inert today.
+   They are kept as defense-in-depth: if backup is ever re-enabled, auth tokens and PII must still
+   never leave the device. The encrypted blobs live in DataStore (files/datastore) and shared prefs;
+   their Keystore key is device-bound and not backed up (AN-1), so a restored copy would be useless
+   anyway, but we exclude them explicitly. See:
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="datastore" />
+        <exclude domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="datastore" />
+        <exclude domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

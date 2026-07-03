@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.InterviewSlotResponse" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card1"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_44sdp"
+        android:layout_marginStart="@dimen/dimen_6dp"
+        android:layout_marginEnd="@dimen/dimen_6dp"
+        android:layout_marginBottom="@dimen/dimen_12dp"
+        app:cardElevation="0dp"
+        android:onClick="@{(view) -> itemClickListener.onItemClick(view, item)}"
+        app:cardBackgroundColor="@{item.count == 1 ? @color/_FFE9C8 : item.disableTime() ? @color/_EAEAEA : item.select ? @color/white : @color/_FFE9C8}"
+        app:cardCornerRadius="@dimen/_25sdp"
+        android:clickable="@{!item.disableTime()}"
+        app:rippleColor="@android:color/transparent"
+        app:strokeColor="@{item.select ? @color/_009AFA : item.count == 0 ? @color/_EAEAEA : @color/_FBBF2A}"
+        app:strokeWidth="@dimen/_1sdp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layout_marginStart="@dimen/dimen_5dp"
+            android:layout_marginEnd="@dimen/dimen_5dp"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:paddingTop="@dimen/_8sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="@{item.label}"
+            android:textColor="@{item.select ? @color/black : item.count ==0  ? @color/_3B566E:@color/_898989}"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="normal" />
+
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

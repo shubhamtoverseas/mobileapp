@@ -1,0 +1,1118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/shimmer_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible"
+            app:shimmer_duration="800">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <include layout="@layout/activity_edit_job_shimmer" />
+
+            </LinearLayout>
+        </com.facebook.shimmer.ShimmerFrameLayout>
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginEnd="@dimen/left_right_margin"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/tvTitleMainEditJobStyle"
+                    android:textColor="@color/black"
+                    android:text="@string/requirements" />
+
+                <RelativeLayout
+                    android:id="@+id/role_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleRole"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/role" />
+
+                            <View
+                                android:id="@+id/viewErrorRole"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleRole"
+                               android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtRoleValue"
+                            style="@style/tvDescriptionEditJobStyle"
+                          />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        />
+
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/expected_st_date_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleExpactDate"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/expected_start_date_" />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            >
+
+                            <TextView
+                                android:id="@+id/txtExpectedDate"
+                                style="@style/tvDescriptionEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                              />
+
+                            <View
+                                android:id="@+id/viewErrorDate"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:layout_toEndOf="@+id/txtExpectedDate"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/start_date_error"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/_d72b27"
+                                android:textSize="@dimen/_12sdp"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:fontFamily="@font/mabry_pro"
+                               android:layout_below="@+id/txtExpectedDate"
+                                android:visibility="gone"
+                                android:text="@string/start_date_cannot_be_in_the_past"
+                                app:drawableStartCompat="@drawable/error_outline" />
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View
+                    android:id="@+id/flexible_st_dt_sep"
+                    style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+                <RelativeLayout
+                    android:id="@+id/flexible_rel_lay"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleFlexiDate"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/how_flexible_start_date" />
+
+                            <View
+                                android:id="@+id/viewErrorFlexiDate"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleFlexiDate"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtFlexibleDate"
+                            style="@style/tvDescriptionEditJobStyle"
+                          />
+                    </LinearLayout>
+
+                        <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View
+                    android:id="@+id/flexible_layout_sep"
+                    style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/lang_speak_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleSpeak"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/should_speak" />
+
+                            <View
+                                android:id="@+id/viewErrorSpeak"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleSpeak"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtShouldSpeak"
+                            style="@style/tvDescriptionEditJobStyle"
+                            />
+                    </LinearLayout>
+
+                        <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/nationality_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleNationality"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/helper_nationality_" />
+
+                            <View
+                                android:id="@+id/viewErrorNationality"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleNationality"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtNationality"
+                            style="@style/tvDescriptionEditJobStyle"
+                          />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                      />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/worker_cur_loc_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleLocation"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/worker_current_location" />
+
+                            <View
+                                android:id="@+id/viewErrorLocation"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleLocation"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtCurrentLocation"
+                            style="@style/tvDescriptionEditJobStyle"
+                           />
+                    </LinearLayout>
+
+                        <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/overseas_exp_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleOverseas"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/overseas_experience_" />
+
+                            <View
+                                android:id="@+id/viewErrorOverseas"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleOverseas"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtOverseas"
+                            style="@style/tvDescriptionEditJobStyle"
+                           />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/contract_status_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleContract"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/contract_status" />
+
+                            <View
+                                android:id="@+id/viewErrorContract"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleContract"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtContactStatus"
+                            style="@style/tvDescriptionEditJobStyle"
+                           />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"/>
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/main_duties_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleDuty"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/main_duties" />
+
+                            <View
+                                android:id="@+id/viewErrorDuty"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleDuty"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtMainDuties"
+                            style="@style/tvDescriptionEditJobStyle"
+                            />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/cooking_layout"
+                    style="@style/rlEditJobStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleCooking"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/cooking" />
+
+                            <View
+                                android:id="@+id/viewErrorCooking"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleCooking"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtCooking"
+                            style="@style/tvDescriptionEditJobStyle" />
+                    </LinearLayout>
+
+                         <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View
+                    android:id="@+id/viewdashCooking"
+                    style="@style/line_dashed_edit_job_style"
+                    android:visibility="gone" />
+
+                <RelativeLayout
+                    android:id="@+id/other_resp_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleResponsblity"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/other_responsibility" />
+
+                            <View
+                                android:id="@+id/viewErrorResponsblity"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleResponsblity"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtOtherDuty"
+                            style="@style/tvDescriptionEditJobStyle"
+                           />
+                    </LinearLayout>
+
+                      <ImageView
+                        style="@style/ivArrowDownEditJobStyle"/>
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/special_course_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleSpecialCourse"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/special_course" />
+
+                            <View
+                                android:id="@+id/viewErrorSpecialCourse"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleSpecialCourse"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtCourse"
+                            style="@style/tvDescriptionEditJobStyle"
+                          />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        />
+                </RelativeLayout>
+
+                <!--================================================================-->
+
+                <TextView
+                    style="@style/tvTitleMainEditJobStyle"
+                    android:textColor="@color/black"
+                    android:text="@string/employer_family_Details" />
+
+                <RelativeLayout
+                    android:id="@+id/emp_nationality_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleEmpNationality"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/employer_nationality" />
+
+                            <View
+                                android:id="@+id/viewErrorEmpNationality"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleEmpNationality"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtEmpNationality"
+                            style="@style/tvDescriptionEditJobStyle" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle" />
+                </RelativeLayout>
+
+                <!--================================================================-->
+
+                <!--================================================================-->
+
+                <View
+                    android:id="@+id/viewPets"
+                    style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/district_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleDistrict"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/district" />
+
+                            <View
+                                android:id="@+id/viewErrorDistrict"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleDistrict"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtDistrict"
+                            style="@style/tvDescriptionEditJobStyle"
+                            />
+                    </LinearLayout>
+
+                        <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View
+                    android:id="@+id/district_view_dash"
+                    style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/house_size_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleHouseSize"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/size_flat_house" />
+
+                            <View
+                                android:id="@+id/viewErrorHouseSize"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleHouseSize"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtHouseSize"
+                            style="@style/tvDescriptionEditJobStyle"
+                            />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job" />
+                </RelativeLayout>
+
+                <!--================================================================-->
+
+                <TextView
+                    style="@style/tvTitleMainEditJobStyle"
+                    android:textColor="@color/black"
+                    android:text="@string/additional_info" />
+
+                <RelativeLayout
+                    android:id="@+id/min_education_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleMinEducation"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/minumum_education" />
+
+                            <View
+                                android:id="@+id/viewErrorMinEducation"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleMinEducation"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtMinEducation"
+                            style="@style/tvDescriptionEditJobStyle" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/helper_accod_layout"
+                    style="@style/rlEditJobStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleAccommodation"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/helper_s_accommodation" />
+
+                            <View
+                                android:id="@+id/viewErrorAccommodation"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleAccommodation"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtAccommodation"
+                            style="@style/tvDescriptionEditJobStyle" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                      />
+                </RelativeLayout>
+
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+
+                <RelativeLayout
+                    android:id="@+id/co_worker_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleCoworker"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/will_your_helper_have_a_co_worker" />
+
+                            <View
+                                android:id="@+id/viewErrorCoworker"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleCoworker"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtCoworker"
+                            style="@style/tvDescriptionEditJobStyle"
+                         />
+                    </LinearLayout>
+
+                         <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+                <RelativeLayout
+                    android:id="@+id/day_off_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleDayOff"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/day_off" />
+
+                            <View
+                                android:id="@+id/viewErrorDayOff"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleDayOff"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtDayOff"
+                            style="@style/tvDescriptionEditJobStyle"
+                           />
+                    </LinearLayout>
+
+                         <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/expected_sal_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleSalary"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/expected_salary__Maximum" />
+
+                            <View
+                                android:id="@+id/viewErrorSalary"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleSalary"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtSalary"
+                            style="@style/tvDescriptionEditJobStyle"
+                          />
+                    </LinearLayout>
+
+                         <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        android:contentDescription="@string/edit_job"
+                       />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/offer_high_sal_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleRightCandidate"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/offer_higher_salary_for_the_right_candidate_" />
+
+                            <View
+                                android:id="@+id/viewErrorRightCandidate"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleRightCandidate"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtRightCandidate"
+                            style="@style/tvDescriptionEditJobStyle"
+                          />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/offer_perf_bonus_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleBonus"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/offer_performance_bonus" />
+
+                            <View
+                                android:id="@+id/viewErrorBonus"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf ="@+id/txtTitleBonus"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtBonus"
+                            style="@style/tvDescriptionEditJobStyle"
+                            />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle"
+                        />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_edit_job_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/anything_layout"
+                    style="@style/rlEditJobStyle"
+                    android:onClick="onClick">
+
+                    <LinearLayout style="@style/llEditJobStyle">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/txtTitleAnything"
+                                style="@style/tvTitleEditJobStyle"
+                                android:layout_width="wrap_content"
+                                android:text="@string/anything_that_you_would_like_us_to_know" />
+
+                            <View
+                                android:id="@+id/viewErrorAnything"
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_toEndOf="@+id/txtTitleAnything"
+                                android:background="@drawable/ic_info_red"
+                                android:visibility="gone" />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/txtAnything"
+                            style="@style/tvDescriptionEditJobStyle"
+                            android:lineSpacingExtra="@dimen/_5sdp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownEditJobStyle" />
+                </RelativeLayout>
+
+                <!--================================================================-->
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_85sdp" />
+            </LinearLayout>
+
+        </ScrollView>
+    </LinearLayout>
+    </LinearLayout>
+</layout>

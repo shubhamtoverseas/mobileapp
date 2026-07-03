@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:layout_constraintBottom_toTopOf="@+id/layoutNext"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textView"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:text="@string/surname"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etSurname"
+                    style="@style/editTextStyle"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+
+                    />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorSurname"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_enter_surname" />
+
+                <TextView
+                    style="@style/tvTitleStyleCooperLight"
+                    android:text="@string/given_name" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etGivenName"
+                    style="@style/editTextStyle"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+
+                    />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorGivenName"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_enter_given_name" />
+
+                <TextView
+                    android:id="@+id/txtNationality"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:text="@string/your_nationality" />
+
+                <include
+                    android:id="@+id/layoutNationality"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorNationality"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_select_your_nationality" />
+
+                <TextView
+                    android:id="@+id/txtLocation"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:text="@string/location"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/layoutLocation"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection"
+                    android:visibility="gone" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorLocation"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_select_your_location" />
+
+                <TextView
+                    android:id="@+id/txtDistrict"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:text="@string/district" />
+
+                <include
+                    android:id="@+id/layoutDistrict"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorDistrict"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_select_district" />
+
+                <TextView
+                    style="@style/tvTitleStyleCooperLight"
+                    android:text="@string/size_flat_house" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_22sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardExp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/_3sdp"
+                        style="@style/cvInputBoxSmallStyle"
+                        android:outlineSpotShadowColor="@color/dark_shadow_color"
+                        app:cardCornerRadius="@dimen/_100sdp"
+                        app:cardElevation="@dimen/_2sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <EditText
+                            android:id="@+id/edtSize"
+                            android:layout_width="@dimen/_120sdp"
+                            android:layout_height="@dimen/_44sdp"
+                            android:layout_gravity="center_horizontal"
+                            android:autofillHints=""
+                            android:background="@null"
+                            android:includeFontPadding="false"
+                            android:digits="0123456789"
+                            android:elevation="@dimen/_5sdp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/mabry_pro"
+                            android:gravity="center|start"
+                            android:inputType="number"
+                            android:maxLength="5"
+                            android:maxLines="1"
+                            android:padding="@dimen/_10sdp"
+                            android:paddingStart="@dimen/_15sdp"
+                            android:paddingEnd="@dimen/_2sdp"
+                            android:singleLine="true"
+                            android:textColor="@color/black"
+                            android:textColorHint="@color/_898989"
+                            android:textSize="@dimen/_14sdp" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginEnd="@dimen/dimen_8dp"
+                        android:fontFamily="@font/mabry_pro"
+                        android:lineSpacingExtra="@dimen/_5sdp"
+                        android:text="@string/estimated_square_feet"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/cardExp"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorFlatSize"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_enter_size_of_flat__"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clFlatSize" />
+
+                <TextView
+                    android:id="@+id/txtHelpersAccomodation"
+                    style="@style/tvTitleStyleCooperLight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/helper_s_accommodation" />
+
+                <include
+                    android:id="@+id/layoutHelpersAccomodation"
+                    style="@style/includeSelectionStyle"
+                    layout="@layout/layout_selection" />
+                <TextView
+                    android:id="@+id/tvErrorHelpersAccomodation"
+                    style="@style/tvErrorStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/please_select_helper_s_accommodation" />
+
+
+            </LinearLayout>
+        </ScrollView>
+        <include
+            android:id="@+id/layoutNext"
+            layout="@layout/layout_button_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

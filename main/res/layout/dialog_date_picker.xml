@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:id="@+id/relativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/_baffffff"
+        android:minWidth="10000dp"
+        android:minHeight="10000dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/shadow_rectangle_dialog">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/white_background_dialog">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvAlertTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/cooper_medium"
+                    android:gravity="center"
+                    android:text="@string/select_date"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="gone"
+                    app:fontFamily="@font/cooper_light"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/imvCross"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:padding="@dimen/_3sdp"
+                    android:src="@drawable/ic_cross_round"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="#FFE4B2"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="@+id/date_picker1"
+                    app:layout_constraintTop_toTopOf="@+id/date_picker1" />
+
+                <DatePicker
+                    android:id="@+id/date_picker1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:calendarTextColor="@color/black"
+                    android:calendarViewShown="false"
+                    android:datePickerMode="spinner"
+                    android:divider="#FFE4B2"
+                    android:dividerPadding="0dp"
+                    android:firstDayOfWeek="1"
+                    android:gravity="center"
+                    android:shadowColor="@color/black"
+                    android:showDividers="middle"
+                    android:textColor="@color/black"
+                    android:layout_margin="0dp"
+                    android:theme="@style/DefaultNumberPickerTheme"
+                    app:flow_wrapMode="chain2"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imvCross" />
+                <LinearLayout
+                    android:id="@+id/llBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="@dimen/_15sdp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/date_picker1">
+
+                    <TextView
+                        android:id="@+id/btnNo"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_44sdp"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:background="@drawable/drawable_edittext_blue_round"
+                        android:fontFamily="@font/cooper_medium"
+                        android:gravity="center"
+                        android:letterSpacing="0.03"
+                        android:onClick="onClick"
+                        android:text="@string/clear"
+                        android:textAllCaps="false"
+                        android:textColor="#1976D2"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintVertical_bias="0.176" />
+
+                    <TextView
+                        android:id="@+id/btnDone"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_44sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_weight="1"
+                        android:background="@drawable/button_go_bg"
+                        android:fontFamily="@font/cooper_medium"
+                        android:gravity="center"
+                        android:letterSpacing="0.03"
+                        android:onClick="onClick"
+                        android:text="@string/confirm"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintVertical_bias="0.176" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtErrorDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:text="@string/please_select_future_date"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/llBtn" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</layout>

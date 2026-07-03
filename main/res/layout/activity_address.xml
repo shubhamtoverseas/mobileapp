@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.main.activities.AddressActivity">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/toolBar"
+                layout="@layout/layout_toolbar_grey" />
+
+            <TextView
+                android:id="@+id/residentialAddressTextView"
+                style="@style/tvTitleStyleCooperLight"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_32sdp"
+                android:fontFamily="@font/cooper_light"
+                android:lineSpacingExtra="@dimen/_5sdp"
+                android:text="@string/residential_address"
+                android:textSize="@dimen/_18sdp"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/left_right_margin">
+
+                <LinearLayout
+                    android:id="@+id/cardview"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_margin="@dimen/card_elevation_small"
+
+                    android:elevation="@dimen/card_elevation"
+
+                    app:cardCornerRadius="@dimen/_100sdp"
+                    app:cardElevation="@dimen/card_elevation"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="H,316:160"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:rippleColor="@android:color/transparent"
+                    app:strokeColor="@color/border_color"
+                    app:strokeWidth="@dimen/_1sdp">
+
+                    <EditText
+                        android:id="@+id/residentialAddress"
+                        android:layout_height="@dimen/_60sdp"
+                        style="@style/editTextAddressStyle" />
+                </LinearLayout>
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtErrorMore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:text="@string/please_enter_address"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="gone"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cardview" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/add_another_resd_address_txt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:onClick="onClick"
+                android:textColor="@color/_009AFA"
+                android:fontFamily="@font/mabry_pro_medium"
+                android:textSize="@dimen/_12sdp"
+                android:text="@string/add_another_residential_address" />
+
+            <TextView
+                android:id="@+id/residential_address_2_txt_view"
+                style="@style/tvTitleStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="@dimen/_5sdp"
+                android:visibility="gone"
+                android:text="@string/residential_address_2"
+                android:textSize="@dimen/_18sdp"
+                android:onClick="onClick"
+                android:fontFamily="@font/cooper_light"
+                app:drawableEndCompat="@drawable/delete"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraint_layout_residential_address_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/left_right_margin">
+
+                <LinearLayout
+                    android:id="@+id/cardview2"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_margin="@dimen/card_elevation_small"
+                    android:elevation="@dimen/card_elevation"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="H,316:160"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:rippleColor="@android:color/transparent">
+
+                    <EditText
+                        android:id="@+id/residentialAddress2"
+                        android:layout_height="@dimen/_60sdp"
+                        style="@style/editTextAddressStyle"
+                      />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtErrorMore2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:text="@string/please_enter_address"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cardview2" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+                <TextView
+                    android:id="@+id/correspondanceAddressTxt"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/cooper_light"
+                    android:lineSpacingExtra="@dimen/_5sdp"
+                    android:text="@string/correspondence_address_if_different_from_residential_address"
+                    android:textSize="@dimen/_18sdp" />
+
+                <TextView
+                    android:id="@+id/subText1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:fontFamily="@font/cooper_light"
+                    android:lineSpacingExtra="@dimen/_5sdp"
+                    android:text="@string/if_different_from_residential_address"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+            </LinearLayout>
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/left_right_margin">
+
+                <LinearLayout
+                    android:id="@+id/cardview_cors_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_margin="@dimen/card_elevation_small"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="H,316:160"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:rippleColor="@android:color/transparent">
+
+                    <EditText
+                        android:id="@+id/correspondanceAddress"
+                        android:layout_height="@dimen/_60sdp"
+                        style="@style/editTextAddressStyle"/>
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtCorsAddressErrorMore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:fontFamily="@font/cooper_light"
+                    android:gravity="start"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:text="@string/please_enter_address"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cardview_cors_address" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/add_another_correspondance_address_txt_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="@string/add_another_correspondence_address"
+                android:onClick="onClick"
+                android:textColor="@color/_009AFA"
+                android:fontFamily="@font/mabry_pro_medium"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/constraintLayout" />
+
+            <LinearLayout
+
+                android:id="@+id/linearLayoutCorsAddress2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+                <TextView
+                    android:id="@+id/correspondanceAddressTxt2"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/cooper_light"
+                    android:lineSpacingExtra="@dimen/_5sdp"
+                    android:onClick="onClick"
+                    android:text="@string/correspondence_address_if_different_from_residential_address2"
+                    android:textSize="@dimen/_18sdp"
+                    app:drawableEndCompat="@drawable/delete" />
+
+                <TextView
+                    android:id="@+id/sub_text2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:fontFamily="@font/cooper_light"
+                    android:lineSpacingExtra="@dimen/_5sdp"
+                    android:text="@string/if_different_from_residential_address"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+            </LinearLayout>
+
+
+           <!-- <TextView
+                android:id="@+id/correspondanceAddressTxt2"
+                style="@style/tvTitleStyle"
+                android:layout_width="match_parent"
+                android:lineSpacingExtra="@dimen/_5sdp"
+                android:text="@string/correspondence_address_if_different_from_residential_address2"
+                android:textSize="@dimen/_14sdp"
+                android:onClick="onClick"
+                app:drawableEndCompat="@drawable/delete"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar"
+                android:visibility="gone" />-->
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraint_layout_correspondance_address_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/left_right_margin"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/cardview_cors_address2"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_margin="@dimen/card_elevation_small"
+                    android:backgroundTint="@color/white"
+                    android:elevation="@dimen/card_elevation"
+                    android:inputType="textPostalAddress"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="H,316:160"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <EditText
+                        android:id="@+id/correspondanceAddress2"
+                        android:layout_height="@dimen/_60sdp"
+                        style="@style/editTextAddressStyle"/>
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtCorsAddressErrorMore2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:fontFamily="@font/cooper_light"
+                    android:gravity="start"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:text="@string/please_enter_address"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cardview_cors_address2" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+
+    </RelativeLayout>
+</layout>

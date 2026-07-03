@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_24sdp"
+            android:fontFamily="@font/cooper_light"
+            android:lineSpacingExtra="@dimen/_4sdp"
+            android:text="@string/tell_employers_more_about_you_optional"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardview_add_anything"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:backgroundTint="@color/white"
+            android:elevation="@dimen/_5sdp"
+            app:cardCornerRadius="@dimen/_15sdp"
+            app:cardElevation="@dimen/_1sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtTitle"
+            app:rippleColor="@android:color/transparent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <EditText
+                    android:id="@+id/edtAnything"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_140sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@null"
+                    android:gravity="top|start"
+                    android:hint="@string/share_your_background_family_you_support_and_why_you_are_looking_for_this_job_this_helps_employers_understand_your_situation_better"
+                    android:inputType="textMultiLine|textCapWords"
+                    android:fontFamily="@font/mabry_pro"
+                    android:maxLength="1000"
+                    android:lineSpacingExtra="@dimen/_2sdp"
+                    android:textSize="@dimen/_14sdp"
+                    android:padding="@dimen/_15sdp"
+                    android:lines="5"
+                    android:maxLines="6"/>
+
+                <TextView
+                    android:id="@+id/tvAnythingCounter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="@dimen/_8sdp"
+                    android:text="0 / 1000"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:textColor="@color/grey"/>
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:id="@+id/btnNo"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:background="@drawable/editext_bg_default"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:onClick="onClick"
+                android:text="@string/cancel"
+                android:textAllCaps="false"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_14sdp"
+                android:visibility="gone"
+                app:layout_constraintVertical_bias="0.176" />
+
+            <View
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="match_parent"
+                android:background="@color/_D7D7D7"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btnDone"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_46sdp"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_weight="1"
+                android:fontFamily="@font/cooper_medium"
+                android:background="@drawable/button_go_bg"
+                android:gravity="center"
+                android:letterSpacing="0.01"
+                android:onClick="onClick"
+                android:text="@string/save"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_16sdp"
+                app:layout_constraintVertical_bias="0.176" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

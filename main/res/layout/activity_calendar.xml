@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/toolBar"
+                layout="@layout/layout_toolbar_grey" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ai.maidmatch.calendar.HighlightCalendarView
+                    android:id="@+id/calendarView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+
+                    android:layout_marginEnd="16dp"
+                    android:visibility="visible"
+                    app:dayBackgroundColorDisabled="#ffffff"
+                    app:dayBackgroundColorEnabled="#ffffff"
+                    app:dayTextColorDisabled="@color/_d8d8d8"
+                    app:dayTextColorEnabled="@color/black"
+                    app:firstDayOfWeek="monday"
+
+                    app:dayTextColorCurrentDay="@color/black"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:selectedDay_backgroundColor="@color/_009AFA"
+                    app:selectedDay_textColor="#ffffff"
+                    app:titleBackgroundColor="#ffffff"
+                    app:titleMonthChangeButtonTint="@color/_898989"
+                    app:titleTextColor="@color/_898989"
+                    app:weekDay_backgroundColor="#99ffffff"
+                    app:weekDay_textColor="@color/_898989" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+
+        <include
+            android:id="@+id/layoutNext"
+            layout="@layout/layout_button_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true" />
+
+
+    </RelativeLayout>
+
+</layout>

@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "status": 200,
+  "message": "OK",
+  "data": {
+    "path": "https://mobileapi.maidmatch.ai/interview_list",
+    "total": 0,
+    "from": 0,
+    "to": 0,
+    "data": []
+  }
+}

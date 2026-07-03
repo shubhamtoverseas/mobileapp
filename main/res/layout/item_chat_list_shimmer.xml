@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/dimen_18dp">
+
+            <RelativeLayout
+                android:id="@+id/rlProfile"
+                android:layout_width="@dimen/_54sdp"
+                android:layout_height="@dimen/_54sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:elevation="@dimen/_5sdp"
+
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/ic_circular_image_background"
+                    app:civ_border_color="@color/_F2F2F2"
+                    app:civ_border_width="@dimen/_1sdp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivProfile"
+
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true"
+                    android:layout_marginStart="@dimen/dimen_1dp"
+                    android:layout_marginTop="@dimen/dimen_1dp"
+                    android:layout_marginEnd="@dimen/dimen_1dp"
+                    android:layout_marginBottom="@dimen/dimen_1dp"
+
+                    app:civ_border_color="@color/white"
+                    app:civ_border_width="@dimen/dimen_4dp" />
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_2sdp"
+                android:layout_toEndOf="@id/rlProfile"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txttitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="@dimen/dimen_3dp"
+                        android:layout_toStartOf="@id/txtDate"
+                        android:fontFamily="@font/mabry_pro_medium"
+                        android:lineSpacingExtra="@dimen/dimen_3dp"
+                        android:maxLines="2"
+                      android:background="@color/shimmer_color"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@color/shimmer_color"
+                        android:layout_alignParentEnd="true"
+                        android:fontFamily="@font/mabry_pro"
+                        android:textColor="@color/_828282"
+                        android:textSize="@dimen/_10sdp" />
+
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/llEnd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_5dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtLastMessage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="@dimen/dimen_5dp"
+                        android:layout_toStartOf="@id/txtCount"
+                        android:fontFamily="@font/mabry_pro_medium"
+                        android:singleLine="true"
+                        android:background="@color/shimmer_color"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtCount"
+                        android:layout_width="@dimen/dimen_23dp"
+                        android:layout_height="@dimen/dimen_23dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="@dimen/dimen_1dp"
+                        android:autoSizeMaxTextSize="@dimen/_10sdp"
+                        android:autoSizeMinTextSize="@dimen/_8sdp"
+                        android:autoSizeStepGranularity="1sp"
+                        android:autoSizeTextType="uniform"
+                        android:backgroundTint="@color/shimmer_color"
+                        android:background="@drawable/ic_circle_white"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_10sdp"
+                        />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_1dp"
+            android:background="@color/_EAEAEA" />
+
+    </LinearLayout>

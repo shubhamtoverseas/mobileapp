@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="position"
+            type="int" />
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.ConversationListResponse" />
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/white"
+        android:elevation="@dimen/elevation_tool_bar"
+        android:paddingEnd="@dimen/dimen_13dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/dimen_5dp"
+            android:layout_toStartOf="@+id/mcvEnd"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivBack"
+                android:layout_width="@dimen/dimen_30dp"
+                android:layout_height="@dimen/dimen_30dp"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:background="@drawable/ic_back_left"
+                android:onClick="onClick" />
+
+      <!--      <RelativeLayout
+                android:id="@+id/rlProfile"
+                android:layout_width="@dimen/dimen_36dp"
+                android:layout_height="@dimen/dimen_36dp"
+                android:background="@drawable/ic_round_yellow"
+                android:elevation="@dimen/_3sdp">
+
+                <ImageView
+                    android:id="@+id/ivView"
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="@dimen/_25sdp"
+                    android:layout_centerInParent="true" />
+            </RelativeLayout>-->
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/ivProfile"
+                android:layout_width="@dimen/dimen_36dp"
+                android:layout_height="@dimen/dimen_36dp"
+
+                />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_10dp"
+                android:gravity="start">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/cooper_medium"
+                    android:singleLine="true"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvSubTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tvTitle"
+                    android:fontFamily="@font/cooper_medium"
+                    android:singleLine="true"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_10sdp"
+                    android:visibility="gone" />
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/mcvEnd"
+            android:layout_width="@dimen/dimen_30dp"
+            android:layout_height="@dimen/dimen_30dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/card_elevation_small"
+            android:layout_marginTop="@dimen/card_elevation_small"
+            android:layout_marginEnd="@dimen/card_elevation_small"
+            android:layout_marginBottom="@dimen/card_elevation_small"
+            android:background="@drawable/ic_chat_rate"
+            android:onClick="onClick"
+            android:visibility="gone" />
+
+    </RelativeLayout>
+</layout>

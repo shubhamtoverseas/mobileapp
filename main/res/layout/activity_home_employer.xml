@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <RelativeLayout
+        android:id="@+id/ll_parent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/ll_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.drawerlayout.widget.DrawerLayout
+                android:id="@+id/drawer_layout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.coordinatorlayout.widget.CoordinatorLayout
+                    android:id="@+id/container"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+
+                        <include
+                            android:id="@+id/toolbar_layout"
+                            layout="@layout/toolbar_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="?attr/actionBarSize"
+                            android:layout_alignParentTop="true" />
+
+                        <FrameLayout
+                            android:id="@+id/frame_container"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_above="@+id/bottom_navigation"
+                            android:layout_below="@+id/toolbar_layout"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+                        <View
+                            android:id="@+id/viewTop"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_8sdp"
+                            android:layout_above="@+id/bottom_navigation"
+                            android:background="@drawable/line_gradient_shadow" />
+                        <com.google.android.material.bottomnavigation.BottomNavigationView
+                            android:id="@+id/bottom_navigation"
+                            android:layout_width="match_parent"
+                            android:layout_alignParentBottom="true"
+                            android:background="@color/white"
+                            android:layout_height="@dimen/_55sdp"
+                            app:itemPaddingTop="@dimen/_10sdp"
+
+                            android:elevation="0dp"
+                            app:itemIconSize="@dimen/_22sdp"
+                            app:itemTextAppearanceActive="@style/BottomNavigationViewActiveTextStyle"
+                            app:itemTextAppearanceInactive="@style/BottomNavigationViewTextStyle"
+                            app:labelVisibilityMode="labeled"
+                            app:itemRippleColor="@color/transparent"
+                            app:itemBackground="@drawable/navigation_bar"
+                            app:menu="@menu/bottom_nav_menu_employer" />
+
+
+                        <View
+                            android:id="@+id/viewBottom"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_alignParentBottom="true"
+                            android:background="@color/grey" />
+
+                    </RelativeLayout>
+
+                </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+                <!-- Container for contents of drawer - use NavigationView to make configuration easier -->
+                <com.google.android.material.navigation.NavigationView
+                    android:id="@+id/nav_left"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="start"
+                    android:layout_marginEnd="-65dp"
+                    app:itemIconTint="@android:color/white"
+                    app:itemTextColor="@android:color/white">
+
+                    <androidx.core.widget.NestedScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/_600sdp"
+                                android:layout_below="@id/llMain"
+                                android:layout_marginTop="-25dp"
+                                app:cardCornerRadius="@dimen/dimen_20dp"
+                                app:cardElevation="@dimen/_5sdp">
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/nav_recycler_view"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginStart="@dimen/left_right_margin"
+                                    android:layout_marginTop="@dimen/_45sdp"
+                                    android:layout_marginEnd="@dimen/left_right_margin"
+                                    android:nestedScrollingEnabled="false"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                            </androidx.cardview.widget.CardView>
+
+                            <LinearLayout
+                                android:id="@+id/llMain"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@color/white"
+                                android:elevation="@dimen/_2sdp"
+                                android:orientation="vertical">
+
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="?attr/actionBarSize">
+
+                                    <ImageView
+                                        android:id="@+id/imvClose"
+                                        android:layout_width="@dimen/_30sdp"
+                                        android:layout_height="@dimen/_30sdp"
+                                        android:layout_alignParentStart="true"
+                                        android:layout_centerVertical="true"
+                                        android:layout_gravity="start"
+                                        android:layout_marginStart="@dimen/dimen_10dp"
+                                        android:onClick="onClick"
+                                        android:padding="@dimen/_3sdp"
+                                        android:src="@drawable/ic_cross_new" />
+
+                                    <ImageView
+                                        android:id="@+id/imvChat"
+                                        android:layout_width="@dimen/_30sdp"
+                                        android:layout_height="@dimen/_30sdp"
+                                        android:layout_alignParentEnd="true"
+                                        android:layout_centerVertical="true"
+                                        android:layout_gravity="end"
+                                        android:layout_marginEnd="@dimen/dimen_15dp"
+                                        android:onClick="onClick"
+                                        android:padding="@dimen/_3sdp"
+                                        android:src="@drawable/ic_chat" />
+
+                                </RelativeLayout>
+
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/dimen_149dp"
+                                    android:background="@drawable/ic_bg_pattern_one"
+                                    android:contentDescription="@string/app_name" />
+                            </LinearLayout>
+
+                            <RelativeLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="@dimen/dimen_110dp"
+                                android:elevation="@dimen/_10sdp">
+
+                                <de.hdodenhof.circleimageview.CircleImageView
+                                    android:layout_width="@dimen/dimen_101dp"
+                                    android:layout_height="@dimen/dimen_101dp"
+                                    android:src="@drawable/ic_offline"
+                                    app:civ_border_color="@color/_F2F2F2"
+                                    app:civ_border_width="@dimen/dimen_5dp" />
+
+                                <de.hdodenhof.circleimageview.CircleImageView
+                                    android:id="@+id/ivProfile"
+                                    android:layout_width="@dimen/dimen_100dp"
+                                    android:layout_height="@dimen/dimen_100dp"
+                                    android:layout_centerInParent="true"
+                                    android:onClick="onClick"
+                                    android:elevation="@dimen/_3sdp"
+                                    android:src="@drawable/ic_employee_profile"
+                                    app:civ_border_color="@color/white"
+                                    app:civ_border_width="@dimen/dimen_5dp" />
+
+                            </RelativeLayout>
+                        </RelativeLayout>
+                    </androidx.core.widget.NestedScrollView>
+                </com.google.android.material.navigation.NavigationView>
+            </androidx.drawerlayout.widget.DrawerLayout>
+
+        </LinearLayout>
+
+        <include
+            android:id="@+id/spotLightView"
+            layout="@layout/spot_light_employer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:onClick="onClick"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/slMatchedView"
+            layout="@layout/spot_light_employer_matched"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:onClick="onClick"
+            android:visibility="gone" />
+    </RelativeLayout>
+
+</layout>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.RolesResponse" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <RelativeLayout
+        android:id="@+id/containerMain"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/box_height"
+        android:layout_marginStart="@dimen/dimen_2dp"
+        android:layout_marginEnd="@dimen/dimen_2dp"
+        android:layout_marginBottom="@dimen/dimen_6dp"
+        android:onClick="@{(view)-> itemClickListener.onItemClick(view,item)}">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/card_elevation_small"
+            android:elevation="@dimen/card_elevation_small"
+            app:cardCornerRadius="@dimen/dimen_30dp"
+            app:cardElevation="@dimen/card_elevation_small"
+            app:rippleColor="@android:color/transparent"
+            app:strokeColor="@color/_EAEAEA"
+            app:strokeWidth="@dimen/_1sdp"
+            android:outlineSpotShadowColor="@color/dark_shadow_color">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/dimen_26dp"
+                    android:layout_height="@dimen/dimen_26dp"
+                    android:src="@drawable/bag_two"
+                    android:layout_marginStart="@dimen/dimen_12dp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_8dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="Child Care"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:textStyle="normal" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_10dp"
+                    android:layout_marginEnd="@dimen/dimen_15dp"
+                    android:fontFamily="@font/mabry_pro_bold"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="AGE 6-12"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="normal"
+                    android:textAllCaps="true" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+    </RelativeLayout>
+</layout>

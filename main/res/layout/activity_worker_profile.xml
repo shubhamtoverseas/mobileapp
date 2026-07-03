@@ -1,0 +1,3446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="ai.maidmatch.models.WorkerProfileResponse" />
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+        <variable
+            name="isElderExpanded"
+            type="Boolean" />
+        <variable
+            name="isHouseholdExpanded"
+            type="Boolean" />
+        <variable
+            name="isChildCareExpanded"
+            type="Boolean" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/shimmer_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:shimmer_duration="800">
+
+            <include layout="@layout/activity_worker_profile_shimmer" />
+
+
+        </com.facebook.shimmer.ShimmerFrameLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            android:scrollbars="none"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_8sdp">
+
+                <View
+                    android:id="@+id/background_img"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_140sdp"
+
+                    android:background="@drawable/bg_pattern"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/curvedTopTransition"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_22sdp"
+                    android:layout_marginTop="-44dp"
+                    android:background="@drawable/shadow_rectangle_1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/background_img" />
+
+                <View
+                    android:id="@+id/whiteBackgroundFill"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_26sdp"
+                    android:layout_marginTop="-23dp"
+                    android:background="@drawable/shadow_rectangle_2"
+                    android:backgroundTint="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/background_img" />
+
+                <FrameLayout
+                    android:id="@+id/rlHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:elevation="@dimen/_4sdp"
+                    android:paddingBottom="@dimen/_16sdp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <com.facebook.shimmer.ShimmerFrameLayout
+                        android:id="@+id/shimmerProfileLayout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_25sdp"
+                        app:shimmer_duration="800"
+                        android:layout_gravity="center">
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="@dimen/_122sdp"
+                            android:layout_height="@dimen/_122sdp"
+                            android:layout_gravity="center"
+                            android:elevation="@dimen/_3sdp"
+                            app:cardCornerRadius="@dimen/_80sdp"
+                            app:cardUseCompatPadding="true"
+                            app:cardPreventCornerOverlap="false">
+                            <!-- Profile Image -->
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:layout_width="@dimen/_110sdp"
+                                android:layout_height="@dimen/_110sdp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/circle_bg"
+                                app:civ_border_color="@color/_EAEAEA"
+                                app:civ_border_overlay="true"
+                                app:civ_border_width="@dimen/_1sdp" />
+                        </androidx.cardview.widget.CardView>
+                    </com.facebook.shimmer.ShimmerFrameLayout>
+                    <!-- CardView for profile -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/profile_card_view"
+                        android:layout_width="@dimen/_122sdp"
+                        android:layout_height="@dimen/_122sdp"
+                        android:layout_marginTop="@dimen/_24sdp"
+                        android:layout_gravity="center"
+                        android:elevation="@dimen/_3sdp"
+                        android:visibility="gone"
+                        app:cardCornerRadius="@dimen/_80sdp"
+                        app:cardUseCompatPadding="true"
+                        app:cardPreventCornerOverlap="false">
+                        <!-- Outer Blue Ring -->
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:layout_width="@dimen/_110sdp"
+                            android:layout_height="@dimen/_110sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_circle_blue"
+                            app:civ_border_color="@color/white"
+                            app:civ_border_width="@dimen/_1sdp"
+                            app:civ_circle_background_color="@color/white" />
+                        <!-- Profile Image -->
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/ivProfile"
+                            android:layout_width="@dimen/_110sdp"
+                            android:layout_height="@dimen/_110sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_profile"
+                            app:civ_border_color="@color/_EAEAEA"
+                            app:civ_border_overlay="true"
+                            app:civ_border_width="@dimen/_1sdp" />
+                    </androidx.cardview.widget.CardView>
+                    <!-- Edit icon placed outside CardView for overlap effect -->
+                    <ImageView
+                        android:id="@+id/imvEdit"
+                        android:layout_width="@dimen/_48sdp"
+                        android:layout_height="@dimen/_48sdp"
+                        android:layout_gravity="bottom|end"
+                        android:layout_marginEnd="@dimen/_minus5sdp"
+                        android:layout_marginBottom="@dimen/_minus5sdp"
+                        android:background="@drawable/ic_edit_color_round"
+                        android:visibility="@{item.image.empty?View.INVISIBLE:View.VISIBLE}"
+                        android:elevation="@dimen/_4sdp"
+                        android:scaleType="centerInside"
+                        android:onClick="@{clickListener::onClick}" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="@dimen/_22sdp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_22sdp"
+                    android:fontFamily="@font/cooper_light"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:singleLine="true"
+                    android:text="@{item.showName()}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_22sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rlHeader" />
+
+                <LinearLayout
+                    android:id="@+id/llIncomplete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:background="@drawable/bg_pink_with_border"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/_8sdp"
+                    android:paddingBottom="@dimen/_16sdp"
+                    android:visibility="visible"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvName">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/left_right_margin"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_15sdp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/_18sdp"
+                            android:layout_height="@dimen/_18sdp"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:src="@drawable/ic_info_red" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/mabry_pro_medium"
+                                android:gravity="start"
+                                android:text="@string/incomplete"
+                                android:textColor="@color/_c0d72b27"
+                                android:textSize="@dimen/_14sdp" />
+
+                            <TextView
+                                android:id="@+id/txtMessage"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/_15sdp"
+                                android:layout_marginBottom="@dimen/_4sdp"
+                                android:fontFamily="@font/mabry_pro_medium"
+                                android:gravity="start"
+                                android:lineSpacingExtra="@dimen/_4sdp"
+                                android:lines="2"
+                                android:text="@string/please_complete_your_profile_to_match_with_employers"
+                                android:textColor="@color/__80000000"
+                                android:textSize="@dimen/_14sdp"
+                                android:visibility="visible" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/llOverseas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:orientation="horizontal"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/llIncomplete">
+
+                    <ImageView
+                        android:id="@+id/imageView5"
+                        android:layout_width="@dimen/_36sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_14sdp"
+                        android:contentDescription="@string/my_application"
+                        app:layout_constraintEnd_toStartOf="@+id/overseas_application"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/expired_offer" />
+
+                    <TextView
+                        android:id="@+id/overseas_application"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:fontFamily="@font/mabry_pro"
+                        android:text="@string/my_application"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/incomplete_icon"
+                        app:layout_constraintStart_toEndOf="@+id/imageView5"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/incomplete_icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/my_application"
+                        app:layout_constraintEnd_toStartOf="@+id/ivArrowNext"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:srcCompat="@drawable/ic_info_fill_red" />
+
+                    <ImageView
+                        android:id="@+id/ivArrowNext"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_14sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:srcCompat="@drawable/ic_arrow_next" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
+                    android:id="@+id/viewOverseasDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/llOverseas" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/rlStrength"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_18sdp"
+                    android:layout_marginEnd="24dp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewOverseasDash">
+
+                    <TextView
+                        android:id="@+id/txtPublicProfile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="start"
+                        android:letterSpacing="0"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/profile_strength"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/mabry_pro_bold"
+                        android:gravity="start"
+                        android:letterSpacing="0"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/profile_strength"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtPublicProfile" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/card1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_28sdp"
+                        android:layout_margin="@dimen/card_elevation_small"
+                        android:outlineSpotShadowColor="@color/dark_shadow_color"
+                        android:visibility="gone"
+                        app:cardCornerRadius="@dimen/_100sdp"
+                        app:cardElevation="@dimen/_10sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:strokeColor="@color/border_color"
+                        app:strokeWidth="@dimen/_1sdp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/btnStatus"
+                            android:layout_width="@dimen/_98sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/cooper_medium"
+                            android:gravity="center"
+                            android:onClick="@{clickListener::onClick}"
+                            android:paddingStart="@dimen/_5sdp"
+                            android:paddingEnd="@dimen/_5sdp"
+                            android:singleLine="true"
+                            android:textColor="@color/_009AFA"
+                            android:textSize="@dimen/_11sdp" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
+                    android:id="@+id/viewDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rlStrength" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/rlProfileStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_18sdp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rlStrength">
+
+                    <TextView
+                        android:id="@+id/txtStatusTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="24dp"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="start"
+                        android:letterSpacing="0"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/profile_status"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtStatusValue"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginEnd="@dimen/_16sdp"
+                        android:fontFamily="@font/mabry_pro_bold"
+                        android:gravity="start|center"
+                        android:letterSpacing="0"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtStatusTitle" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Job status -->
+                <View
+                    android:id="@+id/profileStatusDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rlProfileStatus" />
+
+                <TextView
+                    android:id="@+id/txtJobStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/job_status"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/profileStatusDash" />
+
+                <View
+                    android:id="@+id/viewErrorJobStatus"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtJobStatus"
+                    app:layout_constraintTop_toTopOf="@+id/txtJobStatus"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtJobStatus" />
+
+                <TextView
+                    android:id="@+id/txtJobStatusValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:onClick="@{clickListener::onClick}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtJobStatus" />
+
+                <ImageView
+                    android:id="@+id/txtJobStatusArrow"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginEnd="24dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtJobStatusValue"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtJobStatusValue" />
+
+                <View
+                    android:id="@+id/jobStatusDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtJobStatusValue" />
+
+                <!-- Contract status -->
+                <TextView
+                    android:id="@+id/txtContractStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/contract_status"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/jobStatusDash" />
+
+                <TextView
+                    android:id="@+id/txtContractStatusValus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:onClick="@{clickListener::onClick}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtContractStatus" />
+
+                <ImageView
+                    android:id="@+id/contractArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginEnd="24dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtContractStatusValus"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtContractStatusValus" />
+
+                <View
+                    android:id="@+id/viewErrorContract"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtContractStatus"
+                    app:layout_constraintTop_toTopOf="@+id/txtContractStatus"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtContractStatus" />
+
+                <View
+                    android:id="@+id/contractStatusDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtContractStatusValus" />
+
+                <!-- Visa expiry date -->
+                <TextView
+                    android:id="@+id/txtEndDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/visa_expire_date"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/contractStatusDash" />
+
+                <TextView
+                    android:id="@+id/txtEndDateValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtEndDate" />
+                <ImageView
+                    android:id="@+id/endDateArrow"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginEnd="24dp"
+                    android:onClick="@{clickListener::onClick}"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtEndDateValue"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtEndDateValue" />
+                <View
+                    android:id="@+id/visaExpiryDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtEndDateValue" />
+
+
+                <View
+                    android:id="@+id/viewErrorEndate"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtEndDate"
+                    app:layout_constraintTop_toTopOf="@+id/txtEndDate"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtEndDate" />
+
+                <!-- I'm open to working in -->
+                <TextView
+                    android:id="@+id/txtPassportDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/i_m_open_to_working_in"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/visaExpiryDash" />
+
+                <TextView
+                    android:id="@+id/txtPassportDateValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="64dp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:fontFamily="@font/mabry_pro"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPassportDate" />
+
+                <ImageView
+                    android:id="@+id/viewArrowEndDate"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginEnd="24dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtPassportDateValue"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtPassportDateValue" />
+                <View
+                    android:id="@+id/viewErrorPassportDate"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtPassportDate"
+                    app:layout_constraintTop_toTopOf="@+id/txtPassportDate"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtPassportDate" />
+
+                <View
+                    android:id="@+id/openToWorkingDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="visible"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPassportDateValue" />
+                <!-- Location -->
+                <TextView
+                    android:id="@+id/txtLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/location"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/openToWorkingDash" />
+
+                <TextView
+                    android:id="@+id/txtLocationValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtLocation" />
+
+                <View
+                    android:id="@+id/locationDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtLocationValue" />
+                <View
+                    android:id="@+id/rlProfileStatusDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/locationDash" />
+
+                <!-- Profile -->
+                <TextView
+                    android:id="@+id/txtProfile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_28sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/profile"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_16sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/locationDash" />
+
+
+                <TextView
+                    android:id="@+id/txtRole"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/role"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtProfile" />
+
+                <View
+                    android:id="@+id/viewErrorRole"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtRole"
+                    app:layout_constraintTop_toTopOf="@+id/txtRole"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtRole" />
+
+                <TextView
+                    android:id="@+id/txtRoleValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.role.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtRole" />
+
+                <ImageView
+                    android:id="@+id/roleViewDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toTopOf="@+id/roleDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtProfile" />
+
+                <View
+                    android:id="@+id/roleDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtRoleValue" />
+
+                <TextView
+                    android:id="@+id/txtGender"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/gender"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/roleDash" />
+
+                <View
+                    android:id="@+id/viewErrorGender"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtGender"
+                    app:layout_constraintTop_toTopOf="@+id/txtGender"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtGender" />
+
+                <TextView
+                    android:id="@+id/txtGenderValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.gender.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtGender" />
+
+                <ImageView
+                    android:id="@+id/genderArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/genderDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/roleDash" />
+
+                <View
+                    android:id="@+id/genderDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtGenderValue" />
+
+                <TextView
+                    android:id="@+id/txtNationality"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/nationality"
+                    android:clickable="false"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/genderDash" />
+
+                <View
+                    android:id="@+id/viewErrorNationality"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtNationality"
+                    app:layout_constraintTop_toTopOf="@+id/txtNationality"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtNationality" />
+
+
+                <TextView
+                    android:id="@+id/txtNationalityValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:clickable="false"
+                    android:singleLine="true"
+                    android:text="@{item.nationality.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtNationality" />
+
+                <ImageView
+                    android:id="@+id/nationalityArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:clickable="false"
+                    android:visibility="invisible"
+                    app:layout_constraintBottom_toTopOf="@+id/nationalityDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/genderDash" />
+
+                <View
+                    android:id="@+id/nationalityDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtNationalityValue" />
+
+                <TextView
+                    android:id="@+id/txtDob"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@string/date_of_birth"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/nationalityDash" />
+
+                <View
+                    android:id="@+id/viewErrorDob"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtDob"
+                    app:layout_constraintTop_toTopOf="@+id/txtDob"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtDob" />
+
+
+                <TextView
+                    android:id="@+id/txtDobValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showDob()}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDob" />
+
+                <ImageView
+                    android:id="@+id/dobArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="invisible"
+                    app:layout_constraintBottom_toTopOf="@+id/dobDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/nationalityDash" />
+
+                <View
+                    android:id="@+id/dobDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDobValue" />
+
+                <TextView
+                    android:id="@+id/txtMarital"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/marital_status"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dobDash" />
+
+                <View
+                    android:id="@+id/viewErrorMarital"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtMarital"
+                    app:layout_constraintTop_toTopOf="@+id/txtMarital"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtMarital" />
+
+
+                <TextView
+                    android:id="@+id/txtMaritalValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.maritalStatus.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtMarital" />
+
+                <ImageView
+                    android:id="@+id/maritalArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/maritalDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dobDash" />
+
+                <View
+                    android:id="@+id/maritalDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtMaritalValue" />
+
+                <TextView
+                    android:id="@+id/txtFamily"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/siblings"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/maritalDash" />
+
+                <View
+                    android:id="@+id/viewErrorFamily"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtFamily"
+                    app:layout_constraintTop_toTopOf="@+id/txtFamily"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtFamily" />
+
+                <TextView
+                    android:id="@+id/txtFamilyValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showFamily()}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtFamily" />
+
+                <ImageView
+                    android:id="@+id/familyArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/siblingsDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/maritalDash" />
+
+                <View
+                    android:id="@+id/siblingsDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtFamilyValue" />
+
+                <TextView
+                    android:id="@+id/txtChildren"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/children"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/siblingsDash" />
+
+                <View
+                    android:id="@+id/viewErrorChildren"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtChildren"
+                    app:layout_constraintTop_toTopOf="@+id/txtChildren"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtChildren" />
+
+                <TextView
+                    android:id="@+id/txtChildrenValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.childrenCount +``}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtChildren" />
+
+                <ImageView
+                    android:id="@+id/childArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/childrenDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/siblingsDash" />
+
+                <View
+                    android:id="@+id/childrenDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtChildrenValue" />
+
+                <TextView
+                    android:id="@+id/txtOldestChild"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/age_of_oldest_child"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/childrenDash" />
+
+                <View
+                    android:id="@+id/viewErrorOldestChild"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtOldestChild"
+                    app:layout_constraintTop_toTopOf="@+id/txtOldestChild"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtOldestChild" />
+
+                <TextView
+                    android:id="@+id/txtOldestChildValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="@dimen/_48sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.oldestChild() +``}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtOldestChild" />
+
+                <ImageView
+                    android:id="@+id/childAgeArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginStart="11dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="35dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toTopOf="@+id/oldestChildDash"
+                    app:layout_constraintStart_toEndOf="@+id/txtOldestChildValue"
+                    app:layout_constraintTop_toBottomOf="@+id/childrenDash" />
+
+                <View
+                    android:id="@+id/oldestChildDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtOldestChildValue" />
+
+                <TextView
+                    android:id="@+id/txtHeight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/height"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/oldestChildDash" />
+
+                <View
+                    android:id="@+id/viewErrorHeight"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtHeight"
+                    app:layout_constraintTop_toTopOf="@+id/txtHeight"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtHeight" />
+
+                <TextView
+                    android:id="@+id/txtHeightValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.height.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtHeight" />
+
+                <ImageView
+                    android:id="@+id/heightArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/heightDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/oldestChildDash" />
+
+                <View
+                    android:id="@+id/heightDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtHeightValue" />
+
+
+                <TextView
+                    android:id="@+id/txtWeight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/weight"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/heightDash" />
+
+                <View
+                    android:id="@+id/viewErrorWeight"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtWeight"
+                    app:layout_constraintTop_toTopOf="@+id/txtWeight"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtWeight" />
+
+                <TextView
+                    android:id="@+id/txtWeightValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showWeight(context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtWeight" />
+
+                <ImageView
+                    android:id="@+id/weightArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/weightDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/heightDash" />
+
+                <View
+                    android:id="@+id/weightDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtWeightValue" />
+
+                <TextView
+                    android:id="@+id/txtReligion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/religion"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/weightDash" />
+
+                <View
+                    android:id="@+id/viewErrorReligion"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtReligion"
+                    app:layout_constraintTop_toTopOf="@+id/txtReligion"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtReligion" />
+
+                <TextView
+                    android:id="@+id/txtReligionValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.religion.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtReligion" />
+
+                <ImageView
+                    android:id="@+id/religionArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/religionDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/weightDash" />
+
+                <View
+                    android:id="@+id/religionDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtReligionValue" />
+
+                <TextView
+                    android:id="@+id/txtLanguages"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/languages"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/religionDash" />
+
+                <View
+                    android:id="@+id/viewErrorLanguage"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtLanguages"
+                    app:layout_constraintTop_toTopOf="@+id/txtLanguages"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtLanguages" />
+
+                <TextView
+                    android:id="@+id/txtLanguagesValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showLanguage()}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtLanguages" />
+
+                <ImageView
+                    android:id="@+id/langArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/languagesDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/religionDash" />
+
+                <View
+                    android:id="@+id/languagesDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtLanguagesValue" />
+
+
+                <TextView
+                    android:id="@+id/txtSpecialCourse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/special_course"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/languagesDash" />
+
+                <View
+                    android:id="@+id/viewErrorSpecialCourse"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtSpecialCourse"
+                    app:layout_constraintTop_toTopOf="@+id/txtSpecialCourse"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtSpecialCourse" />
+
+                <TextView
+                    android:id="@+id/txtSpecialCourseValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showSpecialCourse(context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtSpecialCourse" />
+
+                <ImageView
+                    android:id="@+id/speArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/specialCourseDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/languagesDash" />
+
+                <View
+                    android:id="@+id/specialCourseDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtSpecialCourseValue" />
+
+                <TextView
+                    android:id="@+id/txtEducation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/education"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/specialCourseDash" />
+
+                <View
+                    android:id="@+id/viewErrorEducation"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtEducation"
+                    app:layout_constraintTop_toTopOf="@+id/txtEducation"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtEducation" />
+
+                <TextView
+                    android:id="@+id/txtEducationValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.education.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtEducation" />
+
+                <ImageView
+                    android:id="@+id/eduArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/educationDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/specialCourseDash" />
+
+                <View
+                    android:id="@+id/educationDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtEducationValue" />
+
+
+                <TextView
+                    android:id="@+id/txtCollege"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/college_university"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="@{item.education.id==4?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/educationDash" />
+
+                <View
+                    android:id="@+id/viewErrorCollege"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtCollege"
+                    app:layout_constraintTop_toTopOf="@+id/txtCollege"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtCollege" />
+
+                <TextView
+                    android:id="@+id/txtCollegeValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.collegeName}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="@{item.education.id==4?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtCollege" />
+
+                <ImageView
+                    android:id="@+id/imvExpendClg"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:visibility="@{item.education.id==4?View.VISIBLE:View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@+id/collegeDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/educationDash" />
+
+                <View
+                    android:id="@+id/collegeDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="@{item.education.id==4?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtCollegeValue" />
+
+                <TextView
+                    android:id="@+id/txtYearExp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="center|start"
+                    android:letterSpacing="0"
+                    android:maxLines="2"
+
+                    android:singleLine="false"
+                    android:text="@string/years_of_work_experience"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/collegeDash" />
+
+                <View
+                    android:id="@+id/viewErrorYearExp"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/txtYearExp"
+                    app:layout_constraintTop_toTopOf="@+id/txtYearExp"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtYearExp" />
+
+                <TextView
+                    android:id="@+id/txtYearExpValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text='@{item.workExperience.name + " " + @string/years}'
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtYearExp" />
+
+                <ImageView
+                    android:id="@+id/yearExpArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    android:onClick="@{clickListener::onClick}"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    app:layout_constraintBottom_toTopOf="@+id/yearExpDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/collegeDash" />
+
+                <View
+                    android:id="@+id/yearExpDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtYearExpValue" />
+
+                <TextView
+                    android:id="@+id/txtMySkills"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/my_skills_profile"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/yearExpDash" />
+         <!--       android:visibility="@{item.role.id==2?View.GONE:View.VISIBLE}"-->
+                <View
+                    android:id="@+id/viewErrorSkills"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtMySkills"
+                    app:layout_constraintTop_toBottomOf="@+id/yearExpDash" />
+
+                <TextView
+                    android:id="@+id/txtMySkillsValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="@dimen/_48sdp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showSkill(context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtMySkills" />
+
+                <ImageView
+                    android:id="@+id/imvExpendSkill"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+
+                    app:layout_constraintBottom_toTopOf="@+id/skillsDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/yearExpDash" />
+
+                <View
+                    android:id="@+id/skillsDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtMySkillsValue" />
+
+
+
+
+                <TextView
+                    android:id="@+id/txtHouseHoldChores"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="4"
+                    android:singleLine="true"
+                    android:text="@string/household_chores"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/skillsDash" />
+
+                <View
+                    android:id="@+id/viewErrorHouseHoldChores"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtHouseHoldChores"
+                    app:layout_constraintTop_toBottomOf="@+id/skillsDash" />
+
+                <TextView
+                    android:id="@+id/txtHouseHoldValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="@dimen/_48sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showHouseHoldForDisplay(isHouseholdExpanded)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtHouseHoldChores" />
+
+                <ImageView
+                    android:id="@+id/imvExpendHouseHold"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtHouseHoldValue"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtHouseHoldValue" />
+
+                <View
+                    android:id="@+id/householdChoresDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtHouseHoldValue" />
+
+                <TextView
+                    android:id="@+id/txtCooking"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="2"
+                    android:singleLine="true"
+                    android:text="@string/cooking"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="@{item.showCookingText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/householdChoresDash" />
+
+                <View
+                    android:id="@+id/viewErrorCooking"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtCooking"
+                    app:layout_constraintTop_toBottomOf="@+id/householdChoresDash" />
+
+                <TextView
+                    android:id="@+id/txtCookingValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="@dimen/_48sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showCooking()}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="@{item.showCookingText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtCooking" />
+
+                <ImageView
+                    android:id="@+id/imvExpendCooking"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="@{item.showCookingText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@+id/cookingDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/householdChoresDash" />
+
+                <View
+                    android:id="@+id/cookingDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="@{item.showCookingText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtCookingValue" />
+<!--
+Baby care/Child care/Toddler care-->
+                <TextView
+                    android:id="@+id/txtChildCare"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:singleLine="true"
+                    android:text="@string/baby_care_toddler_care_child_care"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="@{item.showBabyChildToddlerText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cookingDash" />
+
+                <View
+                    android:id="@+id/viewErrorChildCare"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtChildCare"
+                    app:layout_constraintTop_toBottomOf="@+id/cookingDash" />
+
+                <TextView
+                    android:id="@+id/txtChildCareValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showChildCareForDisplay(isChildCareExpanded)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="@{item.showBabyChildToddlerText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtChildCare" />
+
+                <ImageView
+                    android:id="@+id/imvExpendBabyCare"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="@{item.showBabyChildToddlerText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtChildCareValue"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtChildCareValue" />
+
+                <View
+                    android:id="@+id/childCareDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="@{item.showBabyChildToddlerText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtChildCareValue" />
+
+
+
+<!--Elderly care-->
+                <TextView
+                    android:id="@+id/txtElderly"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/elderly_care"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="@{item.showElderlyText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/childCareDash" />
+
+                <View
+                    android:id="@+id/viewErrorElderly"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtElderly"
+                    app:layout_constraintTop_toBottomOf="@+id/childCareDash" />
+
+                <TextView
+                    android:id="@+id/txtElderlyCareValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="@dimen/_48sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:lineSpacingExtra="@dimen/_4sdp"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showElderlyForDisplay(isElderExpanded)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="@{item.showElderlyText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtElderly" />
+
+                <ImageView
+                    android:id="@+id/imvExpendElderly"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    android:visibility="@{item.showElderlyText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtElderlyCareValue"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtElderlyCareValue" />
+
+                <View
+                    android:id="@+id/elderlyCategoryDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    android:visibility="@{item.showElderlyText()?View.VISIBLE:View.GONE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtElderlyCareValue" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/currentContractLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:visibility="@{item.showCurrentContract() ? View.VISIBLE:View.GONE}"
+                    app:layout_constraintTop_toBottomOf="@+id/elderlyCategoryDash"
+                    android:onClick="@{clickListener::onClick}">
+
+                    <TextView
+                        android:id="@+id/txtCurrentContract"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center|start"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="@dimen/_16sdp"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="center|start"
+                        android:letterSpacing="0.01"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/current_contract"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/txtCurrentContractValues"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginEnd="@dimen/_20sdp"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="start"
+                        android:lineSpacingExtra="@dimen/_6sdp"
+                        android:onClick="@{clickListener::onClick}"
+                        android:text="@{item.currentContractDetails(context)}"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtCurrentContract" />
+
+                    <ImageView
+                        android:id="@+id/imvExpandCurrentContract"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_14sdp"
+                        android:layout_marginEnd="@dimen/left_right_margin"
+                        android:layout_marginBottom="16dp"
+                        app:srcCompat="@drawable/ic_expand_down_light"
+                        android:onClick="@{clickListener::onClick}"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtCurrentContractValues"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/txtCurrentContractValues" />
+
+                    <View
+                        android:id="@+id/viewCurrentContract"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_5sdp"
+                        android:layout_marginStart="@dimen/left_right_margin"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="@dimen/left_right_margin"
+                        android:background="@drawable/dashed_line"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtCurrentContractValues" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/currentContractLayout" />
+
+                <TextView
+                    android:id="@+id/txtNewBornBaby"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/care_for_newborn_baby"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/recyclerView" />
+             <!--   android:visibility="@{item.role.id==2?View.GONE:View.VISIBLE}"-->
+                <View
+                    android:id="@+id/viewErrorNewBorn"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtNewBornBaby"
+                    app:layout_constraintTop_toBottomOf="@+id/recyclerView" />
+
+                <TextView
+                    android:id="@+id/txtNewBornBabyValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showValues(item.careNewborn,context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtNewBornBaby" />
+
+                <ImageView
+                    android:id="@+id/imvExpendNewBorn"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/newBornDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/recyclerView" />
+
+                <View
+                    android:id="@+id/newBornDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtNewBornBabyValue" />
+
+                <TextView
+                    android:id="@+id/txtElderlyCare"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/provide_care_for_elderly"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/newBornDash" />
+                <!--   android:visibility="@{item.role.id==2?View.GONE:View.VISIBLE}"-->
+                <View
+                    android:id="@+id/viewErrorElderlyCare"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtElderlyCare"
+                    app:layout_constraintTop_toBottomOf="@+id/txtElderlyCare" />
+
+                <TextView
+                    android:id="@+id/txtProvideElderlyCareValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showValues(item.careElderly,context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtElderlyCare" />
+
+                <ImageView
+                    android:id="@+id/imvExpendElderlyCare"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/provideElderlyCareDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/newBornDash" />
+
+                <View
+                    android:id="@+id/provideElderlyCareDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtProvideElderlyCareValue" />
+
+                <TextView
+                    android:id="@+id/txtDisability"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/care_for_someone_with_disability"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/provideElderlyCareDash" />
+
+                <View
+                    android:id="@+id/viewErrorDisablity"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtDisability"
+                    app:layout_constraintTop_toBottomOf="@+id/provideElderlyCareDash" />
+
+
+                <TextView
+                    android:id="@+id/txtDisabilityValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showValues(item.careDisability,context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDisability" />
+
+                <ImageView
+                    android:id="@+id/imvExpendDisablity"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/disabilityDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/provideElderlyCareDash" />
+
+                <View
+                    android:id="@+id/disabilityDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDisabilityValue" />
+
+                <TextView
+                    android:id="@+id/txtShareRoom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/share_a_room"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/disabilityDash" />
+
+                <View
+                    android:id="@+id/viewErrorRoom"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtShareRoom"
+                    app:layout_constraintTop_toBottomOf="@+id/disabilityDash" />
+
+                <TextView
+                    android:id="@+id/txtShareRoomValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showValues(item.shareRoom,context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtShareRoom" />
+
+                <ImageView
+                    android:id="@+id/shareRoomArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/shareRoomDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/disabilityDash" />
+
+                <View
+                    android:id="@+id/shareRoomDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtShareRoomValue" />
+
+
+                <TextView
+                    android:id="@+id/txtAnotherHelper"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/share_work_with_another_helper"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/shareRoomDash" />
+
+                <View
+                    android:id="@+id/viewErrorHelper"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtAnotherHelper"
+                    app:layout_constraintTop_toBottomOf="@+id/shareRoomDash" />
+
+                <TextView
+                    android:id="@+id/txtAnotherHelperValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showValues(item.shareWork,context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtAnotherHelper" />
+
+                <ImageView
+                    android:id="@+id/shareHelArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/anotherHelperDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/shareRoomDash" />
+
+                <View
+                    android:id="@+id/anotherHelperDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtAnotherHelperValue" />
+
+
+                <TextView
+                    android:id="@+id/txtDayOff"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/day_off"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/anotherHelperDash" />
+
+                <View
+                    android:id="@+id/viewErrorDayOff"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtDayOff"
+                    app:layout_constraintTop_toBottomOf="@+id/anotherHelperDash" />
+
+                <TextView
+                    android:id="@+id/txtDayOffValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.dayOff.name}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDayOff" />
+
+                <ImageView
+                    android:id="@+id/dayOffArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/dayOffDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/anotherHelperDash" />
+
+                <View
+                    android:id="@+id/dayOffDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDayOffValue" />
+
+
+                <TextView
+                    android:id="@+id/txtPreferredInterviewLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/preferred_interview_locations"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dayOffDash" />
+
+                <View
+                    android:id="@+id/viewErrorPrefInterviewLocation"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtDayOff"
+                    app:layout_constraintTop_toBottomOf="@+id/anotherHelperDash" />
+
+                <TextView
+                    android:id="@+id/txtPrefInterViewLocValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showPreferredInterviewLocation(context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPreferredInterviewLocation" />
+
+                <ImageView
+                    android:id="@+id/prefArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/prefInterviewLocDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dayOffDash" />
+
+                <View
+                    android:id="@+id/prefInterviewLocDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPrefInterViewLocValue" />
+
+
+                <TextView
+                    android:id="@+id/txtInterviewOn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/i_can_interview_on"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/prefInterviewLocDash" />
+
+                <View
+                    android:id="@+id/viewErrorInterviewOn"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtInterviewOn"
+                    app:layout_constraintTop_toBottomOf="@+id/prefInterviewLocDash" />
+
+
+                <TextView
+                    android:id="@+id/txtInterviewOnValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.showInterviewOn()}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtInterviewOn" />
+
+                <ImageView
+                    android:id="@+id/interviewArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/interviewOnDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/prefInterviewLocDash" />
+
+                <View
+                    android:id="@+id/interviewOnDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtInterviewOnValue" />
+
+
+                <TextView
+                    android:id="@+id/txtReference"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="@string/reference_letter_available"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/interviewOnDash" />
+
+                <View
+                    android:id="@+id/viewErrorReference"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtReference"
+                    app:layout_constraintTop_toBottomOf="@+id/interviewOnDash" />
+
+                <TextView
+                    android:id="@+id/txtReferenceValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:onClick="@{clickListener::onClick}"
+                    android:singleLine="true"
+                    android:text="@{item.showValues(item.referenceLetter,context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtReference" />
+
+                <ImageView
+                    android:id="@+id/refArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="16dp"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/referenceDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/interviewOnDash" />
+
+                <View
+                    android:id="@+id/referenceDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtReferenceValue" />
+
+
+                <TextView
+                    android:id="@+id/txtAnything"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center"
+                    android:layout_marginStart="24dp"
+                      android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="64dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="center|start"
+                    android:letterSpacing="0"
+                    android:lines="1"
+                    android:singleLine="false"
+                    android:text="@string/tell_employers_more_about_you_optional"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/referenceDash" />
+
+                <View
+                    android:id="@+id/viewErrorAnything"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/ic_info_red"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/txtAnything"
+                    app:layout_constraintTop_toBottomOf="@+id/referenceDash" />
+
+                <TextView
+                    android:id="@+id/txtAnythingValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="64dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:onClick="@{clickListener::onClick}"
+                    android:text="@{item.anything}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtAnything" />
+
+                <ImageView
+                    android:id="@+id/anythingArrowDown"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="@dimen/_14sdp"
+                    android:rotation="270"
+                    app:srcCompat="@drawable/ic_expand_down_light"
+                    android:onClick="@{clickListener::onClick}"
+                    app:layout_constraintBottom_toTopOf="@+id/anythingDash"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/referenceDash" />
+
+                <View
+                    android:id="@+id/anythingDash"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_5sdp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/dashed_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtAnythingValue" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_5sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/anythingDash" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </ScrollView>
+
+        <FrameLayout
+            android:id="@+id/blurView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:elevation="@dimen/dimen_14dp"
+            android:gravity="start"
+            android:onClick="@{(v)->clickListener.onClick(v)}"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="@dimen/dimen_250dp"
+                android:layout_height="@dimen/dimen_250dp"
+                android:layout_gravity="center"
+                android:gravity="start"
+                android:src="@drawable/ic_placeholder_profile"
+                app:civ_border_color="@color/white"
+                app:civ_border_width="@dimen/dimen_4dp"
+                tools:ignore="ChildInNonViewGroup"
+                placeholder="@{@drawable/ic_placeholder_profile}"
+                url="@{item.image}" />
+
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</layout>

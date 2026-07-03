@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+
+    <!-- Cleartext (HTTP) traffic is disallowed for all domains.
+         All endpoints (mobileapi/chatapi.maidmatch.ai, S3, etc.) are served over HTTPS. -->
+    <base-config cleartextTrafficPermitted="false"/>
+
+    <!-- Certificate pinning for the MaidMatch API + chat hosts (AN-4). The platform enforces this
+         for every TLS connection to these hosts: OkHttp/Retrofit, the Socket.IO client, and Glide
+         all use the platform trust manager, so a single declarative pin-set covers them all.
+
+         Both hosts are served by Let's Encrypt, whose leaf certs rotate every ~60-90 days and whose
+         intermediates also rotate. We therefore pin the stable ISRG *root* CAs rather than the
+         leaf/intermediate: this survives every leaf/intermediate renewal (it won't brick the app),
+         while still blocking a MITM that presents a certificate from any *other* CA - including
+         user-installed / enterprise-proxy / rogue CAs - which is the real attack being defended
+         against. (An attacker who can make Let's Encrypt issue for this domain already controls the
+         domain, so no client-side pin can help there.)
+           - ISRG Root X1  = current RSA chain (leaf -> E8 -> ISRG Root X1).
+           - ISRG Root X2  = ECDSA chain, kept as a backup in case LE switches the served chain.
+
+         expiration: a safety valve. After this date the platform STOPS enforcing the pins (fails
+         open to normal CA validation) so a forgotten update can't permanently brick installs in the
+         field. Re-verify the pins and bump this date well before it (annually). Pins were computed
+         from the published roots at https://letsencrypt.org/certs/ (isrgrootx1.pem / isrg-root-x2.pem).
+
+         NOTE: the staging flavor currently targets these same prod hosts (AN-21 placeholder). When a
+         dedicated staging host is provisioned, add a domain-config + pin-set for it here too. -->
+    <domain-config>
+        <domain includeSubdomains="false">mobileapi.maidmatch.ai</domain>
+        <domain includeSubdomains="false">chatapi.maidmatch.ai</domain>
+        <pin-set expiration="2027-06-19">
+            <!-- ISRG Root X1 (RSA) -->
+            <pin digest="SHA-256">C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=</pin>
+            <!-- ISRG Root X2 (ECDSA, backup) -->
+            <pin digest="SHA-256">diGVwiVYbubAI3RW4hB9xU8e/CH2GnkuvVFZE8zmgzI=</pin>
+        </pin-set>
+    </domain-config>
+
+</network-security-config>

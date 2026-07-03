@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.VisaExpiryDateActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <RelativeLayout
+            android:id="@+id/image_layout"
+            android:layout_width="@dimen/_180sdp"
+            android:layout_height="@dimen/_180sdp"
+            android:layout_marginTop="48dp"
+            android:gravity="center_horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="@dimen/_180sdp"
+                android:layout_height="@dimen/_180sdp"
+                android:layout_centerHorizontal="true"
+                android:layout_margin="@dimen/_3sdp"
+                android:backgroundTint="@color/white"
+                android:elevation="@dimen/_3sdp"
+                android:outlineSpotShadowColor="@color/border_color"
+                android:padding="@dimen/_1sdp"
+                app:cardCornerRadius="@dimen/_90sdp"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="true"
+                app:rippleColor="@android:color/transparent"
+                app:strokeColor="@color/light_shadow_color"
+                app:strokeWidth="@dimen/_1sdp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="@dimen/_165sdp"
+                    android:layout_height="@dimen/_165sdp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_gravity="center"
+                    android:layout_margin="@dimen/_3sdp"
+                    android:backgroundTint="@color/white"
+                    android:elevation="@dimen/_3sdp"
+                    android:outlineSpotShadowColor="@color/border_color"
+                    android:padding="@dimen/_1sdp"
+                    app:cardCornerRadius="@dimen/_90sdp"
+                    app:cardElevation="@dimen/_3sdp"
+                    app:cardUseCompatPadding="true"
+                    app:rippleColor="@android:color/transparent"
+                    app:strokeColor="@color/light_white"
+                    app:strokeWidth="@dimen/_2sdp">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/ivProfile"
+                        android:layout_width="@dimen/_150sdp"
+                        android:layout_height="@dimen/_150sdp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/ic_profile"
+                        android:elevation="@dimen/_3sdp"
+                        android:onClick="onClick"
+                        app:civ_border_color="@color/light_white"
+                        app:civ_border_overlay="true"
+                        app:civ_border_width="@dimen/_1sdp" />
+                </com.google.android.material.card.MaterialCardView>
+            </com.google.android.material.card.MaterialCardView>
+
+            <ImageView
+                android:layout_width="@dimen/_35sdp"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentBottom="true"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:background="@drawable/ic_edit_photo"
+                android:elevation="@dimen/_5sdp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+
+        <ImageView
+            android:id="@+id/original_image_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/_22sdp"
+            android:layout_marginTop="@dimen/_28sdp"
+            android:layout_marginEnd="@dimen/_22sdp"
+            android:layout_marginBottom="@dimen/_22sdp"
+            app:layout_constraintBottom_toTopOf="@+id/btnFinish"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/image_layout"
+            tools:srcCompat="@tools:sample/avatars" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnFinish"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_46sdp"
+            android:layout_marginStart="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_45sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:background="@drawable/editext_bg_white_round"
+            android:clickable="false"
+            android:enabled="false"
+            android:fontFamily="@font/cooper_medium"
+            android:gravity="center"
+            android:lineSpacingExtra="6.5sp"
+            android:onClick="onClick"
+            android:stateListAnimator="@null"
+            android:text="@string/finished"
+            android:textAllCaps="false"
+            android:textColor="@color/_C6C6C6"
+            android:textSize="@dimen/_16sdp"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <FrameLayout
+            android:id="@+id/blurView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_gravity="center"
+            android:elevation="@dimen/_14sdp"
+            android:gravity="center"
+            android:onClick="@{(v)->clickListener.onClick(v)}"
+            android:visibility="gone"
+
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/ivFullProfile"
+                android:layout_width="@dimen/dimen_250dp"
+                android:layout_height="@dimen/dimen_250dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:src="@drawable/ic_placeholder_profile"
+                app:civ_border_color="@color/white"
+                app:civ_border_width="@dimen/dimen_4dp"
+                tools:ignore="ChildInNonViewGroup" />
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

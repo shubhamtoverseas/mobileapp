@@ -1,0 +1,4 @@
+<badge xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/TextAppearanceCustom_Badge"
+    app:badgeTextColor="#FFFFFF"
+    app:maxCharacterCount="2" />

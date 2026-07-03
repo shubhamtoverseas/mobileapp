@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.RolesResponse" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="tag"
+            type="Integer" />
+
+        <variable
+            name="itemClickListenerWithTag"
+            type="ai.maidmatch.interfaces.OnItemClickListenerWithTag" />
+    </data>
+
+    <RelativeLayout
+        android:id="@+id/containerMain"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_28sdp"
+        android:paddingStart="@dimen/_4sdp"
+        android:paddingEnd="@dimen/_4sdp"
+        android:layout_marginBottom="@dimen/dimen_9dp"
+        android:onClick="@{(view)-> tag != null ? itemClickListenerWithTag.onItemClick(view,item, tag) : itemClickListener.onItemClick(view,item)}">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardview"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginTop="@dimen/card_elevation_small"
+            android:layout_marginBottom="@dimen/card_elevation_small"
+            android:outlineSpotShadowColor="@color/dark_shadow_color"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/_EAEAEA"
+            app:strokeWidth="@dimen/_1sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@{item.select?@drawable/drawable_bg_light_blue:@drawable/drawable_bg_gray_white}"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="center"
+                android:hint="@string/change"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_16sdp"
+                android:singleLine="true"
+                android:text="@{item.name}"
+                android:textColor="@{item.select?@color/_009AFA:@color/_666666}"
+                android:textSize="@dimen/_12sdp"
+                android:textStyle="normal" />
+
+
+        </com.google.android.material.card.MaterialCardView>
+    </RelativeLayout>
+</layout>

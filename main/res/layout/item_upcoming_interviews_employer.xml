@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.InterviewItem" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dimen_4dp"
+        android:layout_marginBottom="@dimen/dimen_4dp"
+        android:elevation="@dimen/_50sdp"
+        android:onClick="@{(view)-> itemClickListener.onItemClick(view,item)}"
+        android:outlineSpotShadowColor="@color/dark_shadow_color"
+        app:cardCornerRadius="@dimen/dimen_22dp"
+        app:cardElevation="@dimen/_5sdp"
+        app:rippleColor="@color/transparent"
+        app:strokeColor="@color/_EAEAEA"
+        app:strokeWidth="@dimen/_1sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="@dimen/_20sdp">
+
+            <RelativeLayout
+                android:layout_width="@dimen/_75sdp"
+                android:layout_height="@dimen/_75sdp"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginTop="@dimen/dimen_20dp">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/ic_circular_image_background"
+                    app:civ_border_color="@color/_F2F2F2"
+                    app:civ_border_width="@dimen/dimen_30dp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true"
+                    android:layout_margin="@dimen/dimen_1dp"
+                    url="@{item.image}"
+                    android:src="@drawable/ic_placeholder_profile"
+                    app:civ_border_color="@color/white"
+                    app:civ_border_width="@dimen/dimen_2dp" />
+
+
+            </RelativeLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_18dp"
+                android:layout_marginTop="@dimen/dimen_20dp"
+                android:layout_marginEnd="@dimen/left_right_margin"
+                android:orientation="vertical">
+
+          <RelativeLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content">
+              <TextView
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:fontFamily="@font/cooper_light"
+                  android:singleLine="true"
+                  android:layout_marginTop="@dimen/_12sdp"
+                  android:textFontWeight="1"
+                  android:layout_toStartOf="@+id/arrow_right"
+                  android:text="@{item.showFirstName()}"
+                  android:textColor="@color/black"
+                  android:textSize="@dimen/_20sdp" />
+
+              <ImageView
+                  android:id="@+id/arrow_right"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="center"
+                  android:layout_marginTop="@dimen/_12sdp"
+                  android:layout_alignParentEnd="true"
+                  android:padding="@dimen/_8sdp"
+                  android:src="@drawable/ic_arrow_next_two" />
+
+          </RelativeLayout>
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_20dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:singleLine="true"
+                    android:text="@string/date_and_time"
+
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/mabry_pro"
+                    android:singleLine="true"
+                    android:text="@{item.showInterviewDate()}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:singleLine="true"
+
+                    android:text="@string/interview_location"
+
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/mabry_pro"
+                    android:hint=""
+                    android:singleLine="true"
+                    android:text="@{item.showInterviewLocation(context)}"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

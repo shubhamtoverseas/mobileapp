@@ -1,0 +1,1251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_display">MaidMatch</string>
+    <string name="something_went_wrong">有些事情出错了。請稍後再試。</string>
+    <string name="you_do_not_have_active_internet_connection">您沒有有效的互聯網連接。</string>
+    <string name="label_dayOfWeek_short_monday">周一</string>
+    <string name="label_dayOfWeek_short_tuesday">周二</string>
+    <string name="label_dayOfWeek_short_wednesday">周三</string>
+    <string name="label_dayOfWeek_short_thursday">周四</string>
+    <string name="label_dayOfWeek_short_friday">周五</string>
+    <string name="label_dayOfWeek_short_saturday">周六</string>
+    <string name="label_dayOfWeek_short_sunday">周日</string>
+
+
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+
+    <!-- Education -->
+    <string name="elementary_primary">小学</string>
+    <string name="junior_high_school">初中</string>
+    <string name="senior_high_school">高中</string>
+    <string name="college_university">大专 / 大学</string>
+
+
+    <!-- Helper Status -->
+    <string name="no_i_m_not_a_helper">否，我不是外佣</string>
+    <string name="yes_i_m_a_helper">是，我是外佣</string>
+    <string name="helper">外佣</string>
+
+    <!-- Languages -->
+    <string name="i_speak_english">English</string>
+    <string name="speak_chinease">繁体</string>
+    <string name="speak_simple_chinease">简体</string>
+    <string name="speak_indonesia">Bahasa Indonesia</string>
+
+    <!-- Contract Status -->
+    <string name="finished_contract">已完成合同 | 计划完成</string>
+    <string name="terminated_employer_relocation">因雇主搬迁而终止</string>
+    <string name="terminated_employer_financial">因雇主财务问题而终止</string>
+    <string name="terminated_employer_pass_away">因雇主离世而终止</string>
+    <string name="terminated_other_reason">因其他原因终止</string>
+    <string name="break_contract">我想解除合同</string>
+    <string name="plan_renew_contract">计划续约</string>
+
+    <!-- Services -->
+    <string name="services">服务</string>
+    <string name="elderly_care">长者照顾</string>
+    <string name="infant_child_care">婴幼儿／儿童照顾</string>
+    <string name="household_chores">家务</string>
+
+    <!-- Address -->
+    <string name="add_another_correspondence_address">新增通讯地址</string>
+    <string name="add_another_residential_address">新增住址</string>
+
+    <!-- Names -->
+    <string name="pleasE_enter_new_suname">请输入新的姓氏</string>
+    <string name="pleasE_enter_new_fullname">请输入新的名字</string>
+    <string name="surname">姓氏</string>
+    <string name="given_name">名字</string>
+    <string name="please_enter_surname">请输入姓氏</string>
+    <string name="please_enter_given_name">请输入名字</string>
+
+    <!-- Experience -->
+    <string name="household_chores_experience">家务经验</string>
+    <string name="main_responsibilities">主要职责</string>
+
+    <!-- Common UI -->
+    <string name="next">下一步</string>
+    <string name="next_step">下一步：</string>
+    <string name="consider">可考虑</string>
+
+
+    <string name="no_internet">没有网络连接</string>
+    <string name="logout">登出</string>
+    <string name="submit">提交</string>
+    <string name="register">注册。</string>
+    <string name="login">登录</string>
+    <string name="_continue">继续</string>
+    <string name="date_of_birth">出生日期</string>
+    <string name="sign_up">注册</string>
+    <string name="resend">重新发送验证码</string>
+    <string name="mobile_number">手机号码</string>
+    <string name="please_enter_mobile_number">请输入手机号码</string>
+    <string name="enter_valid_mobile_number">请输入有效的手机号码</string>
+    <string name="enter_otp">输入验证码</string>
+    <string name="select_gender">选择性别</string>
+    <string name="gender">性别</string>
+    <string name="please_enter_your_email_address">请输入邮箱地址</string>
+    <string name="please_enter_valid_email_address">请输入有效的邮箱地址</string>
+    <string name="please_enter_your_dob">请输入出生日期</string>
+
+    <string name="terms_and_conditions">条款及细则</string>
+    <string name="rate_us">评分</string>
+    <string name="done">完成</string>
+
+    <!-- Intro Screens -->
+    <string name="intro_one_title">大量候选人可供挑选</string>
+    <string name="intro_two_title">快速办理，工人更早上岗</string>
+    <string name="intro_three_title">专人为你服务</string>
+    <string name="intro_one_title_worker">众多雇主选择</string>
+    <string name="intro_two_title_worker">专人为你服务</string>
+    <string name="intro_three_title_worker">让顶尖雇主找到你</string>
+
+    <!-- Maintenance -->
+    <string name="under_maintenance">MaidMatch 当前维护中，请稍后再试。</string>
+
+    <!-- Yes/No -->
+    <string name="yes">是</string>
+    <string name="no">否</string>
+
+    <!-- Updates -->
+    <string name="soft_update_msg">已有新版 MaidMatch 可供下载，是否立即更新？</string>
+    <string name="update">更新</string>
+    <string name="retry">重试</string>
+
+    <!-- Errors -->
+    <string name="info_internet_error">无法连接服务器！\n请检查网络连接</string>
+    <string name="info_timeout_exception_error">无法连接服务器！\n请稍后再试</string>
+
+    <!-- Employer Status -->
+    <string name="i_m_an_employer">我是雇主</string>
+    <string name="yes_i_m_a_employer">是，我是雇主</string>
+    <string name="no_i_m_not_a_employer">否，我不是雇主</string>
+
+    <!-- Navigation -->
+    <string name="suggested">推荐</string>
+    <string name="find_job">找工作</string>
+    <string name="my_jobs">我的工作</string>
+    <string name="interviews">面试</string>
+    <string name="settings">设置</string>
+    <string name="give_feedback">提供意见</string>
+    <string name="qr_code">二维码</string>
+    <string name="term_of_service">服务条款</string>
+    <string name="about_us">关于我们</string>
+    <string name="let_s_get_started">立即开始：</string>
+    <string name="your_mobile_no">你的电话号码</string>
+    <string name="go">开始</string>
+    <string name="or">或：</string>
+
+    <!-- Social Login -->
+    <string name="continue_with_facebook">使用 Facebook 继续</string>
+    <string name="continue_with_google">使用 Google 继续</string>
+    <string name="continue_with_apple">使用 Apple 继续</string>
+    <string name="by_signing_up_you_agree_to_our">注册即表示你同意</string>
+    <string name="terms_of_use">条款及细则</string>
+    <string name="and">及</string>
+    <string name="already_have_an_account">已经注册？</string>
+    <string name="didn_t_receive_a_code">未收到验证码？</string>
+
+    <!-- Profile Sections -->
+    <string name="basic_info">基本资料</string>
+    <string name="contact_info">联系资料</string>
+    <string name="edit_mobile">编辑手机</string>
+    <string name="edit_email">编辑邮箱</string>
+    <string name="i_would_like_to">我想</string>
+    <string name="profile">个人档案</string>
+    <string name="invalid">无效</string>
+    <string name="pleasE_enter_new_mobile_number">请输入新的手机号码</string>
+    <string name="pleasE_enter_new_email">请输入新的邮箱</string>
+    <string name="all_fields_required">所有字段均为必填*</string>
+    <string name="please_select_dob">请选择出生日期</string>
+    <string name="code_sent">验证码已发送至</string>
+
+    <!-- Feedback -->
+    <string name="customer_feedback">提供意见</string>
+    <string name="what_are_you_reviewing">你正在评价什么</string>
+    <string name="customer_service">客户服务</string>
+    <string name="employer">雇主</string>
+    <string name="report_a_bug">报告错误</string>
+    <string name="other">其他</string>
+    <string name="tell_us_more">请告诉我们更多</string>
+
+    <!-- Dates -->
+    <string name="contract_end_date">合同结束日期</string>
+    <string name="early_release_date">提前解约日期</string>
+    <string name="visa_end_date">签证到期日</string>
+    <string name="contract_termination_date">合同结束日期</string>
+    <string name="visa_expire_date">签证到期日</string>
+
+    <!-- Education Details -->
+    <string name="college_university_name">大专院校名称</string>
+    <string name="type_school_name">输入学校名称</string>
+    <string name="what_you_study">主修科目？（选填）</string>
+    <string name="example">例如：传播学</string>
+
+    <!-- Skills -->
+    <string name="my_skills">主要技能</string>
+    <string name="select_upto_6">（最多选 6 项）</string>
+    <string name="select_upto_3">（最多选 3 项）</string>
+    <string name="i_can_cook">我会做饭</string>
+
+    <!-- Steps -->
+    <string name="step_3_of_5">步骤 3 / 5</string>
+    <string name="step_3_of_4">步骤 3 / 4</string>
+    <string name="step_4_of_5">步骤 4 / 5</string>
+    <string name="step_4_of_4">步骤 4 / 4</string>
+
+    <!-- Work Experience -->
+    <string name="work_experience">工作经验</string>
+    <string name="latest_employer">最近雇主</string>
+    <string name="work_location">工作地点</string>
+    <string name="district">地区</string>
+    <string name="emplyer_nationality">雇主国籍</string>
+    <string name="language_spoken">语言</string>
+    <string name="family_size">家庭人数</string>
+    <string name="members_of_family">家庭成员有多少人？</string>
+    <string name="size_flat_house">单位面积</string>
+    <string name="main_duties">主要职责</string>
+    <string name="estimated_square_feet">估计面积（平方英尺）</string>
+    <string name="start_date">开始日期</string>
+    <string name="when_start_job">何时开始这份工作？</string>
+    <string name="end_date">结束日期</string>
+    <string name="employment_end">何时结束或预计结束？</string>
+    <string name="confirm_work_experience">确认：工作经验</string>
+
+    <!-- Personal Details -->
+    <string name="age_of_oldest_child">最大孩子年龄</string>
+    <string name="my_height">我的身高</string>
+    <string name="my_weight">我的体重</string>
+    <string name="religion">宗教</string>
+    <string name="language">语言</string>
+    <string name="special_course">专门课程</string>
+    <string name="education">教育程度</string>
+    <string name="years_of_experience">工作经验年数</string>
+    <string name="years">年</string>
+    <string name="years_">年</string>
+    <string name="i_have">我有</string>
+    <string name="marital_status">婚姻状况</string>
+    <string name="married">已婚</string>
+    <string name="single">未婚</string>
+    <string name="step_2_of_5">步骤 2 / 5</string>
+    <string name="step_2_of_4">步骤 2 / 4</string>
+    <string name="my_role">我的角色</string>
+    <string name="driver">司机</string>
+    <string name="female">女性</string>
+    <string name="male">男性</string>
+    <string name="nationality">国籍</string>
+    <string name="step_1_of_5">步骤 1 / 5</string>
+    <string name="step_1_of_4">步骤 1 / 4</string>
+    <string name="contract_status">合同状态</string>
+    <string name="kg">公斤</string>
+    <string name="add_work_experience">需要再新增一份工作经验吗？</string>
+    <string name="i_am_willing_to">我愿意：</string>
+    <string name="care_for_newborn_baby">照顾新生婴儿</string>
+    <string name="care_someone_with_disability">照顾残障人士</string>
+    <string name="share_room">共享房间</string>
+    <string name="share_work_with_other_helper">与另一名外佣分工</string>
+    <string name="day_off">休息日</string>
+    <string name="preferred_interview_location">优先面试地点</string>
+    <string name="i_can_interview_on">我可面试日期</string>
+    <string name="provide_reference_letter">能否提供推荐信？</string>
+    <string name="anything_else_like_to_know">还有其他想让我们知道的吗？</string>
+    <string name="step_5_of_5">步骤 5 / 5</string>
+    <string name="select_date">选择日期</string>
+    <string name="please_select_one_of_them">请至少选择一项</string>
+    <string name="please_select_marital_status">请选择婚姻状况</string>
+    <string name="age_of_my_oldest_child">我最大孩子的年龄</string>
+    <string name="current_location">当前位置</string>
+    <string name="i_am_applying_from">我目前申请地</string>
+    <string name="please_select">请选择</string>
+    <string name="do_you_have_a_valid_passport">你持有有效护照吗？</string>
+    <string name="please_select_height">请选择身高</string>
+    <string name="please_enter_weight">请输入体重</string>
+    <string name="please_select_religion">请选择宗教</string>
+    <string name="please_select_contract_status">请选择合同状态</string>
+    <string name="please_select_language">请选择语言</string>
+    <string name="please_select_location">请选择地点</string>
+    <string name="please_select_education">请选择教育程度</string>
+    <string name="please_select_expected_salary">请输入期望薪资</string>
+    <string name="please_enter_work_experience">请输入工作经验</string>
+    <string name="please_select_at_least_3_skills">请至少选择 3 项技能</string>
+    <string name="please_select_at_least_3_duties">请至少选择 1 项主要职责</string>
+    <string name="please_select_what_you_can_cook">请至少选择 1 项菜式</string>
+
+    <!-- Job Details -->
+    <string name="salary">薪资</string>
+    <string name="requirements">要求</string>
+    <string name="job_offers">职位邀请</string>
+    <string name="other_responsibility">其他职责</string>
+    <string name="accomodation">住宿安排</string>
+    <string name="coworker">同事</string>
+    <string name="additional">其他</string>
+    <string name="interested">有兴趣</string>
+    <string name="create_an_account">还没有账户？</string>
+    <string name="no_data_found">没有资料</string>
+    <string name="job_details">工作详情</string>
+    <string name="job_Details">工作详情</string>
+    <string name="invited">已邀请</string>
+    <string name="applied">已申请</string>
+    <string name="upcoming">即将进行</string>
+    <string name="completed">已完成</string>
+    <string name="cancelled">已取消</string>
+    <string name="date_and_time">日期及时间</string>
+    <string name="date_n_time">DD / MM / YYYY</string>
+    <string name="interview_location">面试地点</string>
+    <string name="reschedule">重新安排</string>
+    <string name="interview_details">面试详情</string>
+    <string name="see_job_details">查看工作详情</string>
+    <string name="get_directions">前往路线</string>
+    <string name="open_link">加入视频面试</string>
+    <string name="what_we_offer">我们提供</string>
+    <string name="upcoming_interview">即将面试</string>
+    <string name="office_interview">办公室面试</string>
+    <string name="suggest_other_date_time">建议其他日期及时间</string>
+    <string name="suggest_other_time">建议其他时间</string>
+    <string name="invitation_interview">面试详情</string>
+    <string name="thanks_text">感谢参加面试！\n\n\n雇主有消息我们会尽快通知你。</string>
+    <string name="cancelled_interview">已取消面试</string>
+    <string name="cancel_interview">取消面试</string>
+    <string name="completed_interview">已完成面试</string>
+    <string name="upcoming_interviews">即将面试</string>
+    <string name="enter_6_digit_otp_code">输入验证码</string>
+    <string name="please_select_current_location">请选择当前位置</string>
+    <string name="please_select_age">请选择年龄</string>
+    <string name="please_select_date">请选择日期</string>
+    <string name="confirm_skills">确认技能</string>
+    <string name="please_fill_all_required_fields">请填写所有必填字段*</string>
+    <string name="siblings">兄弟姐妹</string>
+    <string name="what_were_your_main_duties">你的主要职责是什么？</string>
+    <string name="reason_for_leaving">离职原因</string>
+    <string name="my_contract_was">我的合同是</string>
+    <string name="terminated">被终止</string>
+    <string name="finished">已完成</string>
+    <string name="please_select_district">请选择地区</string>
+    <string name="we_can_t_match_you_with_employers_until_you_complete_your_profile">在完成个人资料前，我们无法为你匹配雇主。</string>
+    <string name="we_ll_update_this_screen_when_we_identify_employers_who_are_a_good_match_stay_tuned">一旦找到合适雇主，我们会更新此页面，敬请留意！</string>
+    <string name="mobile">手机</string>
+    <string name="log_in">登录</string>
+    <string name="takes_just_a_few_minutes">只需几分钟！</string>
+    <string name="please_select_employer_nationality">请选择雇主国籍</string>
+    <string name="please_select_spoken_language">请选择语言</string>
+    <string name="please_select_family_size">请选择家庭人数</string>
+    <string name="please_select_flat_size">请选择单位面积</string>
+    <string name="please_select_main_duties">请选择主要职责</string>
+    <string name="please_select_start_date">请选择开始日期</string>
+    <string name="please_select_future_date">请选择未来日期</string>
+    <string name="start_date_must_be_past_date">开始日期必须为过去日期</string>
+    <string name="end_date_must_be_past_date">结束日期必须为过去日期</string>
+    <string name="end_date_can_not_past_date">结束日期不能是过去日期</string>
+    <string name="please_select_end_date">请选择结束日期</string>
+    <string name="end_date_should_be_greater_then_start_date">结束日期应晚于开始日期</string>
+    <string name="please_select_day_off">请选择休息日</string>
+    <string name="please_select_interview_on">请选择面试日期</string>
+    <string name="almost_finished">快完成了！</string>
+    <string name="add_photo_to_continue">请上传照片以继续</string>
+
+    <!-- Photo Upload -->
+    <string name="good">良好</string>
+    <string name="head_straight">头部摆正</string>
+    <string name="can_clearly_see_your_face">可清晰看到你的脸 :)</string>
+    <string name="big_smile">露出灿烂笑容！</string>
+    <string name="bad">不佳</string>
+    <string name="photo_taken_from_an_angle">照片角度不正</string>
+    <string name="photo_taken_from_too_far_away_face_unclear">照片距离太远\n（面部不清晰）</string>
+    <string name="filters_or_too_much_make_up">滤镜或化妆过浓</string>
+    <string name="add_photo">新增照片</string>
+    <string name="please_select_reason_for_leaving">请选择离职原因</string>
+    <string name="do_you_have_any_previous_domestic_worker_experience">你有任何外佣工作经验吗？</string>
+    <string name="need_helper_to_start">你希望外佣何时开始？</string>
+    <string name="as_soon_as_possible">尽快</string>
+    <string name="expected_start_date">预计开始日期</string>
+    <string name="expected_start_date_">预计开始日期</string>
+    <string name="how_flexible_start_date">你的开始日期弹性多大？</string>
+    <string name="office_location_convenience">我们哪个分行对你最方便？</string>
+    <string name="can_start">可开始</string>
+    <string name="request_interview_now">好人选很快被聘！立即安排面试，其余交给我们。</string>
+    <string name="know_arrange">告诉我们，我们可代你安排面试。</string>
+    <string name="avaliability">可上班时间</string>
+    <string name="age">年龄</string>
+    <string name="chinese_horoscope">生肖</string>
+    <string name="horoscope">星座</string>
+    <string name="family_background">家庭背景</string>
+    <string name="number_of_children">子女数目</string>
+    <string name="education_level">教育程度</string>
+    <string name="special_coursework">专门课程</string>
+    <string name="main_skills">主要技能</string>
+    <string name="expectations">期望</string>
+    <string name="refrence_letter_avaliable">有推荐信</string>
+    <string name="size_home">住宅面积</string>
+    <string name="employer_nationality">雇主国籍</string>
+    <string name="household_size">家庭人数</string>
+    <string name="select_interview_date">选择面试日期</string>
+    <string name="select_interview_date_time">选择日期及时间</string>
+    <string name="select_interview_time">选择面试时间</string>
+    <string name="profile_strength">档案状态</string>
+    <string name="please_upload_a_photo">请上传照片。</string>
+    <string name="please_update_your_contract_end_date">请更新合同结束日期。</string>
+    <string name="please_update_your_contract_end_datewith_employers">请更新合同结束日期以匹配雇主。</string>
+    <string name="we_can_t_match_you_with_employers_until_you_add_a_photo">在上传照片前，我们无法为你匹配雇主。</string>
+    <string name="we_can_t_match_you_with_employers_until_you_complete_profile">在完成个人资料前，我们无法为你匹配雇主。</string>
+    <string name="role">我的角色</string>
+    <string name="family">家庭</string>
+    <string name="select_family">请选择</string>
+    <string name="children">子女</string>
+    <string name="languages">语言</string>
+    <string name="cooking">烹饪</string>
+    <string name="care_for_someone_with_disability">照顾残障人士</string>
+    <string name="share_a_room">共享房间</string>
+    <string name="share_work_with_another_helper">与另一名外佣分工</string>
+    <string name="reference_letter_available">有推荐信</string>
+    <string name="anything_that_you_would_like_us_to_know">工作描述</string>
+    <string name="pending">待处理</string>
+    <string name="suspended">已暂停</string>
+    <string name="banned">已停权</string>
+    <string name="hold">保留</string>
+    <string name="search">候选人</string>
+    <string name="applicants">申请者</string>
+    <string name="our_services">我们的服务</string>
+    <string name="average">平均</string>
+    <string name="ex_5">例：5</string>
+    <string name="domestic">本地</string>
+    <string name="overseas">海外</string>
+    <string name="confirm_">确认（</string>
+    <string name="_skill">）技能</string>
+
+    <string name="no_preference">无偏好</string>
+    <string name="no_preference_">无偏好</string>
+    <string name="_main_duties">）主要职责</string>
+    <string name="ex_1000">例：1000</string>
+    <string name="do_you_expect_to_be_released_early_by_your_employer">你预期雇主会提前放行你吗？</string>
+    <string name="i_am_seeking">我正在寻找</string>
+    <string name="should_speak">应会说</string>
+    <string name="helpers_nationality">外佣国籍</string>
+    <string name="helper_nationality_">外佣国籍</string>
+    <string name="helpers_current_location">外佣目前所在地</string>
+    <string name="overseas_experience">海外工作经验</string>
+    <string name="overseas_experience_">海外工作经验</string>
+    <string name="please_select_special_course">请选择专门课程</string>
+    <string name="please_select_should_speak">请选择语言要求</string>
+    <string name="please_select_helpers_nationality">请选择外佣国籍</string>
+    <string name="please_select_helpers_current_location">请选择外佣所在地</string>
+    <string name="full_name">全名</string>
+    <string name="your_nationality">你的国籍</string>
+    <string name="ex__75">例：95</string>
+    <string name="please_select_your_nationality">请选择你的国籍</string>
+    <string name="please_select_your_location">请选择你的所在地</string>
+    <string name="please_enter_size_of_flat__">请输入住宅面积</string>
+    <string name="please_select_your_nationality_first">请先选择你的国籍</string>
+    <string name="almost_there">快完成了！</string>
+    <string name="tell_us_more_about_yourself__">告诉我们更多关于你的信息，好让我们为你匹配合适人选。</string>
+    <string name="apply_job">申请工作</string>
+    <string name="cancel_application">取消申请</string>
+    <string name="clear">清除</string>
+    <string name="advanced_filter">进阶筛选</string>
+    <string name="all">全部</string>
+    <string name="any">任何</string>
+    <string name="if_you_can_t_attend_please_reschedule_or_cancel_at_least_24_hours_in_advance">如未能出席，请至少提前 24 小时改期或取消。</string>
+    <string name="confirm_main_duties">确认主要职责</string>
+    <string name="years_old">岁</string>
+    <string name="please_select_gender">请选择性别</string>
+    <string name="please_enter_age">请输入年龄</string>
+    <string name="helper_s_accommodation">外佣住宿</string>
+    <string name="will_your_helper_have_a_co_worker">你的外佣需要与同事共事吗？</string>
+    <string name="expected_salary__Maximum">期望薪资</string>
+    <string name="salary__min">最低</string>
+    <string name="salary__max">最高</string>
+    <string name="expected_salary">期望薪资</string>
+    <string name="HKD">港元</string>
+    <string name="HKD_">（港元）</string>
+    <string name="offer_higher_salary_for_the_right_candidate_">愿为合适人选提供更高薪资？</string>
+    <string name="offer_performance_bonus">提供绩效奖金</string>
+    <string name="offer_extra_holiday_leave">提供额外假期</string>
+    <string name="_4990">4990 港元</string>
+    <string name="please_select_helper_s_accommodation">请选择外佣住宿</string>
+    <string name="please_enter_expected_salary">请输入期望薪资</string>
+    <string name="size_of_home">住宅面积</string>
+    <string name="reschedule_request">改期申请</string>
+    <string name="thank_you_for_attending_the_ninterview_n_nwe_ll_let_you_know_asap_if_we_hear_nback_from_the_employer">感谢参加面试！\n\n一旦雇主有回复，我们会尽快通知你。</string>
+    <string name="matched">已匹配</string>
+    <string name="interview">面试</string>
+    <string name="video_interview">视频面试</string>
+    <string name="interview_the_candidate__">通过视频或电话远程面试</string>
+    <string name="interview_at_one__">在我们的办公室面试</string>
+    <string name="see_profile">查看档案</string>
+    <string name="interview_request">面试邀请</string>
+    <string name="we_re_still_confirming_">我们仍在与申请者确认面试详情。</string>
+    <string name="if_you_re_interested_">若想发出聘用邀请，请告诉我们。</string>
+    <string name="our_staff_can_then_reach">我们的团队将与你联系，讨论下一步。</string>
+    <string name="we_ll_notify_you_">如候选人接受面试邀请，我们将通知你。</string>
+    <string name="got_it">知道了！</string>
+    <string name="we_ve_found_applicants_">我们找到对你的工作感兴趣的申请者！</string>
+    <string name="let_s_see">看看</string>
+    <string name="schedule_later">稍后安排</string>
+    <string name="schedule_now">立即安排</string>
+    <string name="this_candidate_is_interested_">此候选人对你的工作感兴趣！</string>
+    <string name="tell_us_more_about_your_">告诉我们更多你的需求，好让我们匹配合适外佣。</string>
+    <string name="start">开始</string>
+    <string name="pending_interview">待面试</string>
+    <string name="extend_offer">发出聘用邀请</string>
+    <string name="rate_me">为我评分</string>
+    <string name="chat">聊天</string>
+    <string name="tell_us_how_we_re_doing_">告诉我们你的意见？</string>
+    <string name="tell_us_your_requirements_">告诉我们你的需求，好让我们匹配合适外佣。</string>
+    <string name="my_job_offers">我的工作邀请</string>
+    <string name="name">姓名</string>
+    <string name="thank_you_for_the_info">感谢你的资料！</string>
+    <string name="thanks_for_the_info">感谢你的资料！</string>
+    <string name="we_will_let_you_know_if_employers_invite_you_for_an_interview">集中管理与雇主的所有面试。</string>
+    <string name="browse_jobs_from_hundreds_of_employers">浏览数百个可用工作机会。</string>
+    <string name="tap_here_anytime_if_you_need_assistance_from_our_staff_we_re_here_to_serve_you">如需协助，随时点击此处与我们联系。</string>
+    <string name="expiring">开放中（即将到期）</string>
+    <string name="expired">已过期</string>
+    <string name="closed">已关闭</string>
+    <string name="start_date_">开始日期</string>
+    <string name="asap">尽快</string>
+    <string name="account_manager">客户经理</string>
+    <string name="offer_expires">邀请到期</string>
+    <string name="edit">编辑</string>
+    <string name="cancel_offer">关闭工作邀请</string>
+    <string name="close_offer">关闭邀请</string>
+    <string name="reactivate">重新启用</string>
+    <string name="edit_job">编辑工作</string>
+    <string name="employer_family_Details">雇主家庭资料</string>
+
+    <string name="additional_info">其他信息</string>
+    <string name="minumum_education">最低学历</string>
+    <string name="last_question">最后一题！</string>
+    <string name="skills">技能</string>
+    <string name="helper_accomodation">外佣住宿</string>
+    <string name="sq_ft">平方英尺</string>
+    <string name="sq_ft_">（平方英尺）</string>
+    <string name="bonus">奖金</string>
+    <string name="extra">假期</string>
+    <string name="start_asap">立即开始</string>
+    <string name="elderly_Age_65">长者（65 岁以上）</string>
+
+    <string name="no_jobs_found">找不到工作</string>
+    <string name="no_applicants_found">找不到申请者</string>
+    <string name="job_listing">工作列表</string>
+    <string name="please_enter_salary">请输入薪资</string>
+    <string name="please_enter_min_salary">请输入最低薪资</string>
+    <string name="please_enter_max_salary">请输入最高薪资</string>
+    <string name="salary_must_be_greater_then_4990">最低薪资需 ≥ $4,990</string>
+
+    <string name="we_will_get_back_to_you_soon_with_suggested_candidates">专属客户经理将很快联系你并推荐候选人。</string>
+    <string name="in_the_meantime_browse_candidates_from_our_extensive_database">同时，你可以浏览我们庞大的外佣数据库。</string>
+    <string name="are_you_sure_want_to_remove">确定要移除吗？</string>
+    <string name="are_you_sure_want_to_remove_applicant">确定要移除此申请者吗？</string>
+    <string name="are_you_sure_you_want_to_change_account_managers">确定要更换客户经理吗？</string>
+    <string name="are_you_sure_want_to_remove_job">确定要拒绝此工作邀请吗？</string>
+    <string name="are_you_sure_want_to_change_office_location">确定要更改办公地点吗？新地点的客户经理将协助你。</string>
+    <string name="take_care_of_new_born_baby">照顾新生婴儿</string>
+    <string name="willing_to_share_room">愿意共享房间</string>
+    <string name="co_worker">同事</string>
+    <string name="saturday_off">星期日休息</string>
+    <string name="_79_candidates">候选人</string>
+    <string name="_helpers">外佣</string>
+    <string name="as_quickly_as_possible">越快越好</string>
+    <string name="please_select_interview_date">请选择面试日期</string>
+    <string name="please_select_interview_time">请选择面试时间</string>
+
+    <string name="we_ll_notify_you_if_the_employer_is_interested">如雇主有兴趣，我们会通知你。</string>
+    <string name="we_ll_notify_you_if_the_candidate_is_interested">如候选人有兴趣，我们会通知你。</string>
+    <string name="you_have_a_new_interview_request_from_an_employer">你收到雇主的新面试邀请！</string>
+    <string name="we_have_found_candidates_interested_in_job_offer">我们找到对你工作有兴趣的候选人。</string>
+    <string name="this_candidate_is_intersted_in_your_job_offer">此候选人对你的工作有兴趣！</string>
+    <string name="we_will_let_you_know_if_the_candidate_accept_the_interview_request">如候选人接受面试邀请，我们会通知你。</string>
+    <string name="we_will_let_you_once_we_confirm_interview_details_with_the_candidate">确认面试详情后，我们会通知你！</string>
+    <string name="_6_interviews_scheduled">已安排的面试</string>
+    <string name="interview_scheduled">已安排的面试</string>
+    <string name="no_interview_found">找不到面试</string>
+    <string name="job_list">针对哪个工作邀请？</string>
+    <string name="job_offer">工作邀请</string>
+    <string name="no_job_offer">没有工作邀请</string>
+    <string name="to_be_discuss">有待商议</string>
+    <string name="we_ll_let_you_know_if_the_candidate_is_interested">如候选人有兴趣，我们会通知你。</string>
+    <string name="thank_you">谢谢！</string>
+    <string name="back_to_main_page">返回主页</string>
+
+    <string name="set_to_private">设为私人</string>
+    <string name="set_to_public">设为公开</string>
+    <string name="stay_public">保持公开</string>
+    <string name="stay_invisible">保持隐身</string>
+    <string name="please_enter_address">请输入地址</string>
+    <string name="set_to_private_profile">设为私人？你的档案将不再向雇主显示。</string>
+    <string name="set_to_public_profile">设为公开？你的档案将向雇主显示。</string>
+    <string name="profile_status">档案状态</string>
+
+    <string name="failed_to_upload_image">上传图片失败</string>
+    <string name="upload">上传</string>
+    <string name="downloading_file">正在下载文件…</string>
+    <string name="open_with">打开方式</string>
+    <string name="no_record_found">找不到记录</string>
+
+    <string name="image">圖片</string>
+    <string name="save">存储</string>
+
+    <string name="month">月份</string>
+    <string name="year">年份</string>
+    <string name="accept">接受</string>
+    <string name="change">改变</string>
+    <string name="decline">拒绝</string>
+    <string name="city">城市</string>
+    <string name="confirm">确认 </string>
+    <string name="email">电子邮件</string>
+
+    <string name="please_select_doc">附上文件</string>
+    <string name="get_started">开始</string>
+    <string name="active">活跃</string>
+    <string name="inactive">非活跃</string>
+    <string name="height">身高</string>
+    <string name="weight">体重</string>
+    <string name="later">稍后</string>
+    <string name="notifications">通知</string>
+    <string name="verification">验证</string>
+    <string name="location">位置</string>
+    <string name="about">关于我们</string>
+    <string name="_privacy_policy">隐私政策</string>
+
+
+    <string name="are_you_sure_delete">您确定要删除此工作机会吗？</string>
+    <string name="are_you_sure_cancel">您確定要關閉此工作機會嗎？</string>
+    <string name="experience">经验</string>
+    <string name="yesterday">昨天</string>
+    <string name="you_want_to_logout">确定要登出吗？</string>
+    <string name="are_you_sure_want_to_cancel">您確定需要取消嗎？</string>
+    <string name="please_enter_your_email">请输入电邮地址</string>
+    <string name="job_location">工作地点</string>
+    <string name="no_chat_found">暂无对话。</string>
+    <string name="choose">选择</string>
+    <string name="overseas_login_popup">我们已收到您提交的申请。\n\n如果您被选中进行面试，我们当地的合作伙伴将联络您并进行后续步骤。</string>
+    <string name="you_can_apply_to_job_offers_from_this_section">您可以在此部分申請工作職位。</string>
+    <string name="please_choose">请选择</string>
+    <string name="how_is">到目前为止</string>
+    <string name="doing_so_far">进度如何？</string>
+    <string name="interpreter">翻译员</string>
+    <string name="attachment_">[附件]</string>
+
+    <string name="suggested_message">當我們配對了合適的僱主時，我們會更新此屏幕。敬請期待！</string>
+    <string name="suggested_message_employe">当我们为您配对到合适的佣工时，我们将更新此页面。</string>
+
+    <string name="restricted_message">请注意：在签署合同前，不得在 MaidMatch 分享联系方式（如电话、邮箱、地址、社交媒体或会面地点）。任何违规可能导致账户被暂停或停权。</string>
+    <string name="jan">1月</string>
+    <string name="fab">2月</string>
+    <string name="mar">3月</string>
+    <string name="apr">4月</string>
+    <string name="may">5月</string>
+    <string name="jun">6月</string>
+    <string name="july">7月</string>
+    <string name="aug">8月</string>
+    <string name="sept">9月</string>
+    <string name="oct">10月</string>
+    <string name="nov">11月</string>
+    <string name="dec">12月</string>
+
+
+    <string name="extend_job_offer_message">要将邀请延长 30 天吗？</string>
+    <string name="employee_ban_message">您的帳戶已被禁止。如需進一步幫助，請聯繫客戶支持</string>
+    <string name="back">回来</string>
+    <string name="back_to_main">返回主页</string>
+
+    <string name="let_us_find_ur_match">让我们来为您找到合适的配对。</string>
+    <string name="thanks_for_submitting">谢谢您的提交!.</string>
+
+    <string name="login_">登录</string>
+    <string name="please_select_office_location">请选择办公地点</string>
+    <string name="please_select_minimum_education">请选择最低学历</string>
+    <string name="salary_expectations">薪資期望</string>
+    <string name="_search">寻找</string>
+    <string name="iam_interested">我有兴趣</string>
+    <string name="adjust_your_search_criteria">调整您的搜索条件以找到合适的应徵者</string>
+    <string name="as_soon_as_there_a_match">一旦有符合的结果，我们会在这里显示出来。</string>
+    <string name="no_applications_yet">目前还没有申请。别担心，它们很快就会来了！</string>
+    <string name="stay_tuned">请继续关注！</string>
+    <string name="to_get_started">开始吧，邀请佣工来面试！</string>
+    <string name="are_you_sure_no_longer_interested">你确定你不再感兴趣吗？</string>
+    <string name="no_completed_interviews_yet">还没有完成的面试</string>
+    <string name="if_you_need_to_cancel_an_interview">如果您需要取消面试，请至少提前24小时通知。</string>
+    <string name="are_you_sure_cancel_interview_request">你确定要取消面试邀请吗？</string>
+    <string name="no_upcoming_interviews_yet">还没有即将进行的面试</string>
+    <string name="are_you_sure_cancel_interview">你确定要取消面试吗？</string>
+    <string name="to_reschedule_an_interview">请打开下面的预约记录以重新安排面试。</string>
+    <string name="ready_to_extend_an_offer_let_us_know_so_we_can_assist_you_with_next_steps">准备好发出工作录取了吗？请告诉我们，以便我们协助您接下来的步骤。</string>
+    <string name="interview_again">再次面试</string>
+    <string name="start_hiring_">开始招聘</string>
+    <string name="_New">新增</string>
+
+    <string name="would_you_like_to_reactivate_your_Job_offer">你想重新激活你的工作录取吗？</string>
+    <string name="ready_to_start_hiring">准备好开始招聘了吗？</string>
+    <string name="itll_take_5_minutes">大概需要5分钟。</string>
+    <string name="my_account">我的账户</string>
+    <string name="address">地址</string>
+    <string name="contact">联系</string>
+    <string name="phone_number">电话号码</string>
+    <string name="social_accounts">社交账户</string>
+    <string name="facebook">Facebook</string>
+    <string name="not_Connected">没有连接</string>
+    <string name="disconnect">中断</string>
+
+    <string name="change_phone_no">修改电话号码</string>
+    <string name="change_email">修改电子邮件</string>
+    <string name="email_sent">电子邮件已发送！</string>
+    <string name="email_verification_sent">已发送验证邮件至 </string>
+    <string name="please_check">请确认。</string>
+    <string name="current_address">现在的地址</string>
+    <string name="add_to_calendar">加入日历</string>
+    <string name="schedule_interview">预约面试</string>
+    <string name="share">分享</string>
+    <string name="passport_expiry_date">护照有效期</string>
+    <string name="reactivate_offer">重新启动优惠</string>
+    <string name="offer_location">办公室位置</string>
+    <string name="google">Google</string>
+    <string name="my_profile">我的个人档案</string>
+    <string name="its_a_match">配对成功！</string>
+    <string name="ypur_job_offer_has_expired">您的工作录取已过期</string>
+    <string name="a_candidate_is_intersted_in_your_job_offer">一位应征者对您的工作取录感兴趣。</string>
+    <string name="please_repost_if_you_would_like_us_to_continue_assisting_you">请重新发文，如果您希望我们继续协助您。</string>
+    <string name="your_phone_number_has_been_successfully_changed">您的电话号码已成功更改。</string>
+    <string name="kindly_provide_more_details_about_the_issue_so_we_can_work_to_resolve_it">请提供更多关于这个问题的细节，以便我们解决问题。</string>
+    <string name="please_tell_use_more_about_your_expirence_so_we_can_improve">请告诉我们更多关于您的体验，以便我们改善我们的服务。</string>
+    <string name="tell_us_your_requirements_so_we_can_match_you_with_the_right_helper">提供更多您的数据让我们为您匹配合适的佣工。</string>
+
+    <string name="no_invites_yet_dont_worry_theyll_come_soon">尚未收到邀请。不要担心，它们很快就会到来！</string>
+    <string name="interview_remotely_by_video_or_phone">通过视像或电话进行远程面试</string>
+    <string name="request_interview">请求面试</string>
+    <string name="completed_interviews_will_appear_here">完成的面试将会在这里显示。</string>
+    <string name="if_you_need_to_cancel_an_interview_please_do_so_at_least_24_hours_in_advance">如果您需要取消面试，请至少提前24小时通知。</string>
+    <string name="these_applicants_are_interested_in_your_job_offer">这些申请人对您的工作招聘感兴趣。</string>
+    <string name="reject_application">一旦删除，他们将不再作为潜在匹配出现。</string>
+    <string name="jobs_youve_applied_to_are_shown_here">此处显示您申请的职位。</string>
+    <string name="if_youre_invited_to_apply_for_a_job_well_show_it_here">" 如果您受邀申请工作，我们将在此处显示。"</string>
+    <string name="well_let_you_know_if_the_candidate_accepts">我们会告诉您求职者是否接受</string>
+    <string name="to_schedule_an_interview_later_just_find_the_applicant_under_matched">如果您以后想安排面试，您可以在“已配对”中找到申请人。</string>
+    <string name="are_you_sure_you_want_to_cancel_your_application">您确实要取消您的申请吗？</string>
+    <string name="this_section_isnt_ready_yet_you_can_qualified_employers_under_find_job">此部分尚未准备好。您可以在“寻找工作”下找到合格的雇主。</string>
+    <string name="enter_mobile_no">输入手机号码</string>
+    <string name="please_fill_email_id_first">输入邮箱</string>
+    <string name="so_we_can_send_you_qualified_candidates">因此我们可以为您提供合资格的应征者。</string>
+    <string name="once_a_referral_has_been_approved">一旦推荐获得批准，我们将在您的朋友开始新合约后的2-3周内将奖励存入您的银行账户。</string>
+    <string name="skill">) 技能</string>
+    <string name="incomplete_profile">不完整的个人档案</string>
+    <string name="photo_required">需要照片</string>
+    <string name="update_visa_expiry_date">更新签证失效日期</string>
+    <string name="update_contract_end_date">更新合同到期日</string>
+    <string name="well_let_you_know_if_the_employer_accepts">如果雇主接受，我们会通知您！</string>
+    <string name="we_cant_match_you_with_employers_until_you_add_a_photo">如果您没有添加照片，我们无法为您配对雇主。</string>
+    <string name="please_complete_your_profile_to_match_with_employers">您的个人档案不完整。请完成您的个人档案以配对雇主。</string>
+    <string name="please_update_your_visa_expiry_date_to_match_with_employers">请更新您的签证失效日期以配对雇主。</string>
+    <string name="please_update_your_contract_end_date_to_match_with_employers">请更新您的合同结束日期以配对雇主。</string>
+    <string name="decline_invitation_to_apply">您确认您要移除这个工作？</string>
+
+    <string name="reschedule_interview">重新安排面试</string>
+    <string name="want_to_change_location">你确定要改变你的位置吗？</string>
+    <string name="change_location">改变位置</string>
+    <string name="please_fill_in_at_least_one_field">请填写至少一个字段*</string>
+    <string name="age_must_be_65_or_over">年龄必须 65 岁或以上</string>
+    <string name="age_must_be_120">年龄必须小于 120</string>
+    <string name="notify_sub_text">以便我们在找到合适匹配时通知你。</string>
+    <string name="notify_head_text">开启通知</string>
+
+    <string name="let_s_go">出发></string>
+
+    <string name="you_have_completed_your_registration_and_are_one_step_closer_to_finding_the_perfect_job_match">您已完成注册，距离找到完美的工作又近了一步。</string>
+    <string name="please_provide_detailed_job_description">请提供详细的职位描述</string>
+    <string name="check_here_to_view_workers_who_have_applied_for_your_job_offer">查看求职者及已确认匹配。</string>
+    <string name="view_your_interview_schedule_in_this_section">追蹤即將到來的採訪。</string>
+    <string name="send_interview_request">发送面试请求</string>
+
+    <string name="i_will_upload_later">我稍后会上传</string>
+    <string name="draft">草稿</string>
+    <string name="delete">刪除</string>
+    <string name="deleted">已刪除</string>
+    <string name="open">开启</string>
+    <string name="extend_offer_for_another_30_days">要将邀请延长
+30 天吗？</string>
+    <string name="change_branch_office_to">选择新办公地点</string>
+    <string name="remove_applicant">移除申请者</string>
+    <string name="not_interested">不感兴趣</string>
+    <string name="job_description">工作描述</string>
+    <string name="no_invit3es_yet_don_t_worry_nthey_ll_come_soon">尚无邀请，别担心，
+很快就会有！</string>
+    <string name="preferred_interview_locations">优先面试地点</string>
+    <string name="are_you_sure">你确定吗？</string>
+    <string name="correspondence_address_if_different_from_residential_address">通讯地址</string>
+    <string name="correspondence_address_if_different_from_residential_address2">通讯地址 2</string>
+    <string name="residential_address">住宅地址</string>
+    <string name="your_5_star_reviews_mean_a_lot_to_us_we_would_greatly_appreciate_if_you_can_take_a_quick_moment_to_rate_us_on_our_google_business_page">你的五星评论对我们非常重要！请花一点时间在我们的 Google 商业页面评分。</string>
+    <string name="may_be_later">稍后再说</string>
+    <string name="residential_address_2">住宅地址 2</string>
+    <string name="your_satisfaction_is_our_priority_tell_us_why_your_account_manager_isn_t_meeting_your_needs_and_we_ll_match_you_with_a_new_one_right_away">你的满意是我们的首要。告诉我们为何客户经理未能满足你的需要，我们会立即为你匹配新经理。</string>
+    <string name="interview_upcoming">即将面试</string>
+    <string name="worker_available">工人可上班时间</string>
+    <string name="in_review">审核中</string>
+    <string name="thank_you_for_your_feedback">感谢您的反馈。</string>
+    <string name="thank_you_feedback_content_main"><![CDATA[接下来会发生什么：  <br><br>• 我们的团队将阅读您的评论，以了解您的体验。<br> • 我们可能会直接联系您，了解更多细节。<br> • 请回来查看我们是如何通过像您这样的客户评论不断改进的。<br><br> 再次感谢您抽出宝贵时间提供反馈。我们致力于持续改进，而您在这个过程中扮演着重要角色。]]></string>
+    <string name="domestic_helper">外佣</string>
+    <string name="domicile_address">户籍地址</string>
+    <string name="present_address">现住地址</string>
+    <string name="return_to_main_menu">返回主菜单</string>
+    <string name="worker_current_location">外佣目前所在地</string>
+    <string name="reset">重设</string>
+    <string name="clear_filter">清除筛选</string>
+    <string name="start_date_cannot_be_in_the_past">开始日期不能早于今日</string>
+    <string name="if_different_from_residential_address">（若与住宅地址不同）</string>
+    <string name="please_accept_the_interview_to_confirm_the_appointment">请接受面试以确认预约！</string>
+    <string name="to_reschedule_an_interview_please_open_the_appointment_record_below">如需改期，请开启以下预约记录。</string>
+    <string name="fixed_amount">固定金额</string>
+    <string name="confirm_details">确认详情</string>
+    <string name="please_enter_minimum_salary">请输入最低薪资</string>
+    <string name="please_enter_maximum_salary">请输入最高薪资</string>
+    <string name="maximum_salary_should_be_greater_than_minimum_salary">最高薪资应高于最低薪资</string>
+    <string name="please_enter_the_fixed_amount">请输入薪资</string>
+    <string name="profile_details">档案详情</string>
+    <string name="log_in_with_apple">使用 Apple 登录</string>
+    <string name="log_in_with_google">使用 Google 登录</string>
+    <string name="log_in_with_facebook">使用 Facebook 登录</string>
+    <string name="turn_on_notfications_to_know_when_you_have_a_match">开启通知以接收新匹配、消息及面试提醒</string>
+    <string name="skip_for_now">稍后再说</string>
+    <string name="takes_5_7_minutes">需时 5–7 分钟。</string>
+    <string name="check_here_for_personalized_job_recommendations_from_our_team">在此查看我们为你量身推荐的工作。</string>
+    <string name="next_step_indo">为完成申请，我们需要你提供一些重要信息，以便验证身份并向雇主展示你的档案。
+
+立即开始！</string>
+    <string name="feedback">意见</string>
+    <string name="scan">扫描</string>
+    <string name="the_elderly_age_should_be_more_than_65">年龄必须 65 岁或以上</string>
+    <string name="the_age_should_be_less_than_150">年龄必须小于 120</string>
+    <string name="driving">驾驶</string>
+    <string name="provide_care_for_elderly">照顾长者</string>
+    <string name="expanded_profile">扩充档案</string>
+    <string name="baby_care">婴儿照顾</string>
+    <string name="has_cared_for">曾照顾</string>
+    <string name="experienced_in">具备经验</string>
+    <string name="extend">延长</string>
+    <string name="_1_review_the_uploaded_image">1. 检查已上传影像</string>
+    <string name="please_select_the_expected_start_date">请选择预计开始日期</string>
+    <string name="complete">完成</string>
+    <string name="we_couldn_t_determine_your_location_please_select_your_country_to_continue">未能检测你的位置。请选择国家以继续</string>
+    <string name="review_image">检视图片</string>
+    <string name="are_you_sure_you_want_to_decline_this_interview_will_get_cancelled_once_declined">确定要拒绝？此面试将被取消。</string>
+    <string name="suggested_date_and_time">建议日期及时间</string>
+    <string name="declined_interview">已拒绝面试</string>
+    <string name="email_id">邮箱</string>
+    <string name="password">密码</string>
+    <string name="re_enter_password">重新输入密码</string>
+    <string name="please_ensure_your_password_has_a_minimum_of_8_characters">密码须至少 8 个字符</string>
+    <string name="forgot_password">忘记密码？</string>
+    <string name="or_email">或</string>
+    <string name="continue_with_email">以邮箱继续</string>
+    <string name="incomplete">未完成</string>
+    <string name="password_should_be_minimum_8_characters">密码须至少 8 个字符</string>
+    <string name="visa_expiry_date_must_be_after_early_release_date">提前解约日期应早于签证到期日</string>
+    <string name="i_don_t_have_my_passport_because">我没有护照，因为</string>
+    <string name="you_are_one_step_closer_to_finding_the_perfect_job_match">你离找到理想工作又近一步。</string>
+    <string name="join_with_google_meet">加入视频面试</string>
+    <string name="forgot_password_link">请输入您账户使用的邮箱地址，我们将发送重置密码的链接给您。</string>
+    <string name="create_password">创建密码</string>
+    <string name="before_we_can_process_your_application_we_first_need_to_verify_your_identity">在我们处理您的申请之前，我们首先需要验证您的身份。</string>
+    <string name="click_on_the_steps_below_to_learn_more">点击以下步骤以了解更多信息：</string>
+    <string name="identity_verification">身份驗證</string>
+    <string name="thanks_upload_passport">謝謝！我們的團隊將審核提交的內容以確保其符合要求。如果您想重新提交，請返回上一畫面並選擇「再次上傳」。</string>
+    <string name="age_of_elderly_person_you_have_provided_care_for">您照顧的老人的年齡</string>
+    <string name="which_age_groups_have_you_cared_for_in_your_previous_roles">您在之前的職位中關注過哪些年齡層的人？</string>
+    <string name="tasks_you_have_performed_while_caring_for_children">您在照顧孩子時執行的任務</string>
+
+    <string name="age_group_newborn">新生婴儿（0–1 岁）</string>
+    <string name="age_group_infant">幼儿（1–3 岁）</string>
+    <string name="age_group_toddler">学步儿（3–5 岁）</string>
+    <string name="age_group_child">儿童（5–12 岁）</string>
+    <string name="age_group_teen">青少年（13–18 岁）</string>
+    <string name="task_changing_diapers">更换尿片</string>
+    <string name="task_feeding">喂食</string>
+    <string name="task_preparing_food">准备食物</string>
+    <string name="task_sterilizing_bottles">消毒奶瓶</string>
+    <string name="task_night_care_baby">夜间照顾婴儿</string>
+    <string name="task_night_care_toddler">夜间照顾幼童/儿童</string>
+    <string name="task_special_needs_care">照顾有特殊需要的儿童</string>
+    <string name="task_assist_daily_activities">协助日常活动</string>
+    <string name="task_medication_management">照顾有特殊需要的长者</string>
+    <string name="task_monitoring_health">可上班</string>
+    <string name="task_mobility_assistance">协助行动（如轮椅）</string>
+    <string name="task_meal_preparation">准备膳食</string>
+    <string name="task_physical_therapy">协助物理治疗</string>
+    <string name="task_special_needs_elderly">照顾有特殊需要的长者</string>
+    <string name="task_general_cleaning">一般清洁</string>
+    <string name="task_furniture_care">家具护理</string>
+    <string name="task_washing_machine">洗衣机</string>
+    <string name="task_bed_making">铺床</string>
+    <string name="task_window_cleaning">清洁窗户</string>
+    <string name="task_ironing">烫衣</string>
+    <string name="task_sewing">缝纫</string>
+    <string name="task_hand_washing">手洗衣物</string>
+    <string name="task_floor_cleaning">清洁地板</string>
+    <string name="task_vacuum_cleaning">吸尘</string>
+
+
+
+    <string name="_2_if_details_are_clear_select_submit">2. 如果信息清楚，请选择“提交”</string>
+
+    <string name="my_application">我的申请</string>
+    <string name="we_re_here_to_assist_if_you_need_help_obtaining_any_of_the_items_below">如果您在获取下列任一项目时需要帮助，我们将为您提供协助。</string>
+    <string name="don_t_have_your_passport">没有护照？</string>
+    <string name="not_uploaded">未上传</string>
+    <string name="indonesion_id">印尼身份证</string>
+    <string name="birth_certificate">出生证明</string>
+    <string name="education_certificate">教育证书</string>
+    <string name="family_certificate">家庭证明</string>
+    <string name="please_follow_the_steps_below_to_upload_a_photo_of_your_passport_the_passport_date_can_be_valid_or_expired">请按照以下步骤上传您的护照照片。（护照日期可以是有效的或已过期。）</string>
+    <string name="step_1_open_your_passport_to_the_photo_page">步骤1：打开护照至照片页。</string>
+    <string name="step_2_ensure_your_passport_expiration_date_name_date_of_birth_and_place_of_birth_are_clearly_visible_before_capturing_the_image">步骤2：拍照前请确保护照的有效期、姓名、出生日期和出生地清晰可见。</string>
+    <string name="step_3_tap_upload">步骤3：点击“上传”。</string>
+    <string name="click_to_view_sample">点击查看示例</string>
+
+    <string name="my_job_invited">我被邀请的职位</string>
+    <string name="my_job_applied">我申请的职位</string>
+
+
+    <string name="please_select_slot">请选择时间</string>
+    <string name="you_want_to_disconnect">你想断开连接吗？</string>
+    <string name="change_password">修改密码</string>
+    <string name="file_size_10mb_greater">文件大小不得超过10 MB</string>
+    <string name="please_select_valid_document_type">请选择有效的文件类型</string>
+    <string name="_3_if_not_choose_upload_again">3. 如果不清楚，请选择“重新上传”</string>
+    <string name="interview_now">立即面试</string>
+    <string name="it_s_lost_stolen">丢失/被盗</string>
+    <string name="i_have_my_passport_but_it_s_expired">我有护照，但已过期</string>
+    <string name="i_ve_never_applied_for_a_passport_before">我从未申请过护照</string>
+    <string name="incorrect_information_can_impact_the_success_of_your_application">错误的信息可能影响您的申请成功率</string>
+    <string name="next_step_filipino">要完成您的申请并向雇主展示您的个人资料，您首先需要满足几项重要要求。这些要求由菲律宾政府规定，以便我们判断您是否符合海外工作的资格。让我们开始吧！</string>
+    <string name="have_you_worked_abroad_before">您曾在海外工作过吗？</string>
+    <string name="i_have_worked_in">我曾在以下地方工作过：</string>
+
+    <string name="peos_certificate">PEOS证书</string>
+    <string name="e_registration">电子注册</string>
+    <string name="tesda">TESDA</string>
+    <string name="indonesian_id">印尼身份证</string>
+    <string name="e_registration_step"><![CDATA[
+ The <b>海外劳工部 (DMW)</b>要求所有海外工作者在其在线平台上注册。要完成此流程，您需要一份有效护照。<br/><br/>
+注册通常需要约<b>15分钟</b>完成。<br/><br/>
+请按照以下步骤操作：<br/>
+<b>步骤1：</b>访问<i>DMW电子注册</i>平台并完成注册。<br/><br/>
+<b>步骤2：</b>注册后，您将收到一份工作者信息表。请使用Adobe Scan（适用于Android和iOS免费）等扫描应用，将整份表格以<b>PDF格式</b>扫描为高质量扫描件。<br/><br/>
+请确保扫描件清晰，所有字段均易于辨识。（<i>请参阅下方示例。</i>）<br/><br/>
+<b>步骤3：</b>选择下方的“<b>上传</b>”按钮，上传您的工作者信息表。这样我们即可确认您已成功完成电子注册。
+]]>
+    </string>
+    <string name="tesda_info"><![CDATA[
+ <p>最后一步是确保您拥有一份<b>有效的TESDA家政工作NC II证书</b>，这是海外家政工作所必需的。</p>
+ <p>此证书由<b>技术教育与技能发展局（TESDA）</b>提供，证明您具备家政工作的资格。<b>TESDA家政工作NC II证书自签发之日起有效期为5年</b>。</p>
+ <br>
+ <p>您是否持有最近5年内签发的有效<b>TESDA家政工作NC II证书</b>？</p>
+]]>
+    </string>
+    <string name="tesda_upload_certificate_steps"><![CDATA[
+ <p>请上传您的有效TESDA家政工作NC II证书的扫描件。为确保您的提交符合TESDA标准，请按照以下指南操作：</p>
+ <p><b>步骤1：</b>使用Adobe Scan（适用于Android和iOS免费）等扫描应用，将整份证书以PDF格式扫描为高质量扫描件。</p>
+ <p>请确保扫描件清晰且所有字段均易于辨识。（请参阅下方示例。）</p>
+ <p>拍摄前，应清晰显示以下信息：</p>
+ <ul>
+   <li>全名</li>
+   <li>课程完成情况</li>
+   <li>签发日期</li>
+   <li>证书编号</li>
+   <li>TESDA签名及官方印章</li>
+ </ul>
+ <p><b>步骤2：</b>点击下方的“上传”按钮，提交您的证书。</p>
+]]></string>
+    <string name="peos_steps"><![CDATA[
+现在您已完成电子注册，下一步是完成<b>就业前导向研讨会 (PEOS)</b>。<br><br>
+PEOS是一项由<b>DMW</b>提供的强制性在线研讨会，旨在向您介绍海外工作时的权利、责任以及重要细节。<br><br>
+该研讨会通常需约<b>一小时</b>完成。<br><br>
+请按照以下步骤操作：<br><br>
+<b>步骤1：</b>访问PEOS网站，完成所有必修研讨会模块。<br><br>
+<b>步骤2：</b>研讨会结束后，您将获得PEOS证书。请使用Adobe Scan（适用于Android和iOS免费）等扫描应用，将整份证书以PDF格式扫描为高质量扫描件。<br><br>
+请确保扫描件清晰且所有字段均易于辨识。（请参阅下方示例。）<br><br>
+<b>步骤3：</b>选择下方的“<b>上传</b>”按钮，上传您的PEOS证书。这样我们即可确认您已成功完成研讨会。
+    ]]></string>
+    <string name="application_requirements">申请要求</string>
+    <string name="filipino_sub_text">要完成您的申请，您首先需要满足几项重要要求。这些要求由菲律宾政府规定，以确保您完全准备好并符合海外工作的资格。</string>
+    <string name="upload_again">重新上传</string>
+    <string name="no_my_tesda_certificate_has_expired">不，我的TESDA证书已过期</string>
+    <string name="no_i_have_never_taken_tesda">不，我从未参加过TESDA</string>
+    <string name="renew_tesda_certification"><![CDATA[
+Renew Your TESDA Certification<br/><br/>
+如果您的TESDA家政工作NC II证书已过期，则必须更新后才能继续申请。<br/><br/>
+<b>步骤1：</b>联系TESDA或您获得原始证书的培训中心，他们会告知您是否需要参加复习课程或重新评估。<br/><br/>
+<b>步骤2：</b>按TESDA要求报名参加必要的课程或评估，完成更新流程后，您将获得一份更新后的TESDA家政工作NC II证书。<br/><br/>
+<b>步骤3：</b>使用Adobe Scan（适用于Android和iOS免费）等扫描应用，将整份证书以PDF格式扫描为高质量扫描件。<br/><br/>
+请确保扫描件清晰且所有字段均易于辨识。（请参阅下方示例。）<br/><br/>
+<b>步骤4：</b>点击下方的“上传”按钮，提交您的证书。
+    ]]></string>
+    <string name="passport_upload_steps"><![CDATA[
+请按照以下步骤上传您的护照照片。（护照日期可为有效或过期）<br/><br/>
+<b>步骤1：</b>打开护照至照片页。<br/><br/>
+<b>步骤2：</b>在拍照前，请确保护照的<b>有效期、姓名、出生日期</b>及出生地清晰可见。<br/><br/>
+<b>步骤3：</b>点击“上传”。
+    ]]></string>
+    <string name="tesda_obtain_certificate"><![CDATA[
+<h1>获取您的TESDA证书</h1>
+<p>要作为家政工在香港工作，您需要获得TESDA家政工作NC II证书。请按照以下步骤开始：</p>
+<ol>
+    <li>在您附近寻找提供TESDA认证的家政工作NC II课程培训中心。您可在TESDA网站上查阅认证中心列表，或前往TESDA办公室寻求帮助。</li>
+    <li>报名参加该课程。课程内容涵盖香港家政工作所需的技能和知识，包括家庭管理、儿童照护及老年护理。</li>
+    <li>完成培训并通过必需的能力评估。成功后，您将获得TESDA家政工作NC II证书。</li>
+    <li>获得证书后，请使用Adobe Scan（适用于Android和iOS免费）等扫描应用，将整份证书以PDF格式扫描为高质量扫描件，确保扫描件清晰且所有字段均易于辨识。（请参阅下方示例）</li>
+    <li>点击下方的“上传”按钮，提交您的证书。</li>
+</ol>
+    ]]></string>
+
+    <string name="please_enter_password">请输入密码</string>
+    <string name="your_email_address">你的邮箱地址</string>
+    <string name="ready_to_start_hiring_">准备开始招聘？</string>
+    <string name="caregiver_course">照护者课程</string>
+    <string name="bachelor_in_education">教育学士</string>
+    <string name="midwifery_course">助产课程</string>
+    <string name="bachelor_of_nursing">护理学士</string>
+    <string name="divorced">离婚</string>
+    <string name="widowed">寡居</string>
+    <string name="separated">分居</string>
+    <string name="_0_6_months">0–6 个月</string>
+    <string name="_7_12_months">7–12 个月</string>
+    <string name="_18_years">18 岁以上</string>
+    <string name="christian">基督教</string>
+    <string name="muslim">伊斯兰教</string>
+    <string name="buddhist">佛教</string>
+    <string name="not_religious">无宗教</string>
+    <string name="english">英语</string>
+    <string name="cantonese">广东话</string>
+    <string name="mandarin">普通话</string>
+    <string name="arabic">阿拉伯语</string>
+    <string name="tagalog">他加禄语</string>
+    <string name="indonesian">印尼语</string>
+    <string name="hindi">印地语</string>
+    <string name="japanese">日语</string>
+    <string name="thai">泰语</string>
+    <string name="filipino">菲律宾人</string>
+    <string name="bangladeshi">孟加拉人</string>
+    <string name="hong_kong">香港</string>
+    <string name="macau">澳门</string>
+    <string name="prefer_finished_contract">优先已完成合同</string>
+    <string name="require_finished_contract">必须已完成合同</string>
+    <string name="please_select_the_cooking">请选择菜式</string>
+    <string name="invitation_to_interview">面试邀请</string>
+    <string name="_20_years_plus">20 年以上</string>
+
+    <string name="find_new_employer">寻找新雇主</string>
+    <string name="renew_contract">续签合同</string>
+    <string name="accommodation_own_room">独立房间</string>
+    <string name="accommodation_share_with_kid">与小孩同房</string>
+    <string name="accommodation_share_with_coworker">与同事同房</string>
+    <string name="accommodation_share_with_elderly">与长者同房</string>
+    <string name="accommodation_to_be_discussed">待商议</string>
+    <string name="accommodation_live_out">住外</string>
+    <string name="accommodation_flexible">弹性</string>
+    <string name="availability_fixed_date">固定日期</string>
+    <string name="availability_2_weeks">2 周</string>
+    <string name="availability_1_month">1 个月</string>
+    <string name="availability_2_months">2 个月</string>
+    <string name="availability_3_months">3 个月</string>
+    <string name="day_off_flexible">弹性</string>
+    <string name="day_off_saturday_or_sunday">星期六或星期日</string>
+    <string name="day_off_sunday">星期日</string>
+    <string name="day_off_saturday">星期六</string>
+    <string name="day_off_friday">星期五</string>
+    <string name="day_off_thursday">星期四</string>
+    <string name="day_off_wednesday">星期三</string>
+    <string name="day_off_tuesday">星期二</string>
+    <string name="day_off_monday">星期一</string>
+    <string name="lost_stolen">遗失／被偷</string>
+    <string name="token_is_expired">您的登录已过期，请重新登录以继续。</string>
+    <string name="_2_years">2 年</string>
+    <string name="maternity_course">产前课程</string>
+    <string name="minimum_salary_should_be_greater_than">最低薪资应高于</string>
+    <string name="hkd">港元</string>
+    <string name="add">新增</string>
+    <string name="please_select_end_year">请选择结束年份</string>
+    <string name="please_select_end_month">请选择结束月份</string>
+    <string name="yr_old">%1$s 岁</string>
+    <string name="salary_should_be_greater_than">薪资应高于</string>
+
+    <string name="indonesian_id_upload_steps">请按照以下步骤上传您的印尼身份证照片:\n\n步骤1：确保您的姓名、出生日期和出生地在上传前清晰可见。\n步骤2：点击“上传”。</string>
+    <string name="document_verified"><![CDATA[您的 %1$s 已收到。 <br/><br/>请选择“我的申请”以继续申请。]]></string>
+    <string name="indonesian_pt_requirements">请与您的印尼PT合作完成以下步骤。所有步骤完成后，我们才能处理您的申请。</string>
+    <string name="medical">体检</string>
+    <string name="submit_documents">提交文件</string>
+    <string name="training_certificate">培训证书</string>
+    <string name="labour_id">劳工证</string>
+    <string name="medical_flow">"您的体检是出国前必不可少的一环，必须在认证诊所完成。您的PT将协助您预约。"</string>
+    <string name="not_yet">尚未</string>
+    <string name="do_you_have_a_birth_certificate">我没有出生证明，因为</string>
+    <string name="labour_id_steps">劳工证对于海外工作至关重要。您的PT将与当地主管部门协调以获取您的劳工证。请在PT提交劳工证申请后通知我们，以便我们继续处理您的申请。</string>
+    <string name="training_certificate_steps">您的PT将帮助您安排并完成培训。完成后请确认，以便我们与您的PT跟进。</string>
+    <string name="submit_documents_steps">请查看下列必需文件清单，并勾选您已提交给PT的文件。所有文件提交后，请选择“确认”以继续申请。</string>
+    <string name="review_upload">查看上传</string>
+
+    <string name="so_we_can_match_you_with_qualified_employers">以便我们将您与合适的雇主匹配</string>
+    <string name="understood">明白</string>
+    <string name="we_ll_help_you_apply_for_a_passport_at_a_later_date">我们将在稍后帮助您申请护照</string>
+    <string name="for_now_please_continue_with_the_other_steps_in_your_application">目前请继续完成申请的其他步骤</string>
+    <string name="i_have_my_birth_certificate_but_the_date_of_birth_doesn_t_match_what_s_shown_on_my_passport">我有出生证明，但出生日期与护照上显示的不一致</string>
+    <string name="never_applied_before">从未申请过</string>
+    <string name="verified">已验证</string>
+    <string name="no_problem_we_ll_continue_searching_for_qualified_candidates_for_you_to_review">没问题！我们将继续寻找合适的候选人供您审核</string>
+    <string name="have_you_completed_your_medical_check_up">您已完成体检了吗？</string>
+    <string name="indno_pt_not_yet"><![CDATA["如果您需要帮助预约，请联系您的PT。 <br><br>如果您联系不到PT或需要进一步帮助，请告知我们。"]]></string>
+    <string name="branch_address_not_found">未找到分行地址。</string>
+    <string name="click_on_the_steps_below_to_update_your_progress">点击下列步骤更新您的进度：</string>
+    <string name="have_you_completed_your_training">您已完成培训了吗？</string>
+    <string name="has_your_pt_submitted_your_labour_id_application_yet">您的PT是否已提交劳工证申请？</string>
+    <string name="completed_interview_employer_text">如果您有意延长聘用，请告知。我们的工作人员将及时与您联系讨论下一步。</string>
+    <string name="suggested_worker_text">此部分尚未准备好。您可在“找工作”中找到合适的雇主。</string>
+    <string name="don_t_have_your_birth_certificate">没有出生证明？</string>
+    <string name="i_have_my_birth_certificate">我有出生证明</string>
+    <string name="the_end_date_cannot_come_before_the_start_date">结束日期不能早于开始日期。</string>
+    <string name="so_we_can_send_you_job_offers">以便我们向您发送职位机会</string>
+    <string name="agency">代理</string>
+    <string name="home">首页</string>
+    <string name="baby_care_toddler_care_child_care">婴幼儿/幼儿/儿童照护</string>
+    <string name="my_skills_profile">我的技能</string>
+    <string name="cuisines">菜系</string>
+    <string name="not_complete">未完成</string>
+    <string name="please_select_start_month">请选择开始月份</string>
+    <string name="please_select_start_year">请选择开始年份</string>
+
+    <string name="you_already_have_a_future_contract_end_date_for_another_work_experience">您已经为其他工作经验设置了未来的合同结束日期。</string>
+    <string name="finished_contract_past_date">合同已结束</string>
+    <string name="you_already_have_the_same_contract_end_date_for_another_work_experience">您已经为其他工作经验设置了相同的合同结束日期。</string>
+    <string name="none">无</string>
+    <string name="any_day">任何一天</string>
+    <string name="the_weight_should_be_less_than_150">体重应小于150。</string>
+    <string name="pre_departure_requirements">出国前要求</string>
+    <string name="please_work_with_your_philippines_agency_to_complete_the_steps_below_all_steps_must_be_completed_before_you_can_deploy_abroad">请与您的菲律宾中介合作完成以下步骤。所有步骤必须完成后才能出国工作。</string>
+    <string name="filipino_completed_steps">所有步骤已完成。如需其他材料，我们会通知您。\n\n如果您被选中继续面试流程，我们的本地中介合作伙伴将与您联系后续步骤。\n\n再次感谢您的关注！</string>
+    <string name="medical_pre_departure">您的体检是出国前流程的重要部分，必须在 DMW 认证的诊所完成。\n\n您的菲律宾中介将协助您预约体检。</string>
+    <string name="tesda_domestic_work_nc_ii_certificate">TESDA 家政服务 NC II 证书</string>
+    <string name="nbi_clearance_text"><![CDATA[国家调查局 (NBI) 无犯罪记录证明是海外就业所需的背景审查文件。<br><br>您的菲律宾中介将指导您完成申请该证明的必要步骤。]]></string>
+    <string name="have_you_completed_your_nbi_clearance">您是否已完成 NBI 无犯罪记录证明？</string>
+    <string name="have_you_completed_your_philhealth_membership_registration_or_renewal">您是否已完成 PhilHealth 会员注册或续期？</string>
+    <string name="phil_health_text"><![CDATA[作为出国前流程的一部分，所有海外菲律宾劳工 (OFW) 必须办理或更新 PhilHealth 会员资格。<br><br>您的菲律宾招聘中介将指导您完成相关注册或更新流程。]]></string>
+    <string name="pag_ibig_text"><![CDATA[在出国前，海外菲律宾劳工 (OFW) 必须加入 Pag-IBIG 公积金。<br><br>如有需要，您的菲律宾中介将协助您完成入会，并确保您的缴费记录是最新的。]]></string>
+    <string name="have_you_completed_your_pag_ibig_enrollment">您是否已完成 Pag-IBIG 入会？</string>
+    <string name="pdos_text"><![CDATA[在出国前，您需要完成出国前指导讲座 (PDOS)。<br><br>该讲座将帮助您了解海外工作的准备事项，并告知您应有的权利和义务。<br><br>您的菲律宾中介将协助您完成此流程。]]></string>
+    <string name="have_you_completed_your_pre_departure_orientation_seminar_pdos">您是否已完成出国前指导讲座 (PDOS)？</string>
+    <string name="owwa_text"><![CDATA[作为出国前流程的一部分，您需要加入海外劳工福利管理局 (OWWA)。<br><br>您的菲律宾中介将协助您确保 OWWA 会员资格有效并保持最新状态。]]></string>
+    <string name="have_you_enrolled_in_owwa_or_is_your_membership_still_valid">您是否已加入 OWWA，或您的会员资格是否仍有效？</string>
+    <string name="oec_text"><![CDATA[出国工作前，您需要持有由移工部 (DMW) 签发的海外就业证书 (OEC)。<br><br>您的菲律宾招聘中介将协助您在出国前申请该证书。]]></string>
+    <string name="have_you_secured_your_overseas_employment_certificate_oec">您是否已获得海外就业证书 (OEC)？</string>
+    <string name="other_location">其他地点</string>
+    <string name="please_continue_with_the_other_steps_in_your_application">请继续完成申请流程中的其他步骤。</string>
+    <string name="you_have_no_active_job_offers">您当前没有有效的工作邀约</string>
+    <string name="action_required">需要操作</string>
+    <string name="i_have_my_passport">我已有护照</string>
+    <string name="pre_departure_not_verified_txt"><![CDATA[如需帮助，请联系您的菲律宾中介。<br><br>如果您无法联系到中介，请告诉我们。]]></string>
+    <string name="you_re_almost_there">您快完成了！</string>
+    <string name="what_s_next_br_br"><![CDATA[接下来是什么？<br><br>]]></string>
+    <string name="final_arrangements_br"><![CDATA[<b>最终安排</b><br>]]></string>
+    <string name="your_philippines_recruitment_agency_will_inform_you_once_your_departure_date_and_other_important_details_are_confirmed_please_keep_an_eye_out_for_further_instructions_from_your_agency">您的菲律宾招聘中介将在确认您的出发日期及其他重要细节后通知您。\n\n请留意来自中介的后续通知！</string>
+    <string name="this_employer_is_interested_in_your_application">该雇主对您的申请感兴趣！</string>
+    <string name="confirm_processing_agency">确认办理中介</string>
+    <string name="this_agency_processing_sub_text">该中介已表明您已选择其作为本地办理合作伙伴。\n\n继续即表示您同意由该中介办理您的申请。</string>
+    <string name="i_agree_to_this_agency_processing_my_application_and_accept_the_terms_amp_conditions_and_privacy_policy"><![CDATA[▢ 我同意由该中介办理我的申请，并接受 [服务条款] 和 [隐私政策]。]]></string>
+    <string name="need_help">需要帮助？</string>
+    <string name="country_selection">国家选择</string>
+    <string name="please_select_a_country">请选择一个国家</string>
+    <string name="chat_messages">聊天消息</string>
+    <string name="you_have_no_new_notifications">没有新通知</string>
+    <string name="not_current_employer">这不是我当前的雇主</string>
+    <string name="other_situation">其他情况</string>
+    <string name="holiday_text_title">我们检测到您当前不在香港。您是暂时度假，还是永久迁出香港？</string>
+    <string name="i_ve_relocated_permanently">我已永久搬迁</string>
+    <string name="i_m_on_holiday">我在度假</string>
+    <string name="holiday_info_text">您的账户现在处于假期模式。当您返回 [香港/澳门] 或将状态更新为海外工作者时，将恢复完整访问权限</string>
+    <string name="update_my_status">是的，更新我的状态</string>
+    <string name="i_am_still_employed">不，我仍在工作</string>
+
+    <string name="please_enter_your_comments_before_submit">请在提交前输入您的评论</string>
+    <string name="employer_finished_or_is_about_to_finish">您与该雇主的合同是否已结束或即将结束？</string>
+    <string name="break_your_contract_with_this_employer">您是否想与该雇主解除合同？</string>
+    <string name="terminated_or_is_about_to_be_terminated">您与该雇主的合同是否已被终止或即将被终止？</string>
+    <string name="kindly_provide_more_details_on_your_current_contract_situation">请提供更多关于您当前合同状况的详细信息。</string>
+     <string name="indonesian_nationality">印度尼西亚</string>
+    <string name="our_records_show_you_were_most_recently_employed_with">我们的记录显示您最近受雇于 </string>
+    <string name="maximum_salary_should_be_not_greater_than_hkd">最高薪资不得超过 %1$d 港币。</string>
+    <string name="minimum_salary_should_be_greater_than_hkd">最低薪资必须高于 %1$d 港币。</string>
+    <string name="role_caregiving">看护</string>
+    <string name="role_education">教育</string>
+    <string name="role_maternity">产妇护理</string>
+    <string name="role_midwifery">助产</string>
+    <string name="role_nursing">护理</string>
+    <string name="welcome_to_hong_kong">欢迎来到香港</string>
+    <string name="welcome_back_to_your_account_is_reactivated_and_you_can_now_access_all_features">
+        欢迎回来，%1$s！您的账户已重新激活，现在可以访问所有功能。
+    </string>
+    <string name="welcome_to">欢迎来到 %1$s</string>
+    <string name="log_in_with_email">使用邮箱登录</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="agree_text">注册即表示您同意我们的%1$s和%2$s。</string>
+
+    <string name="camera_permission_is_required_to_scan_qr_codes">nan</string>
+    <string name="today">今天</string>
+    <string name="promotion">促销</string>
+    <string name="no_job_offers">您目前没有任何有效的工作机会。请访问“工作机会”页面以创建新的机会或完成草稿，从而开始与工人匹配。</string>
+    <string name="view_job_offers">查看工作机会</string>
+    <string name="original">原始:</string>
+    <string name="login_or_sign_up">登录或注册</string>
+    <string name="enter_password">输入密码</string>
+    <string name="your_reschedule_request_is_pending_for_the_worker_to_accept">您的改期请求正在等待工人接受</string>
+    <string name="jobs">jobs</string>
+    <string name="set_your_profile_to_public">Set your profile to Public to match with Employers.</string>
+    <string name="to_continue_please_turn_on_the_location_permission_from_settings">请在设置中打开定位服务以继续</string>
+    <string name="i_agree_to_this_agency_processing_my_application_and_accept_the_terms_conditions_and_privacy_policy"><![CDATA[I agree to this agency processing my application and accept the Terms & Conditions and Privacy Policy.]]></string>
+    <string name="license_no">许可证编号：</string>
+    <string name="unauthorised_employer_message">此链接与您当前的账号不符。请联系您的客服专员以获取正确的链接，或直接在浏览器中打开。</string>
+    <string name="view_translation">查看翻译</string>
+    <string name="no_link_found">找不到链接</string>
+    <string name="i_m_open_to_working_in">I’m open to working in</string>
+    <string name="tell_employers_more_about_you_optional">Tell employers more about you (optional)</string>
+    <string name="how_did_will_this_job_end">How did / will this job end?</string>
+    <string name="briefly_describe_your_family_who_needs_care_and_your_expectations_for_the_role">Briefly describe your family, who needs care, and your expectations for the role.</string>
+    <string name="earliest_date_you_can_start_work">Earliest date you can start work</string>
+    <string name="please_select_reason">Please select reason</string>
+    <string name="current_contract">Current Contract</string>
+    <string name="confirm_current_contract">Confirm: Current Contract</string>
+    <string name="termination_reason">Termination reason</string>
+    <string name="job_status">Job status</string>
+    <string name="please_select_earliest_date">Please select earliest date</string>
+    <string name="past_work_experience_must_end_on_or_before_your_current_contract_end_date">Past work experience must end on or before your current contract end date.</string>
+    <string name="share_your_background_family_you_support_and_why_you_are_looking_for_this_job_this_helps_employers_understand_your_situation_better">Share your background, family you support, and why you are looking for this job. This helps employers understand your situation better.</string>
+    <string name="move_to_current_contract">Move to Current Contract</string>
+    <string name="please_fill_the_contract_status">Please fill the contract status</string>
+    <string name="move_to_past_experience">Move to Past Experience</string>
+    <string name="other_reason">Other reason</string>
+    <string name="complete_your_profile_to_receive_personalized_job_recommendations_from_our_team">Complete your profile to receive personalized job recommendations from our team.</string>
+    <string name="any_location">Any Location</string>
+    <string name="performance_bonus">Performance bonus</string>
+    <string name="negotiable">(Negotiable)</string>
+    <string name="this_feature_is_available_only_when_you_are_in_hong_kong_or_macau">This feature is available only when you are in Hong Kong or Macau.</string>
+    <string name="this_action_is_allowed_only_when_your_profile_is_available">This action is allowed only when your profile is Available.</string>
+    <string name="check_in_time_expired_please_try_again">Check-in time expired. Please try again.</string>
+    <string name="not_visible">Not Visible</string>
+    <string name="your_email_has_been_successfully_changed">Your email has been successfully changed</string>
+    <string name="add_email">Add Email</string>
+    <string name="your_branch_office_has_been_successfully_changed">"Your branch office has been successfully changed. "</string>
+    <string name="location_is_turned_off">Location is turned off</string>
+    <string name="please_enter_your_reason_and_confirm">Please enter your reason and confirm</string>
+    <string name="thank_you_for_your_patience">Thank you for your patience.</string>
+    <string name="we_ve_received_your_account_manager_change_request_someone_from_our_team_will_reach_out_to_you_shortly_on_next_steps">We’ve received your Account Manager change request. \n\nSomeone from our team will reach out to you shortly on next steps.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="earliest_start">Earliest Start</string>
+    <string name="notification_permission_is_required_please_allow_notification_permission_from_settings">Notification permission is required, Please allow notification permission from settings</string>
+    <string name="you_have_already_added_the_maximum_of_two_jobs">You have already added the maximum of two jobs.</string>
+
+</resources>
+
+
+
+
+
+
+
+

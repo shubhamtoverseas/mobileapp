@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable
+            name="item"
+            type="ai.maidmatch.models.ConversationListResponse" />
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+        <variable
+            name="position"
+            type="int" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="@dimen/_220sdp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/chat_item_margin_top"
+        android:padding="@dimen/chat_item_padding_main"
+        android:clickable="true"
+        android:focusable="true"
+        android:layout_marginStart="@dimen/left_right_margin"
+        android:layout_marginEnd="@dimen/left_right_margin"
+
+        android:longClickable="false"
+        android:foreground="?attr/selectableItemBackground"
+        app:cardBackgroundColor="#FBF3FA"
+        app:cardCornerRadius="@dimen/dimen_20dp"
+        app:cardElevation="@dimen/dimen_0dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/llJobDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_8sdp">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="11dp"
+                android:fontFamily="@font/mabry_pro"
+                android:lineSpacingExtra="@dimen/_3sdp"
+                android:text="@string/this_employer_is_interested_in_your_application"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvJobDetails"
+                android:layout_width="@dimen/_155sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/drawable_button_bg_white"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="start|center"
+                android:padding="@dimen/dimen_8dp"
+                android:text="@string/see_job_details"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_12sdp"
+                app:drawableEndCompat="@drawable/ic_arrow_next"
+                app:layout_constraintEnd_toStartOf="@+id/tvTime"
+                app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:text="@{item.showDate(context)}"
+                android:textColor="@color/_828282"
+                android:textSize="@dimen/_9sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/tvJobDetails" />
+            <!--  android:text="@{item.showDate(context)}"-->
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>
+
+
+
+
+
+

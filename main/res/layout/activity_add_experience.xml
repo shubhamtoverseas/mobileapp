@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.VisaExpiryDateActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/cooper_light"
+            android:lineSpacingExtra="@dimen/_6sdp"
+            android:text="@string/add_work_experience"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_16sdp"
+            android:gravity="start"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_44sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            android:backgroundTint="@color/_FAFAFA"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            android:outlineSpotShadowColor="@color/dark_shadow_color"
+            app:layout_constraintStart_toStartOf="parent"
+            app:strokeWidth="@dimen/_1sdp"
+            app:strokeColor="@color/border_color"
+            app:layout_constraintTop_toBottomOf="@+id/textView"
+            app:rippleColor="@android:color/transparent">
+
+            <LinearLayout
+                android:layout_width="@dimen/_160sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <TextView
+                    android:id="@+id/txtYes"
+                    android:layout_width="@dimen/_38sdp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/drawable_edit_text_bg_round"
+                    android:fontFamily="@font/mabry_pro"
+                    android:letterSpacing="0.01"
+                    android:onClick="onClick"
+                    android:text="@string/yes"
+                    android:layout_gravity="center"
+                    android:layout_margin="@dimen/_1sdp"
+                    android:gravity="center"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp" />
+
+                <TextView
+                    android:id="@+id/txtNo"
+                    android:layout_width="@dimen/_38sdp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/mabry_pro"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:layout_margin="@dimen/_1sdp"
+                    android:letterSpacing="0.01"
+                    android:onClick="onClick"
+                    android:text="@string/no"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_14sdp" />
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <View
+            android:id="@+id/viewTop"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            app:layout_constraintBottom_toTopOf="@+id/btnSubmit"
+            android:background="@drawable/line_gradient_shadow" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_46sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_marginBottom="@dimen/_16sdp"
+            android:background="@drawable/drawable_button_bg"
+            android:gravity="center"
+            android:lineSpacingExtra="@dimen/_4sdp"
+            android:fontFamily="@font/cooper_medium"
+            android:onClick="onClick"
+            android:stateListAnimator="@null"
+            android:text="@string/_continue"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_16sdp"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

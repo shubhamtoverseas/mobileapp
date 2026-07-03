@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "status": 200,
+  "message": "OK",
+  "data": {
+    "path": "https://mobileapi.maidmatch.ai/applicants",
+    "total": 0,
+    "from": 0,
+    "to": 0,
+    "jobs": {
+      "data": {
+        "data": [],
+        "total": 0
+      }
+    },
+    "job_ids": []
+  }
+}

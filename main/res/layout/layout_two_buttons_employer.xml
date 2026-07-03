@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/linear_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/_8sdp"
+    android:paddingBottom="@dimen/_8sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:layout_weight="1">
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSubmitOne"
+                android:layout_width="@dimen/_168sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/drawable_edittext_blue_round"
+                android:fontFamily="@font/cooper_medium"
+                android:gravity="center"
+                android:onClick="onClick"
+                android:stateListAnimator="@null"
+                android:textAllCaps="false"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_14sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="1">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSubmitTwo"
+                android:layout_width="@dimen/_168sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:layout_marginStart="@dimen/card_elevation_extra_small"
+                android:layout_marginTop="@dimen/card_elevation_extra_small"
+                android:layout_marginEnd="@dimen/card_elevation_extra_small"
+                android:layout_marginBottom="@dimen/card_elevation_extra_small"
+                android:background="@drawable/drawable_edittext_blue_round"
+                android:fontFamily="@font/cooper_medium"
+                android:gravity="center"
+                android:onClick="onClick"
+                android:stateListAnimator="@null"
+                android:textAllCaps="false"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_14sdp" />
+        </RelativeLayout>
+
+    </LinearLayout>
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvErrorTwoButtons"
+        style="@style/tvErrorStyle"
+        android:layout_marginStart="@dimen/dimen_0dp"
+        android:visibility="gone" />
+</LinearLayout>

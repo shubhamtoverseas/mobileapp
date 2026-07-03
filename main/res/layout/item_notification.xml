@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable
+            name="item"
+            type="ai.maidmatch.models.NotificationListResponse" />
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+        <variable
+            name="position"
+            type="int" />
+        <import type="android.content.Context" />
+        <import type="android.view.View" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/content_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="@{(view)-> itemClickListener.onItemClick(view,item)}"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:descendantFocusability="blocksDescendants"
+        android:background="@android:color/white"
+        android:padding="12dp">
+
+        <!-- Title: Flight Reminder -->
+        <ImageView
+            android:id="@+id/unread_dot_img"
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:contentDescription="@string/notifications"
+            android:visibility="@{item.isRead() == 0 ? View.VISIBLE:View.GONE}"
+            app:layout_constraintEnd_toStartOf="@+id/titleTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/unread_dot" />
+
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="@{item.title}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12sdp"
+            app:fontFamilyBasedOnRead="@{item.isRead()}"
+            app:layout_constraintEnd_toStartOf="@id/timeAgoTextView"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@+id/unread_dot_img"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Timestamp: 2 days ago -->
+        <TextView
+            android:id="@+id/timeAgoTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@{item.showDate(context)}"
+            android:textColor="#999999"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/titleTextView" />
+
+        <!-- Message -->
+        <TextView
+            android:id="@+id/messageTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:text="@{item.message}"
+            android:textColor="#7C7C7C"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

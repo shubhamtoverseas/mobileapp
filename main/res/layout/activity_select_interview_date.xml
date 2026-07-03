@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nestedScrollview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/toolBar"
+            android:layout_above="@id/layoutNext"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:orientation="vertical">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ai.maidmatch.calendar.HighlightCalendarView
+                        android:id="@+id/calendarView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginEnd="@dimen/_12sdp"
+                        android:paddingTop="@dimen/_2sdp"
+                        android:paddingBottom="@dimen/_8sdp"
+                        app:dayBackgroundColorDisabled="#ffffff"
+                        app:dayBackgroundColorEnabled="#ffffff"
+                        app:dayTextColorDisabled="@color/_d8d8d8"
+                        app:dayTextColorEnabled="@color/black"
+                        app:firstDayOfWeek="monday"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:selectedDay_backgroundColor="@color/_009AFA"
+                        app:selectedDay_textColor="#ffffff"
+                        app:titleBackgroundColor="#ffffff"
+                        app:titleMonthChangeButtonTint="@color/_898989"
+                        app:titleTextColor="@color/_898989"
+                        app:weekDay_backgroundColor="#99ffffff"
+                        app:weekDay_textColor="@color/_898989" />
+
+
+                    <View
+                        android:id="@+id/viewDash"
+                        style="@style/line_dashed_style"
+                        android:layout_marginStart="26dp"
+                        android:layout_marginTop="8dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/calendarView" />
+
+                    <TextView
+                        android:id="@+id/txtUpcomingInterviews"
+                        style="@style/tvTitleLightStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_marginStart="@dimen/left_right_margin"
+                        android:layout_marginTop="8dp"
+                        android:drawablePadding="@dimen/_8sdp"
+                        android:fontFamily="@font/cooper_light"
+                        android:gravity="start|center"
+                        android:onClick="onClick"
+                        android:paddingTop="@dimen/_10sdp"
+                        android:paddingBottom="@dimen/_5sdp"
+                        android:text="@string/upcoming_interviews"
+                        android:textColor="@color/black"
+                        app:drawableEndCompat="@drawable/ic_arrow_down"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/viewDash" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerView"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_110sdp"
+                        android:layout_marginStart="26dp"
+                        android:layout_marginEnd="8dp"
+
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtUpcomingInterviews"
+                        tools:listitem="@layout/item_select_interview_date" />
+
+                    <TextView
+                        android:id="@+id/txtNoData"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="32dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="start|center"
+                        android:text="@string/no_interview_found"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_14sdp"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@+id/recyclerView"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/recyclerView"
+                        app:layout_constraintTop_toBottomOf="@+id/txtUpcomingInterviews" />
+
+                    <View
+                        android:id="@+id/view36"
+                        style="@style/line_dashed_style"
+                        android:layout_marginStart="26dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="16dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/recyclerView" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+
+        <include
+            android:id="@+id/layoutNext"
+            layout="@layout/layout_button_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+             android:layout_alignParentBottom="true" />
+
+
+    </RelativeLayout>
+</layout>

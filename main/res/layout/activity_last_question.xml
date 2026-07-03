@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.activities.TerminatedContractActivity">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/layoutNext"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/toolBar"
+                layout="@layout/layout_toolbar_grey" />
+
+            <TextView
+                android:id="@+id/textView"
+                style="@style/tvTitleStyleCooperLight"
+                android:lineSpacingExtra="@dimen/_5sdp"
+                android:text="@string/office_location_convenience"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+            <include
+                android:id="@+id/layoutLocation"
+                style="@style/includeSelectionStyle"
+                layout="@layout/layout_selection"
+                tools:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvErrorLocation"
+                style="@style/tvErrorStyle"
+                android:text="@string/please_select_office_location" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_location"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+
+                android:layout_marginStart="@dimen/_22sdp"
+                android:layout_marginEnd="@dimen/_22sdp"
+                />
+
+        </LinearLayout>
+
+        <include
+            android:id="@+id/layoutNext"
+            layout="@layout/layout_button_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true" />
+
+    </RelativeLayout>
+</layout>

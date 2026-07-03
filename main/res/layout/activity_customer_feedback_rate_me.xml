@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.activities.CustomerFeedbackActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            android:scrollbars="none"
+            app:layout_constraintBottom_toTopOf="@+id/layoutNext"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/_20sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_25dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <RelativeLayout
+                            android:layout_width="@dimen/dimen_110dp"
+                            android:layout_height="@dimen/dimen_110dp"
+                            android:layout_marginStart="@dimen/dimen_7dp">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_centerInParent="true"
+                                android:src="@drawable/ic_circular_image_background"
+                                app:civ_border_color="@color/_F2F2F2"
+                                app:civ_border_width="@dimen/dimen_100dp" />
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/ivProfile"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="@dimen/dimen_1dp"
+                                android:layout_marginTop="@dimen/dimen_1dp"
+                                android:layout_marginEnd="@dimen/dimen_1dp"
+                                android:layout_marginBottom="@dimen/dimen_1dp"
+                                android:src="@drawable/ic_placeholder_profile"
+                                app:civ_border_color="@color/white"
+                                app:civ_border_width="@dimen/dimen_4dp" />
+                        </RelativeLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/dimen_19dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/cooper_light"
+                                android:hint=""
+                                android:text=""
+                                android:maxLines="2"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_24sdp" />
+
+                            <TextView
+                                android:id="@+id/txtRole"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dimen_11dp"
+                                android:fontFamily="@font/mabry_pro"
+                                android:hint=""
+                                android:singleLine="true"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_14sdp" />
+
+                            <TextView
+                                android:id="@+id/txtLocation"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dimen_5dp"
+                                android:fontFamily="@font/mabry_pro"
+                                android:hint=""
+                                android:singleLine="true"
+                                android:textColor="@color/_898989"
+                                android:textSize="@dimen/_14sdp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <View
+                        style="@style/line_dashed_style"
+                        android:layout_marginTop="@dimen/dimen_25dp" />
+
+                    <TextView
+                        android:id="@+id/txtMessage"
+                        style="@style/tvTitleStyle"
+                        android:layout_marginStart="@dimen/dimen_0dp"
+                        android:layout_marginEnd="@dimen/dimen_0dp"
+                        android:text="" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_94dp"
+                        android:layout_marginTop="@dimen/margin_top_content_inner"
+                        android:background="@drawable/bg_green">
+
+                        <ai.maidmatch.utils.VectorRatingBar
+                            android:id="@+id/rtbFeedbackRating"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:isIndicator="false"
+                            android:numStars="5"
+                            android:progressDrawable="@drawable/selector_bg_rating"
+                            android:rating="5"
+                            android:stepSize="1"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    style="@style/tvTitleStyle"
+                    android:layout_marginTop="@dimen/dimen_19dp"
+                    android:text="@string/tell_us_more" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_18dp"
+                    android:layout_marginTop="@dimen/dimen_10dp"
+                    android:layout_marginEnd="@dimen/dimen_18dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardMore"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_0dp"
+                        android:layout_margin="@dimen/dimen_2dp"
+                        android:backgroundTint="@color/white"
+                        android:elevation="@dimen/_100sdp"
+                        android:outlineSpotShadowColor="@color/dark_shadow_color"
+                        app:cardCornerRadius="@dimen/dimen_20dp"
+                        app:cardElevation="@dimen/dimen_2dp"
+                        app:layout_constraintDimensionRatio="H,316:167"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:rippleColor="@android:color/transparent"
+                        app:strokeColor="@color/_1A000000"
+                        app:strokeWidth="@dimen/dimen_1dp">
+
+                        <EditText
+                            android:id="@+id/txtMore"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+
+                            android:background="@null"
+                            android:fontFamily="@font/mabry_pro"
+                            android:gravity="top"
+                            android:importantForAutofill="no"
+                            android:padding="@dimen/_8sdp"
+                            android:textSize="@dimen/_14sdp" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+            </LinearLayout>
+        </ScrollView>
+
+        <include
+            android:id="@+id/layoutNext"
+            layout="@layout/layout_button_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

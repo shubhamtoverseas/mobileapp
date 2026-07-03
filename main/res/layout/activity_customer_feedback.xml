@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.activities.CustomerFeedbackActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            android:scrollbars="none"
+            app:layout_constraintBottom_toTopOf="@+id/layoutNext"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/_20sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/tvTitleStyle"
+                        android:layout_marginStart="@dimen/dimen_5dp"
+                        android:layout_marginEnd="@dimen/dimen_0dp"
+                        android:fontFamily="@font/cooper_light"
+                        android:textSize="@dimen/_16sdp"
+                        android:text="@string/what_are_you_reviewing" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/margin_top_content_inner"
+                        android:background="@drawable/bg_green"
+                        android:gravity="center"
+                        android:padding="@dimen/_12sdp">
+
+                        <ai.maidmatch.utils.VectorRatingBar
+                            android:id="@+id/rtbFeedbackRating"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|center"
+                            android:layout_marginStart="@dimen/dimen_10dp"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:layout_marginEnd="@dimen/dimen_10dp"
+                            android:gravity="bottom|center"
+                            android:isIndicator="false"
+                            android:numStars="5"
+                            android:progressDrawable="@drawable/selector_bg_rating"
+                            android:rating="3"
+                            android:stepSize="1" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_14dp"
+                    android:layout_marginTop="@dimen/dimen_19dp"
+                    android:layout_marginEnd="@dimen/dimen_14dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="@dimen/dimen_0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dimen_0dp"
+                            app:layout_constraintDimensionRatio="H,1:1"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/card1"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="@dimen/dimen_6dp"
+                                android:layout_marginTop="@dimen/dimen_6dp"
+                                android:layout_marginEnd="@dimen/dimen_6dp"
+                                android:layout_marginBottom="@dimen/dimen_6dp"
+                                android:onClick="onClick"
+                                android:outlineSpotShadowColor="@color/dark_shadow_color"
+                                app:cardBackgroundColor="@color/white"
+                                app:cardCornerRadius="@dimen/dimen_10dp"
+                                app:cardElevation="@dimen/card_elevation"
+                                app:cardUseCompatPadding="false"
+                                app:rippleColor="@android:color/transparent"
+                                app:strokeColor="@color/_009AFA"
+                                app:strokeWidth="@dimen/_2sdp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <androidx.appcompat.widget.AppCompatImageView
+                                        android:id="@+id/ivCustomerService"
+                                        android:layout_width="@dimen/dimen_100dp"
+                                        android:layout_height="@dimen/dimen_100dp"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:onClick="onClick"
+                                        app:srcCompat="@drawable/ic_customer_care" />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/txtCustomerService"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/dimen_5dp"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:layout_marginEnd="@dimen/dimen_5dp"
+                                        android:layout_marginBottom="@dimen/dimen_5dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:gravity="center"
+                                        android:text="@string/customer_service"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp"
+                                        android:textStyle="normal" />
+
+                                </LinearLayout>
+
+                            </com.google.android.material.card.MaterialCardView>
+
+                        </RelativeLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="@dimen/dimen_0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dimen_0dp"
+                            app:layout_constraintDimensionRatio="H,1:1"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/card2"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="@dimen/dimen_6dp"
+                                android:layout_marginTop="@dimen/dimen_6dp"
+                                android:layout_marginEnd="@dimen/dimen_6dp"
+                                android:layout_marginBottom="@dimen/dimen_6dp"
+                                android:onClick="onClick"
+                                android:outlineSpotShadowColor="@color/dark_shadow_color"
+                                app:cardBackgroundColor="@color/white"
+                                app:cardCornerRadius="@dimen/dimen_10dp"
+                                app:cardElevation="@dimen/card_elevation"
+                                app:cardUseCompatPadding="false"
+                                app:rippleColor="@android:color/transparent"
+                                app:strokeColor="@color/border_color"
+                                app:strokeWidth="@dimen/_1sdp">
+
+                                <View
+                                    android:id="@+id/view2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/drawable_blue"
+                                    android:visibility="gone" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <androidx.appcompat.widget.AppCompatImageView
+                                        android:id="@+id/ivEmployer"
+                                        android:layout_width="@dimen/dimen_100dp"
+                                        android:layout_height="@dimen/dimen_100dp"
+                                        android:layout_gravity="center|top"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:background="@drawable/ic_feedback_helper"
+                                        android:onClick="onClick" />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/tvUserType"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/dimen_5dp"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:layout_marginEnd="@dimen/dimen_5dp"
+                                        android:layout_marginBottom="@dimen/dimen_5dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:gravity="center"
+                                        android:text=""
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp"
+                                        android:textStyle="normal" />
+
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+
+                        </RelativeLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_14dp"
+                    android:layout_marginEnd="@dimen/dimen_14dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="@dimen/dimen_0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dimen_0dp"
+                            app:layout_constraintDimensionRatio="H,1:1"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/card3"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="@dimen/dimen_6dp"
+                                android:layout_marginTop="@dimen/dimen_6dp"
+                                android:layout_marginEnd="@dimen/dimen_6dp"
+                                android:layout_marginBottom="@dimen/dimen_6dp"
+                                android:onClick="onClick"
+                                android:outlineSpotShadowColor="@color/dark_shadow_color"
+                                app:cardBackgroundColor="@color/white"
+                                app:cardCornerRadius="@dimen/dimen_10dp"
+                                app:cardElevation="@dimen/card_elevation"
+                                app:cardUseCompatPadding="false"
+                                app:rippleColor="@android:color/transparent"
+                                app:strokeColor="@color/border_color"
+                                app:strokeWidth="@dimen/_1sdp">
+
+                                <View
+                                    android:id="@+id/view3"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/drawable_blue"
+                                    android:visibility="gone" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <androidx.appcompat.widget.AppCompatImageView
+                                        android:id="@+id/ivReport"
+                                        android:layout_width="@dimen/dimen_100dp"
+                                        android:layout_height="@dimen/dimen_100dp"
+                                        android:layout_gravity="center|top"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:onClick="onClick"
+                                        app:srcCompat="@drawable/ic_bug" />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/txtSad"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/dimen_5dp"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:layout_marginEnd="@dimen/dimen_5dp"
+                                        android:layout_marginBottom="@dimen/dimen_5dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:gravity="center"
+                                        android:text="@string/report_a_bug"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp"
+                                        android:textStyle="normal" />
+
+                                </LinearLayout>
+
+                            </com.google.android.material.card.MaterialCardView>
+
+                        </RelativeLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="@dimen/dimen_0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dimen_0dp"
+                            app:layout_constraintDimensionRatio="H,1:1"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/card4"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="@dimen/dimen_6dp"
+                                android:layout_marginTop="@dimen/dimen_6dp"
+                                android:layout_marginEnd="@dimen/dimen_6dp"
+                                android:layout_marginBottom="@dimen/dimen_6dp"
+                                android:onClick="onClick"
+                                android:outlineSpotShadowColor="@color/dark_shadow_color"
+                                app:cardBackgroundColor="@color/white"
+                                app:cardCornerRadius="@dimen/dimen_10dp"
+                                app:cardElevation="@dimen/card_elevation"
+                                app:cardUseCompatPadding="false"
+                                app:rippleColor="@android:color/transparent"
+                                app:strokeColor="@color/border_color"
+                                app:strokeWidth="@dimen/_1sdp">
+
+                                <View
+                                    android:id="@+id/view4"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/drawable_blue"
+                                    android:visibility="gone" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <androidx.appcompat.widget.AppCompatImageView
+                                        android:id="@+id/ivOther"
+                                        android:layout_width="@dimen/dimen_100dp"
+                                        android:layout_height="@dimen/dimen_100dp"
+                                        android:layout_gravity="center|top"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:onClick="onClick"
+                                        app:srcCompat="@drawable/ic_other" />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/txtOther"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/dimen_5dp"
+                                        android:layout_marginTop="@dimen/dimen_10dp"
+                                        android:layout_marginEnd="@dimen/dimen_5dp"
+                                        android:layout_marginBottom="@dimen/dimen_5dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:gravity="center"
+                                        android:text="@string/other"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp"
+                                        android:textStyle="normal" />
+
+                                </LinearLayout>
+
+                            </com.google.android.material.card.MaterialCardView>
+
+                        </RelativeLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+        </ScrollView>
+        <include
+            android:id="@+id/layoutNext"
+            layout="@layout/layout_button_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

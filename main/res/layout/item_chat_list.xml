@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable
+            name="position"
+            type="int" />
+        <import type="ai.maidmatch.object.Constants" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.ConversationListResponse" />
+
+        <import type="android.view.View" />
+    </data>
+
+
+    <LinearLayout
+        android:id="@+id/llMain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="@{(view)-> itemClickListener.onItemClick(view,item)}"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/dimen_18dp">
+
+            <RelativeLayout
+                android:id="@+id/rlProfile"
+                android:layout_width="@dimen/dimen_54dp"
+                android:layout_height="@dimen/dimen_54dp"
+
+                android:elevation="@dimen/_3sdp">
+
+                <ImageView
+                    android:id="@+id/ivView"
+                    android:layout_width="@dimen/_35sdp"
+                    android:layout_height="@dimen/_35sdp"
+                    android:layout_centerInParent="true"
+
+                     />
+             <!--   url="@{item.showImage()}"-->
+            </RelativeLayout>
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/ivProfile"
+                android:layout_width="@dimen/dimen_54dp"
+                android:layout_height="@dimen/dimen_54dp"
+                profileImage="@{item.image}"
+                />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_10dp"
+                android:layout_toEndOf="@id/rlProfile"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txttitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="@dimen/dimen_3dp"
+                        android:layout_toStartOf="@id/txtDate"
+                        android:fontFamily="@font/mabry_pro_medium"
+                        android:lineSpacingExtra="@dimen/dimen_3dp"
+                        android:maxLines="2"
+                        android:text="@{item.showTitle()}"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:fontFamily="@font/mabry_pro"
+                        android:text="@{item.showLastMsgDate(context)}"
+                        android:textColor="@color/_828282"
+                        android:textSize="@dimen/_10sdp" />
+
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/llEnd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_5dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtLastMessage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="@dimen/dimen_5dp"
+                        android:layout_toStartOf="@id/txtCount"
+                        android:fontFamily="@font/mabry_pro_medium"
+                        android:singleLine="true"
+                        android:text="@{item.getFormattedMessage(item.showLastMessage(context))}"
+                        android:textColor="@{item.unreadMessage > 0 ? @color/black :@color/_898989}"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtCount"
+                        android:layout_width="@dimen/dimen_23dp"
+                        android:layout_height="@dimen/dimen_23dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="@dimen/dimen_1dp"
+                        android:autoSizeMaxTextSize="@dimen/_10sdp"
+                        android:autoSizeMinTextSize="@dimen/_8sdp"
+                        android:autoSizeStepGranularity="1sp"
+                        android:autoSizeTextType="uniform"
+                        android:background="@drawable/ic_circle_white"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="@{item.unreadMessage.toString()}"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_10sdp"
+                        android:visibility="@{item.unreadMessage > 0 ? View.VISIBLE:View.GONE}" />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_1dp"
+            android:background="@color/_EAEAEA" />
+
+    </LinearLayout>
+
+
+</layout>

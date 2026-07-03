@@ -1,0 +1,66 @@
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_8sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    app:cardCornerRadius="@dimen/_8sdp"
+    app:strokeColor="@color/_EAEAEA"
+    app:strokeWidth="@dimen/_1sdp"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/_14sdp"
+        android:gravity="center_vertical">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text=""
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:fontFamily="@font/cooper_light"
+            android:background="@color/shimmer_color"
+            android:textSize="@dimen/_14sdp"
+            android:textColor="@color/shimmer_color" />
+        <!-- Status -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_2sdp"
+            android:paddingTop="@dimen/_5sdp"
+            android:paddingBottom="@dimen/_5sdp"
+            android:background="@drawable/drawable_edittext_gray_20dp"
+            android:layout_gravity="center"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:backgroundTint="@color/shimmer_color"
+            android:textSize="@dimen/_12sdp"
+            android:textColor="@android:color/white" />
+
+        <!-- Arrow Icon -->
+ <!--       <ImageView
+            android:id="@+id/imgVerified"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/shimmer_color"
+            app:srcCompat="@drawable/check_circle" />
+-->
+        <ImageView
+            android:id="@+id/imgArrow"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:contentDescription="@string/my_application"
+            android:background="@color/shimmer_color"
+            android:layout_gravity="center"
+            android:backgroundTint="@color/shimmer_color"
+          />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="ai.maidmatch.object.StringUtility" />
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.SideMenuModel" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_24sdp"
+
+        android:onClick="@{(view) -> itemClickListener.onItemClick(view, item)}">
+
+        <ImageView
+            android:id="@+id/imageView"
+            loadImageResource="@{item.icon}"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+
+            android:layout_centerVertical="true" />
+        <TextView
+            android:id="@+id/nav_items"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center|start"
+android:layout_marginTop="@dimen/_4sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="start|center"
+            android:layout_marginStart="@dimen/dimen_14dp"
+            android:layout_marginEnd="@dimen/dimen_10dp"
+            android:layout_toStartOf="@+id/ivArrow"
+            android:layout_toEndOf="@+id/imageView"
+            android:singleLine="true"
+            android:text="@{item.name}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp" />
+
+        <ImageView
+            android:id="@+id/ivArrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:src="@drawable/ic_arrow_black_right" />
+
+    </RelativeLayout>
+</layout>

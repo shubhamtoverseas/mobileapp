@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "status": 200,
+  "token": "REDACTED_FOR_FIXTURE",
+  "message": "Login successful",
+  "data": {
+    "id": 123,
+    "user_id": 123,
+    "name": "Maria",
+    "surname": "Santos",
+    "email": "maria@example.com",
+    "country_code": "+852",
+    "country_code_name": "HK",
+    "mobile_number": "51234567",
+    "mobile_verified": 1,
+    "role": 2,
+    "role_id": 2,
+    "step": 5,
+    "status": 1,
+    "profile_complete": 1,
+    "type": "worker",
+    "token": "REDACTED_FOR_FIXTURE",
+    "experience": []
+  }
+}

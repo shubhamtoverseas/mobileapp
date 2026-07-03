@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/_baffffff"
+        android:minWidth="10000dp"
+        android:minHeight="10000dp">
+
+        <!-- Bottom Sheet Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_370sdp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/shadow_rectangle_dialog">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/white_background_dialog">
+
+                <!-- Close -->
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/imvCross"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:padding="@dimen/_3sdp"
+                    android:src="@drawable/ic_cross_new"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Highlight strip -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_25sdp"
+                    android:background="@color/_8000E9CE"
+                    app:layout_constraintBottom_toBottomOf="@+id/dayMonthYearContainer"
+                    app:layout_constraintTop_toTopOf="@+id/dayMonthYearContainer" />
+
+                <!-- MONTH + YEAR PICKERS -->
+                <!-- DAY + MONTH + YEAR PICKERS -->
+                <LinearLayout
+                    android:id="@+id/dayMonthYearContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_250sdp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imvCross">
+
+                    <!-- DAY -->
+                    <com.shawnlin.numberpicker.NumberPicker
+                        android:id="@+id/dayPicker"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:selectionDividerHeight="0dp"
+                        app:np_dividerColor="@color/_8000E9CE"
+                        app:np_dividerDistance="@dimen/_25sdp"
+                        app:np_dividerThickness="@dimen/_1sdp"
+                        app:np_itemSpacing="0dp"
+                        app:np_selectedTextColor="@color/black"
+                        app:np_selectedTextSize="@dimen/_16sdp"
+                        app:np_selectedTypeface="@font/mabry_pro"
+                        app:np_textColor="@color/_898989"
+                        app:np_textSize="@dimen/_16sdp"
+                        app:np_typeface="@font/mabry_pro"
+                        app:np_wheelItemCount="9"/>
+
+                    <!-- MONTH -->
+                    <com.shawnlin.numberpicker.NumberPicker
+                        android:id="@+id/monthPicker"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:selectionDividerHeight="0dp"
+                        app:np_dividerColor="@color/_8000E9CE"
+                        app:np_dividerDistance="@dimen/_25sdp"
+                        app:np_dividerThickness="@dimen/_1sdp"
+                        app:np_itemSpacing="0dp"
+                        app:np_selectedTextColor="@color/black"
+                        app:np_selectedTextSize="@dimen/_16sdp"
+                        app:np_selectedTypeface="@font/mabry_pro"
+                        app:np_textColor="@color/_898989"
+                        app:np_textSize="@dimen/_16sdp"
+                        app:np_typeface="@font/mabry_pro"
+                        app:np_wheelItemCount="9"/>
+
+                    <!-- YEAR -->
+                    <com.shawnlin.numberpicker.NumberPicker
+                        android:id="@+id/yearPicker"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:selectionDividerHeight="0dp"
+                        app:np_dividerColor="@color/_8000E9CE"
+                        app:np_dividerDistance="@dimen/_25sdp"
+                        app:np_dividerThickness="@dimen/_1sdp"
+                        app:np_itemSpacing="0dp"
+                        app:np_selectedTextColor="@color/black"
+                        app:np_selectedTextSize="@dimen/_16sdp"
+                        app:np_selectedTypeface="@font/mabry_pro"
+                        app:np_textColor="@color/_898989"
+                        app:np_textSize="@dimen/_16sdp"
+                        app:np_typeface="@font/mabry_pro"
+                        app:np_wheelItemCount="9"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginBottom="@dimen/_15sdp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                    <!-- CLEAR -->
+                    <TextView
+                        android:id="@+id/btnNo"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_44sdp"
+                        android:layout_weight="1"
+                        android:background="@drawable/drawable_edittext_blue_round"
+                        android:fontFamily="@font/cooper_medium"
+                        android:gravity="center"
+                        android:text="@string/clear"
+                        android:textAllCaps="false"
+                        android:textColor="#1976D2"
+                        android:textSize="@dimen/_14sdp" />
+
+                    <!-- CONFIRM -->
+                    <TextView
+                        android:id="@+id/btnDone"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_44sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_weight="1"
+                        android:background="@drawable/button_go_bg"
+                        android:fontFamily="@font/cooper_medium"
+                        android:gravity="center"
+                        android:text="@string/confirm"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_14sdp" />
+
+                </LinearLayout>
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtErrorDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="start"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:text="@string/please_select_future_date"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/llBtn" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</layout>

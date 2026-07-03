@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.RolesResponse" />
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:onClick="@{(view) -> itemClickListener.onItemClick(view, item)}">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/containerMain2"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_44sdp"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:elevation="@dimen/_5sdp"
+            android:minWidth="@dimen/_60sdp"
+            android:onClick="@{(view) -> itemClickListener.onItemClick(view, item)}"
+            android:outlineSpotShadowColor="@color/dark_shadow_color"
+            app:cardCornerRadius="@dimen/_100sdp"
+            app:cardElevation="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.05"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0"
+            app:rippleColor="@android:color/transparent"
+            app:strokeColor="@{item.select?@color/_009AFA:@color/border_color}"
+            app:strokeWidth="@dimen/_1sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtFindEmp"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_44sdp"
+                android:layout_gravity="center"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="center"
+                android:letterSpacing="0.01"
+                android:paddingStart="@dimen/_16sdp"
+                android:paddingEnd="@dimen/_16sdp"
+
+                android:singleLine="true"
+                android:text="@{item.name}"
+                android:textColor="@{item.select?@color/black:@color/_898989}"
+                android:textSize="@dimen/_13sdp" />
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

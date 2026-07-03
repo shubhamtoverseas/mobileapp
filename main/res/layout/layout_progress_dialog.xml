@@ -1,0 +1,20 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/progress_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progressIndicator"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_centerInParent="true"
+        app:indicatorSize="@dimen/_40sdp"
+        app:trackThickness="@dimen/_3sdp"
+        app:indicatorDirectionCircular="clockwise"
+        app:indicatorTrackGapSize="@dimen/_5sdp"
+        android:indeterminate="true"
+        app:indicatorColor="@color/_66009AFA"
+        app:trackColor="@color/_C0C0C0" />
+</RelativeLayout>

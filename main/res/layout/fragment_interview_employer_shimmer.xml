@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card1_shimmer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_marginTop="@dimen/_18sdp"
+
+
+            android:layout_marginBottom="4dp"
+            android:visibility="visible"
+            app:cardElevation="@dimen/dimen_0dp"
+            app:layout_constraintBottom_toTopOf="@+id/recycler_view_dates_shimmer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeColor="@color/_F8D8E5"
+            app:strokeWidth=".5dp">
+
+            <include
+                android:id="@+id/layout_banner"
+                layout="@layout/layout_interview_banner_shimmer" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/recycler_view_dates_shimmer"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="@dimen/_45sdp"
+            android:layout_marginStart="@dimen/dimen_12dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="@dimen/dimen_12dp"
+            android:orientation="horizontal"
+            app:cardBackgroundColor="@color/shimmer_color"
+            app:cardCornerRadius="@dimen/dimen_13dp"
+            app:cardElevation="@dimen/dimen_0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/card1_shimmer"
+            app:rippleColor="@android:color/transparent"
+            app:strokeWidth="@dimen/dimen_2dp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="@dimen/_16sdp"
+                android:fontFamily="@font/cooper_medium"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textSize="@dimen/_12sdp"
+                android:textStyle="normal" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:id="@+id/linearLayout5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/recycler_view_dates_shimmer">
+
+            <include layout="@layout/item_interview_employer_shimmer" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

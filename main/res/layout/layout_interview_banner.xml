@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <LinearLayout  xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/llInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/_FDDF95"
+        android:orientation="horizontal"
+        android:layout_gravity="center"
+        android:paddingStart="@dimen/_15sdp"
+        android:paddingTop="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_20sdp"
+        android:paddingBottom="@dimen/_8sdp">
+
+    <ImageView
+        android:id="@+id/imvInfo"
+        android:layout_width="@dimen/_22sdp"
+        android:layout_height="@dimen/_22sdp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
+        android:gravity="center"
+        android:src="@drawable/ic_info_grey" />
+
+    <TextView
+        android:id="@+id/txtInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
+        android:fontFamily="@font/mabry_pro"
+        android:lineSpacingExtra="@dimen/_2sdp"
+        android:text="@string/please_accept_the_interview_to_confirm_the_appointment"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_12sdp" />
+    </LinearLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BottomNavigationViewTextStyle">
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+        <item name="android:textSize">@dimen/_9sdp</item>
+        <item name="android:textColor">@color/_898989</item>
+        <item name="android:alpha">0.5</item>
+        <item name="android:paddingTop">@dimen/_2sdp</item>
+        <item name="android:lineHeight">@dimen/_17sdp</item>
+    </style>
+
+    <style name="BottomNavigationViewActiveTextStyle">
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+        <item name="android:textSize">@dimen/_9sdp</item>
+        <item name="android:textColor">@color/_009AFA</item>
+        <item name="android:paddingTop">@dimen/_2sdp</item>
+        <item name="android:lineHeight">@dimen/_17sdp</item>
+    </style>
+
+    <style name="cvInputBoxSmallStyle">
+        <item name="android:layout_width">@dimen/dimen_120dp</item>
+        <item name="android:layout_height">@dimen/_44sdp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">@dimen/_100sdp</item>
+        <item name="cardElevation">@dimen/card_elevation_small</item>
+        <item name="strokeColor">@color/_EAEAEA</item>
+        <item name="strokeWidth">@dimen/_1sdp</item>
+        <item name="android:layout_margin">@dimen/card_elevation_small</item>
+        <item name="android:outlineSpotShadowColor">@color/dark_shadow_color</item>
+    </style>
+
+</resources>

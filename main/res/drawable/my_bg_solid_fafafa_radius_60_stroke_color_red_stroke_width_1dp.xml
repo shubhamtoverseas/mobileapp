@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background Color -->
+    <solid android:color="@color/_fafafa" />
+
+    <!-- Border Color -->
+    <stroke
+        android:width="@dimen/dimen_1dp"
+        android:color="@color/red" />
+
+    <!-- Round Corners -->
+    <corners android:radius="@dimen/dimen_60dp" />
+
+</shape>

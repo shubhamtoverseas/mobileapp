@@ -1,0 +1,1293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian translations. KEEP IN SYNC with values-id/strings.xml: Android 14
+     and below resolve the obsolete locale code "in" (this folder), while
+     Android 15+ with targetSdk 35+ resolve the modern code "id" (values-id). -->
+<resources>
+
+    <string name="next">Lanjut</string>
+    <string name="next_step">Langkah Berikut:</string>
+    <string name="consider">Mungkin</string>
+    <string name="app_name_display">MaidMatch</string>
+    <string name="something_went_wrong">Ada yang salah, coba lagi nanti.</string>
+    <string name="facebook_login_cancelled">Login Facebook dibatalkan</string>
+    <string name="facebook_login_error">Login Facebook gagal. Silakan coba lagi.</string>
+    <string name="you_do_not_have_active_internet_connection">Anda tidak memiliki koneksi internet aktif.</string>
+
+    <string name="ok">OKE</string>
+    <string name="cancel">Batal</string>
+    <string name="no_internet">Tidak ada koneksi internet</string>
+    <string name="logout">Keluar</string>
+    <string name="submit">Kirim</string>
+    <string name="register">Daftar</string>
+    <string name="login">Masuk</string>
+    <string name="_continue">Lanjutkan</string>
+    <string name="date_of_birth">Tanggal Lahir</string>
+    <string name="sign_up">Daftar</string>
+    <string name="resend">Kirim ulang OTP</string>
+    <string name="mobile_number">Nomor ponsel</string>
+    <string name="please_enter_mobile_number">Masukkan nomor ponsel</string>
+    <string name="enter_valid_mobile_number">Masukkan nomor ponsel valid</string>
+    <string name="enter_otp">Masukkan OTP</string>
+    <string name="select_gender">Pilih jenis kelamin</string>
+    <string name="gender">Jenis kelamin</string>
+    <string name="please_enter_your_email_address">Masukkan alamat email Anda</string>
+    <string name="please_enter_valid_email_address">Masukkan email yang valid</string>
+    <string name="please_enter_your_dob">Masukkan tanggal lahir Anda</string>
+
+    <string name="terms_and_conditions">Syarat dan Ketentuan</string>
+    <string name="rate_us">Nilai kami</string>
+    <string name="done">Selesai</string>
+    <string name="intro_one_title">Banyak kandidat \nyang bisa dipilih</string>
+    <string name="intro_two_title">Proses cepat agar ART \ncepat mulai kerja</string>
+    <string name="intro_three_title">Staf khusus untuk \nmelayani kebutuhan Anda</string>
+    <string name="intro_one_title_worker">Banyak pilihan \nmajikan</string>
+    <string name="intro_two_title_worker">Staf khusus untuk \nmelayani kebutuhan Anda</string>
+    <string name="intro_three_title_worker">Ditemukan oleh majikan terbaik</string>
+    <string name="under_maintenance">MaidMatch sedang pemeliharaan. Coba lagi nanti.</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="soft_update_msg">Versi baru MaidMatch tersedia. Perbarui sekarang?</string>
+    <string name="update">Perbarui</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="info_internet_error">Tidak bisa terhubung ke server!\nPeriksa koneksi Anda</string>
+    <string name="info_timeout_exception_error">Tidak bisa terhubung ke server!\nCoba lagi nanti</string>
+    <string name="speak_chinease">繁體</string>
+    <string name="speak_simple_chinease">简体</string>
+    <string name="speak_indonesia">Bahasa Indonesia</string>
+    <string name="i_m_an_employer">Saya Majikan</string>
+    <string name="yes_i_m_a_helper">Ya, saya ART</string>
+    <string name="no_i_m_not_a_helper">Tidak, saya bukan ART</string>
+    <string name="yes_i_m_a_employer">Ya, saya Majikan</string>
+    <string name="no_i_m_not_a_employer">Tidak, saya bukan Majikan</string>
+    <string name="suggested">Disarankan</string>
+    <string name="find_job">Cari Pekerjaan</string>
+    <string name="my_jobs">Lamaran</string>
+    <string name="interviews">Wawancara</string>
+    <string name="settings">Pengaturan</string>
+    <string name="give_feedback">Beri Masukan</string>
+    <string name="qr_code">Kode QR</string>
+    <string name="term_of_service">Ketentuan Layanan</string>
+    <string name="about_us">Tentang Kami</string>
+    <string name="let_s_get_started">Ayo mulai:</string>
+    <string name="your_mobile_no">No. Ponsel Anda</string>
+    <string name="go">Lanjut</string>
+    <string name="or">atau:</string>
+    <string name="continue_with_facebook">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Lanjut Facebook</string>
+    <string name="continue_with_google">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Lanjut Google</string>
+    <string name="continue_with_apple">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Lanjut Apple</string>
+    <string name="by_signing_up_you_agree_to_our">Dengan mendaftar Anda setuju pada</string>
+    <string name="continue_with_email">&#160;&#160;&#160;&#160;&#160;&#160;&#160;Lanjutkan dengan email</string>
+    <string name="terms_of_use">Syarat &amp; Ketentuan</string>
+
+    <string name="and">dan</string>
+    <string name="already_have_an_account">Sudah terdaftar?</string>
+    <string name="didn_t_receive_a_code">Tidak menerima kode?</string>
+    <string name="basic_info">Info Dasar</string>
+    <string name="contact_info">Info Kontak</string>
+    <string name="edit_mobile">Sunting Nomor Ponsel</string>
+    <string name="edit_email">Sunting Email</string>
+    <string name="i_would_like_to">Saya ingin</string>
+    <string name="profile">Profil</string>
+    <string name="invalid">Tidak valid</string>
+    <string name="pleasE_enter_new_mobile_number">Masukkan nomor ponsel baru</string>
+    <string name="pleasE_enter_new_suname">Masukkan nama keluarga baru</string>
+    <string name="pleasE_enter_new_fullname">Masukkan nama pemberian baru</string>
+    <string name="pleasE_enter_new_email">Masukkan email baru</string>
+    <string name="all_fields_required">Semua kolom wajib diisi*</string>
+    <string name="please_select_dob">Pilih tanggal lahir</string>
+    <string name="code_sent">Kode dikirim ke</string>
+    <string name="customer_feedback">Beri Masukan</string>
+    <string name="what_are_you_reviewing">Apa yang Anda tinjau?</string>
+    <string name="customer_service">Layanan Pelanggan</string>
+    <string name="employer">Majikan</string>
+    <string name="report_a_bug">Laporkan Bug</string>
+    <string name="other">Lainnya</string>
+    <string name="tell_us_more">Ceritakan lebih lanjut</string>
+    <string name="contract_end_date">Tanggal Akhir Kontrak</string>
+    <string name="early_release_date">Tanggal Pembebasan Awal</string>
+    <string name="visa_end_date">Tanggal Kedaluwarsa Visa</string>
+    <string name="contract_termination_date">Tanggal Akhir Kontrak</string>
+    <string name="visa_expire_date">Tanggal Kedaluwarsa Visa</string>
+    <string name="college_university_name">Nama Perguruan Tinggi atau Universitas</string>
+    <string name="type_school_name">Ketik nama sekolah</string>
+    <string name="what_you_study">Apa yang Anda pelajari? (Opsional)</string>
+    <string name="example">Contoh: Komunikasi</string>
+    <string name="my_skills">Keahlian Utama</string>
+    <string name="select_upto_6">(Pilih hingga 6)</string>
+    <string name="select_upto_3">(Pilih hingga 3)</string>
+    <string name="i_can_cook">Saya bisa memasak</string>
+    <string name="step_3_of_5">Langkah 3 dari 5</string>
+    <string name="step_3_of_4">Langkah 3 dari 4</string>
+    <string name="step_4_of_5">Langkah 4 dari 5</string>
+    <string name="step_4_of_4">Langkah 4 dari 4</string>
+    <string name="work_experience">Pengalaman Kerja</string>
+    <string name="latest_employer">Majikan Terbaru</string>
+    <string name="work_location">Lokasi Kerja</string>
+    <string name="district">Kecamatan</string>
+    <string name="emplyer_nationality">Kewarganegaraan Majikan</string>
+    <string name="language_spoken">Bahasa yang Digunakan</string>
+    <string name="family_size">Jumlah Anggota Keluarga</string>
+    <string name="members_of_family">Berapa anggota keluarga?</string>
+    <string name="size_flat_house">Ukuran flat / rumah</string>
+    <string name="main_duties">Tugas Utama</string>
+    <string name="estimated_square_feet">Perkiraan Luas \n(kaki persegi)</string>
+    <string name="start_date">Tanggal mulai</string>
+    <string name="when_start_job">Kapan Anda mulai bekerja?</string>
+    <string name="end_date">Tanggal akhir</string>
+    <string name="employment_end">Kapan pekerjaan Anda berakhir atau diperkirakan berakhir?</string>
+    <string name="confirm_work_experience">Konfirmasi: Pengalaman Kerja</string>
+    <string name="age_of_oldest_child">Usia anak tertua</string>
+    <string name="my_height">Tinggi badan saya</string>
+    <string name="my_weight">Berat badan saya</string>
+    <string name="religion">Agama</string>
+    <string name="language">Bahasa</string>
+    <string name="special_course">Kursus khusus</string>
+    <string name="education">Pendidikan</string>
+    <string name="years_of_experience">Tahun Pengalaman Kerja</string>
+    <string name="years">tahun</string>
+    <string name="years_">Tahun</string>
+    <string name="i_have">Saya memiliki</string>
+    <string name="marital_status">Status pernikahan</string>
+    <string name="married">Menikah</string>
+    <string name="single">Lajang</string>
+    <string name="step_2_of_5">Langkah 2 dari 5</string>
+    <string name="step_2_of_4">Langkah 2 dari 4</string>
+    <string name="my_role">Peran saya</string>
+    <string name="helper">Asisten RT</string>
+    <string name="driver">Pengemudi</string>
+    <string name="female">Perempuan</string>
+    <string name="male">Laki-laki</string>
+    <string name="nationality">Kewarganegaraan</string>
+    <string name="step_1_of_5">Langkah 1 dari 5</string>
+    <string name="step_1_of_4">Langkah 1 dari 4</string>
+    <string name="contract_status">Status Kontrak</string>
+    <string name="kg">Kg</string>
+    <string name="add_work_experience">Apakah Anda ingin menambahkan \nPengalaman Kerja lainnya?</string>
+    <string name="i_am_willing_to">Saya bersedia:</string>
+    <string name="care_for_newborn_baby">Merawat bayi baru lahir</string>
+    <string name="care_someone_with_disability">Merawat penyandang disabilitas</string>
+    <string name="share_room">Berbagi kamar</string>
+    <string name="share_work_with_other_helper">Berbagi pekerjaan dengan ART lain</string>
+    <string name="day_off">Hari Libur</string>
+    <string name="preferred_interview_location">Lokasi wawancara pilihan</string>
+    <string name="i_can_interview_on">Saya bisa wawancara pada</string>
+    <string name="provide_reference_letter">Bisakah Anda memberikan surat referensi?</string>
+    <string name="anything_else_like_to_know">Ada hal lain yang perlu kami ketahui?</string>
+    <string name="step_5_of_5">Langkah 5 dari 5</string>
+    <string name="select_date">Pilih tanggal</string>
+    <string name="please_select_one_of_them">Silakan pilih setidaknya satu</string>
+    <string name="please_select_marital_status">Silakan pilih status pernikahan</string>
+    <string name="age_of_my_oldest_child">Usia anak tertua saya</string>
+    <string name="current_location">Lokasi saat ini</string>
+    <string name="i_am_applying_from">Saya melamar dari</string>
+    <string name="please_select">Silakan pilih</string>
+    <string name="do_you_have_a_valid_passport">Apakah Anda memiliki paspor yang masih berlaku?</string>
+    <string name="please_select_height">Silakan pilih tinggi badan</string>
+    <string name="please_enter_weight">Silakan masukkan berat badan</string>
+    <string name="please_select_religion">Silakan pilih agama</string>
+    <string name="please_select_contract_status">Silakan pilih status kontrak</string>
+    <string name="please_select_language">Silakan pilih bahasa</string>
+    <string name="please_select_location">Silakan pilih lokasi</string>
+    <string name="please_select_education">Silakan pilih pendidikan</string>
+    <string name="please_select_expected_salary">Silakan masukkan gaji yang diharapkan</string>
+    <string name="please_enter_work_experience">Silakan masukkan pengalaman kerja</string>
+    <string name="please_select_at_least_3_skills">Silakan pilih minimal 3 keahlian</string>
+    <string name="please_select_at_least_3_duties">Silakan pilih minimal 1 tugas utama</string>
+    <string name="please_select_what_you_can_cook">Silakan pilih minimal 1 masakan</string>
+    <string name="salary">Gaji</string>
+    <string name="requirements">Persyaratan</string>
+    <string name="other_responsibility">Tanggung jawab lain</string>
+    <string name="accomodation">Akomodasi</string>
+    <string name="coworker">Rekan kerja</string>
+    <string name="additional">Tambahan</string>
+    <string name="interested">Tertarik</string>
+    <string name="create_an_account">Tidak punya akun?</string>
+    <string name="i_speak_english">English</string>
+    <string name="no_data_found">Data tidak ditemukan</string>
+
+    <string name="job_details">Detail pekerjaan</string>
+    <string name="job_Details">Detail Pekerjaan</string>
+    <string name="invited">Diundang</string>
+    <string name="applied">Dilamar</string>
+    <string name="my_job_invited">Pekerjaan saya diundang</string>
+    <string name="my_job_applied">Pekerjaan saya dilamar</string>
+    <string name="upcoming">Mendatang</string>
+    <string name="completed">Selesai</string>
+    <string name="cancelled">Dibatalkan</string>
+    <string name="date_and_time">Tanggal dan Waktu</string>
+    <string name="date_n_time">DD / MM / YYYY</string>
+    <string name="interview_location">Lokasi Wawancara</string>
+    <string name="reschedule">Jadwalkan ulang</string>
+    <string name="interview_details">Detail Wawancara</string>
+    <string name="see_job_details">Lihat Detail Pekerjaan</string>
+    <string name="get_directions">Dapatkan Petunjuk</string>
+    <string name="open_link">Bergabung Wawancara Video</string>
+    <string name="what_we_offer">Yang kami tawarkan</string>
+    <string name="have_question_or_need_help">Punya pertanyaan atau butuh bantuan?</string>
+    <string name="upcoming_interview">Wawancara Mendatang</string>
+    <string name="office_interview">Wawancara di Kantor</string>
+    <string name="suggest_other_date_time">Sarankan Tanggal dan Waktu lain</string>
+    <string name="invitation_interview">Detail Wawancara</string>
+    <string name="thanks_text">Terima kasih telah menghadiri wawancara!\n\n\nKami akan memberi tahu Anda segera jika ada kabar dari majikan.</string>
+    <string name="cancelled_interview">Wawancara Dibatalkan</string>
+    <string name="cancel_interview">Batalkan Wawancara</string>
+    <string name="completed_interview">Wawancara Selesai</string>
+    <string name="upcoming_interviews">Daftar Wawancara Mendatang</string>
+    <string name="enter_6_digit_otp_code">Masukkan kode verifikasi</string>
+    <string name="please_select_current_location">Silakan pilih lokasi saat ini</string>
+    <string name="please_select_age">Silakan pilih usia</string>
+    <string name="please_select_date">Silakan pilih tanggal</string>
+    <string name="confirm_skills">Konfirmasi Keahlian</string>
+    <string name="please_fill_all_required_fields">Harap isi semua kolom wajib*</string>
+    <string name="siblings">Saudara kandung</string>
+    <string name="what_were_your_main_duties">Apa tugas utama Anda?</string>
+    <string name="reason_for_leaving">Alasan keluar</string>
+    <string name="my_contract_was">Kontrak saya</string>
+    <string name="terminated">Dihentikan</string>
+    <string name="finished">Selesai</string>
+    <string name="please_select_district">Silakan pilih distrik</string>
+    <string name="we_can_t_match_you_with_employers_until_you_complete_your_profile">Kami tidak dapat mencocokkan Anda dengan majikan \nhingga profil Anda lengkap.</string>
+    <string name="we_ll_update_this_screen_when_we_identify_employers_who_are_a_good_match_stay_tuned">Kami akan memperbarui layar ini begitu kami menemukan majikan yang cocok. Nantikan!</string>
+    <string name="mobile">Ponsel</string>
+    <string name="log_in">Masuk</string>
+    <string name="takes_just_a_few_minutes">Hanya beberapa menit!</string>
+    <string name="please_select_employer_nationality">Silakan pilih kewarganegaraan majikan</string>
+    <string name="please_select_spoken_language">Silakan pilih bahasa yang digunakan</string>
+    <string name="please_select_family_size">Silakan pilih ukuran keluarga</string>
+    <string name="please_select_flat_size">Silakan pilih ukuran flat</string>
+    <string name="please_select_main_duties">Silakan pilih tugas utama</string>
+    <string name="please_select_start_date">Silakan pilih tanggal mulai</string>
+    <string name="end_date_should_be_greater_then_start_date">Tanggal akhir harus setelah tanggal mulai</string>
+    <string name="please_select_future_date">Silakan pilih tanggal di masa depan</string>
+<string name="start_date_must_be_past_date">Tanggal mulai harus di masa lalu</string>
+<string name="end_date_must_be_past_date">Tanggal akhir harus di masa lalu</string>
+<string name="end_date_can_not_past_date">Tanggal akhir tidak boleh di masa lalu</string>
+<string name="please_select_end_date">Silakan pilih tanggal akhir</string>
+
+<string name="please_select_day_off">Silakan pilih hari libur</string>
+<string name="please_select_interview_on">Silakan pilih jadwal wawancara</string>
+<string name="almost_finished">Hampir selesai!</string>
+<string name="add_photo_to_continue">Tambah foto untuk melanjutkan</string>
+<string name="good">Bagus</string>
+<string name="head_straight">Kepala lurus</string>
+<string name="can_clearly_see_your_face">Wajah terlihat jelas :)</string>
+<string name="big_smile">Senyum lebar!</string>
+<string name="bad">Buruk</string>
+<string name="photo_taken_from_an_angle">Foto diambil dari sudut</string>
+<string name="photo_taken_from_too_far_away_face_unclear">Foto diambil terlalu jauh \n(wajah tidak jelas)</string>
+<string name="filters_or_too_much_make_up">Filter atau riasan berlebihan</string>
+<string name="add_photo">Tambah Foto</string>
+<string name="please_select_reason_for_leaving">Silakan pilih alasan keluar</string>
+<string name="do_you_have_any_previous_domestic_worker_experience">Apakah Anda memiliki \npengalaman ART sebelumnya?</string>
+<string name="need_helper_to_start">Kapan Anda membutuhkan ART mulai bekerja?</string>
+<string name="as_soon_as_possible">Secepatnya</string>
+<string name="expected_start_date">Tanggal mulai yang diharapkan</string>
+<string name="expected_start_date_">Tanggal Mulai yang Diharapkan</string>
+<string name="how_flexible_start_date">Seberapa fleksibel tanggal mulai Anda?</string>
+<string name="office_location_convenience">Kantor cabang mana yang paling nyaman bagi Anda?</string>
+<string name="can_start">Bisa Mulai</string>
+<string name="request_interview_now">Kandidat bagus cepat habis! Jadwalkan wawancara sekarang, kami urus sisanya.</string>
+<string name="know_arrange">Beri tahu kami agar kami bisa mengatur wawancara untuk Anda.</string>
+<string name="avaliability">Ketersediaan</string>
+<string name="age">Usia</string>
+<string name="chinese_horoscope">Shio Cina</string>
+<string name="horoscope">Horoskop</string>
+<string name="family_background">Latar Belakang Keluarga</string>
+<string name="number_of_children">Jumlah anak</string>
+<string name="education_level">Tingkat Pendidikan</string>
+<string name="special_coursework">Kursus Khusus</string>
+<string name="main_skills">Keahlian Utama</string>
+<string name="expectations">Harapan</string>
+<string name="refrence_letter_avaliable">Surat Referensi Tersedia</string>
+<string name="size_home">Ukuran Rumah</string>
+<string name="employer_nationality">Kewarganegaraan Majikan</string>
+<string name="household_size">Ukuran Rumah Tangga</string>
+<string name="select_interview_date">Pilih Tanggal Wawancara</string>
+<string name="select_interview_date_time">Pilih Tanggal dan Waktu</string>
+<string name="select_interview_time">Pilih Waktu Wawancara</string>
+<string name="profile_strength">Status Profil</string>
+<string name="please_upload_a_photo">Silakan unggah foto.</string>
+
+<string name="please_update_your_contract_end_date">Silakan perbarui Tanggal Akhir Kontrak.</string>
+<string name="please_update_your_contract_end_datewith_employers">Perbarui Tanggal Akhir Kontrak Anda agar sesuai dengan majikan.</string>
+<string name="we_can_t_match_you_with_employers_until_you_add_a_photo">Kami tidak dapat mencocokkan Anda dengan majikan \nhingga Anda menambahkan foto.</string>
+<string name="we_can_t_match_you_with_employers_until_you_complete_profile">Kami tidak dapat mencocokkan Anda dengan majikan \nhingga profil Anda lengkap.</string>
+<string name="role">Peran saya</string>
+<string name="family">Keluarga</string>
+<string name="select_family">Pilih Keluarga</string>
+<string name="children">Anak</string>
+<string name="languages">Bahasa</string>
+<string name="college_university">Perguruan Tinggi / Universitas</string>
+<string name="years_of_work_experience">Tahun Pengalaman Kerja</string>
+<string name="cooking">Memasak</string>
+<string name="care_for_someone_with_disability">Merawat penyandang disabilitas</string>
+<string name="share_a_room">Berbagi kamar</string>
+<string name="share_work_with_another_helper">Berbagi pekerjaan dengan ART lain</string>
+<string name="reference_letter_available">Surat referensi tersedia</string>
+<string name="anything_that_you_would_like_us_to_know">Deskripsi Pekerjaan</string>
+<string name="pending">Tertunda</string>
+<string name="suspended">Ditangguhkan</string>
+<string name="banned">Dilarang</string>
+<string name="hold">Ditahan</string>
+<string name="search">Kandidat</string>
+<string name="applicants">Pelamar</string>
+<string name="our_services">Layanan Kami</string>
+<string name="average">Rata-rata</string>
+<string name="ex_5">Contoh: 5</string>
+<string name="domestic">Lokal</string>
+<string name="overseas">Luar Negeri</string>
+<string name="confirm_">Konfirmasi (</string>
+<string name="_skill">) Keahlian</string>
+<string name="skill">) Keahlian</string>
+<string name="no_preference">Tidak ada preferensi</string>
+<string name="no_preference_">Tidak Ada Preferensi</string>
+<string name="_main_duties">) Tugas Utama</string>
+
+<string name="do_you_expect_to_be_released_early_by_your_employer">Apakah Anda berharap dibebaskan lebih awal oleh majikan?</string>
+<string name="i_am_seeking">Saya mencari</string>
+<string name="should_speak">Harus berbicara</string>
+<string name="helpers_nationality">Kewarganegaraan ART</string>
+<string name="helper_nationality_">Kewarganegaraan ART</string>
+<string name="helpers_current_location">Lokasi ART saat ini</string>
+<string name="overseas_experience">Pengalaman di luar negeri</string>
+<string name="overseas_experience_">Pengalaman di Luar Negeri</string>
+<string name="please_select_special_course">Silakan pilih kursus khusus</string>
+<string name="please_select_should_speak">Silakan pilih bahasa yang harus dikuasai</string>
+<string name="please_select_helpers_nationality">Silakan pilih kewarganegaraan ART</string>
+<string name="please_select_helpers_current_location">Silakan pilih lokasi ART saat ini</string>
+<string name="surname">Nama belakang</string>
+<string name="given_name">Nama depan</string>
+<string name="full_name">Nama lengkap</string>
+<string name="your_nationality">Kewarganegaraan Anda</string>
+<string name="ex_1000">Contoh: 1000</string>
+
+<string name="ex__75">Contoh: 95</string>
+<string name="please_enter_surname">Masukkan nama belakang</string>
+<string name="please_enter_given_name">Masukkan nama depan</string>
+<string name="please_select_your_nationality">Silakan pilih kewarganegaraan Anda</string>
+<string name="please_select_your_location">Silakan pilih lokasi Anda</string>
+<string name="please_enter_size_of_flat__">Masukkan ukuran flat/rumah</string>
+<string name="please_select_your_nationality_first">Silakan pilih kewarganegaraan Anda terlebih dahulu</string>
+<string name="almost_there">Hampir sampai!</string>
+<string name="tell_us_more_about_yourself__">Ceritakan lebih banyak tentang diri Anda agar kami dapat mencocokkan Anda dengan kandidat yang tepat.</string>
+
+<string name="adults">Dewasa</string>
+<string name="elderly">Lansia</string>
+<string name="elderly__">Lansia (65+)</string>
+<string name="select_age">Pilih Usia</string>
+
+<string name="apply_job">Lamar Pekerjaan</string>
+<string name="cancel_application">Batalkan Lamaran</string>
+<string name="clear">Hapus</string>
+<string name="advanced_filter">Filter Lanjutan</string>
+<string name="all">Semua</string>
+<string name="any">Apa saja</string>
+<string name="if_you_can_t_attend_please_reschedule_or_cancel_at_least_24_hours_in_advance">Jika Anda tidak bisa hadir, jadwalkan ulang atau batalkan setidaknya 24 jam sebelumnya.</string>
+<string name="confirm_main_duties">Konfirmasi tugas utama</string>
+<string name="years_old">tahun</string>
+<string name="please_select_gender">Silakan pilih jenis kelamin</string>
+<string name="please_enter_age">Masukkan usia</string>
+<string name="please_enter_correct_age">Usia harus kurang dari 120</string>
+<string name="please_enter_correct_age_above">Usia harus 65+</string>
+<string name="helper_s_accommodation">Akomodasi ART</string>
+<string name="will_your_helper_have_a_co_worker">Apakah ART Anda akan memiliki rekan kerja?</string>
+<string name="expected_salary__Maximum">Gaji yang Diharapkan</string>
+<string name="salary__min">Minimum</string>
+<string name="salary__max">Maksimum</string>
+<string name="expected_salary">Gaji yang Diharapkan</string>
+<string name="HKD">HKD</string>
+<string name="HKD_">(HKD)</string>
+<string name="offer_higher_salary_for_the_right_candidate_">Tawarkan gaji lebih tinggi untuk kandidat tepat?</string>
+<string name="offer_performance_bonus">Tawarkan bonus kinerja</string>
+<string name="offer_extra_holiday_leave">Tawarkan cuti tambahan</string>
+<string name="_4990">4990 HKD</string>
+<string name="please_select_helper_s_accommodation">Silakan pilih akomodasi ART</string>
+<string name="please_enter_expected_salary">Masukkan gaji yang diharapkan</string>
+<string name="size_of_home">Ukuran Rumah</string>
+<string name="reschedule_request">Permintaan Penjadwalan Ulang</string>
+<string name="thank_you_for_attending_the_ninterview_n_nwe_ll_let_you_know_asap_if_we_hear_nback_from_the_employer">Terima kasih telah menghadiri wawancara! \n\n Kami akan memberi tahu Anda segera jika ada kabar dari majikan.</string>
+<string name="matched">Cocok</string>
+<string name="interview">Wawancara</string>
+<string name="video_interview">Wawancara Video</string>
+<string name="interview_the_candidate__">Wawancara jarak jauh via video atau telepon</string>
+<string name="interview_at_one__">Wawancara di salah satu kantor kami</string>
+<string name="see_profile">Lihat Profil</string>
+<string name="interview_request">Permintaan Wawancara</string>
+<string name="we_re_still_confirming_">Kami masih mengonfirmasi detail janji temu dengan pelamar.</string>
+<string name="if_you_re_interested_">Jika Anda tertarik memberikan penawaran, beri tahu kami.</string>
+<string name="our_staff_can_then_reach">Staf kami akan menghubungi Anda untuk langkah selanjutnya.</string>
+<string name="we_ll_notify_you_">Kami akan memberi tahu jika kandidat menerima permintaan wawancara.</string>
+<string name="got_it">Mengerti!</string>
+<string name="we_ve_found_applicants_">Kami menemukan pelamar yang tertarik dengan tawaran pekerjaan Anda!</string>
+<string name="let_s_see">Lihat</string>
+<string name="schedule_later">Jadwalkan Nanti</string>
+<string name="schedule_now">Jadwalkan Sekarang</string>
+<string name="this_candidate_is_interested_">Kandidat ini tertarik dengan tawaran pekerjaan Anda!</string>
+<string name="tell_us_more_about_your_">Ceritakan kebutuhan Anda agar kami dapat mencocokkan Anda dengan ART yang tepat.</string>
+<string name="start">Mulai</string>
+<string name="pending_interview">Wawancara Tertunda</string>
+<string name="extend_offer">Perpanjang Penawaran</string>
+<string name="rate_me">Beri nilai saya</string>
+<string name="chat">Chat</string>
+<string name="tell_us_how_we_re_doing_">Bagaimana pendapat Anda tentang layanan kami?</string>
+<string name="tell_us_your_requirements_">Ceritakan kebutuhan Anda agar kami dapat mencocokkan Anda dengan ART yang tepat.</string>
+<string name="my_job_offers">Tawaran Pekerjaan Saya</string>
+<string name="name">Nama</string>
+<string name="thank_you_for_the_info">Terima kasih atas informasinya!</string>
+<string name="thanks_for_the_info">Terima kasih atas informasinya!</string>
+<string name="we_will_let_you_know_if_employers_invite_you_for_an_interview">Kelola wawancara dengan majikan di satu tempat.</string>
+<string name="browse_jobs_from_hundreds_of_employers">Jelajahi ratusan peluang kerja yang tersedia.</string>
+<string name="tap_here_anytime_if_you_need_assistance_from_our_staff_we_re_here_to_serve_you">Ketuk di sini kapan saja jika Anda membutuhkan bantuan tim kami.</string>
+<string name="expiring">Terbuka (Segera Berakhir)</string>
+<string name="expired">Kedaluwarsa</string>
+<string name="closed">Ditutup</string>
+<string name="start_date_">Tanggal Mulai</string>
+<string name="asap">Secepatnya</string>
+<string name="account_manager">Manajer Akun</string>
+<string name="offer_expires">Penawaran Berakhir</string>
+<string name="edit">Sunting</string>
+<string name="cancel_offer">Tutup Tawaran Pekerjaan</string>
+<string name="close_offer">Tutup Penawaran</string>
+<string name="reactivate">Aktifkan Kembali</string>
+<string name="edit_job">Sunting Pekerjaan</string>
+<string name="employer_family_Details">Detail Keluarga Majikan</string>
+
+<string name="additional_info">Info Tambahan</string>
+<string name="minumum_education">Pendidikan Minimum</string>
+<string name="last_question">Pertanyaan Terakhir!</string>
+<string name="skills">Keahlian</string>
+<string name="helper_accomodation">Akomodasi ART</string>
+<string name="sq_ft">sq. ft.</string>
+<string name="sq_ft_">(sq. ft.)</string>
+<string name="bonus">Bonus</string>
+<string name="extra">Keluar</string>
+<string name="start_asap">Mulai Secepatnya</string>
+<string name="elderly_Age_65">Lansia (65+)</string>
+<string name="no_jobs_found">Pekerjaan tidak ditemukan</string>
+<string name="no_applicants_found">Pelamar tidak ditemukan</string>
+<string name="job_listing">Daftar Pekerjaan</string>
+<string name="please_enter_salary">Masukkan gaji</string>
+<string name="please_enter_min_salary">Masukkan gaji minimum</string>
+<string name="please_enter_max_salary">Masukkan gaji maksimum</string>
+<string name="salary_must_be_greater_then_4990">Gaji minimum ≥ $4.990</string>
+<string name="we_will_get_back_to_you_soon_with_suggested_candidates">Manajer akun akan segera menghubungi Anda dengan kandidat yang disarankan.</string>
+<string name="in_the_meantime_browse_candidates_from_our_extensive_database">Sambil menunggu, jelajahi ART dari basis data kami.</string>
+<string name="are_you_sure_want_to_remove">Apakah Anda yakin ingin menghapus?</string>
+<string name="are_you_sure_want_to_remove_applicant">Apakah Anda yakin ingin menghapus pelamar ini?</string>
+<string name="are_you_sure_you_want_to_change_account_managers">Apakah Anda yakin ingin mengganti manajer akun?</string>
+<string name="are_you_sure_want_to_remove_job">Apakah Anda yakin ingin menolak undangan pekerjaan?</string>
+<string name="are_you_sure_want_to_change_office_location">Apakah Anda yakin ingin mengganti lokasi kantor? Manajer akun baru akan ditugaskan untuk membantu Anda.</string>
+<string name="take_care_of_new_born_baby">Merawat bayi baru lahir</string>
+<string name="willing_to_share_room">Bersedia berbagi kamar</string>
+<string name="co_worker">Rekan kerja</string>
+<string name="saturday_off">Libur Minggu</string>
+<string name="_79_candidates">Kandidat</string>
+<string name="_helpers">Asisten RT</string>
+<string name="as_quickly_as_possible">Secepat mungkin</string>
+<string name="please_select_slot">Silakan pilih slot waktu</string>
+<string name="please_select_interview_date">Silakan pilih tanggal wawancara</string>
+<string name="please_select_interview_time">Silakan pilih waktu wawancara</string>
+
+<string name="we_ll_notify_you_if_the_employer_is_interested">Kami akan memberi tahu jika majikan tertarik.</string>
+<string name="we_ll_notify_you_if_the_candidate_is_interested">Kami akan memberi tahu jika kandidat tertarik.</string>
+<string name="you_have_a_new_interview_request_from_an_employer">Anda memiliki permintaan wawancara baru dari majikan!</string>
+<string name="we_have_found_candidates_interested_in_job_offer">Kami menemukan kandidat yang tertarik dengan tawaran pekerjaan Anda.</string>
+<string name="this_candidate_is_intersted_in_your_job_offer">Kandidat ini tertarik dengan tawaran pekerjaan Anda!</string>
+<string name="we_will_let_you_know_if_the_candidate_accept_the_interview_request">Kami akan memberi tahu jika kandidat menerima permintaan wawancara.</string>
+<string name="we_will_let_you_once_we_confirm_interview_details_with_the_candidate">Kami akan memberi tahu setelah detail wawancara dikonfirmasi dengan kandidat!</string>
+<string name="_6_interviews_scheduled">wawancara dijadwalkan</string>
+<string name="interview_scheduled">wawancara dijadwalkan</string>
+<string name="no_interview_found">Tidak ada wawancara</string>
+<string name="job_list">Untuk tawaran pekerjaan yang mana?</string>
+<string name="job_offer">Tawaran Pekerjaan</string>
+<string name="no_job_offer">Tidak ada tawaran pekerjaan</string>
+<string name="to_be_discuss">Akan dibahas</string>
+<string name="we_ll_let_you_know_if_the_candidate_is_interested">Kami akan memberi tahu jika kandidat tertarik.</string>
+<string name="thank_you">Terima kasih!</string>
+<string name="back_to_main_page">Kembali ke Beranda</string>
+<string name="set_to_private">Atur ke Privat</string>
+<string name="set_to_public">Atur ke Publik</string>
+<string name="stay_public">Tetap Publik</string>
+<string name="stay_invisible">Tetap Tak Terlihat</string>
+<string name="please_enter_address">Masukkan alamat</string>
+<string name="set_to_private_profile">Atur ke Privat? Profil Anda tidak lagi terlihat oleh Pemberi Kerja.</string>
+<string name="set_to_public_profile">Atur ke Publik? Profil Anda akan terlihat oleh Pemberi Kerja.</string>
+<string name="profile_status">Status Profil</string>
+<string name="failed_to_upload_image">Gagal mengunggah gambar</string>
+<string name="upload">Unggah</string>
+<string name="downloading_file">Mengunduh file…</string>
+<string name="open_with">Buka dengan</string>
+<string name="no_record_found">Tidak Ada Data</string>
+<string name="image">Gambar</string>
+<string name="save">Simpan</string>
+<string name="month">Bulan</string>
+<string name="year">Tahun</string>
+<string name="accept">Terima</string>
+<string name="change">Ubah</string>
+<string name="decline">Tolak</string>
+<string name="city">Kota</string>
+<string name="confirm">Konfirmasi</string>
+<string name="email">Email</string>
+<string name="please_select_doc">Silakan pilih dokumen</string>
+<string name="get_started">Mulai</string>
+<string name="active">Aktif</string>
+<string name="inactive">Tidak Aktif</string>
+<string name="height">Tinggi</string>
+<string name="weight">Berat</string>
+<string name="later">Nanti</string>
+<string name="notifications">Notifikasi</string>
+<string name="verification">Verifikasi</string>
+<string name="location">Lokasi</string>
+<string name="about">Tentang Kami</string>
+<string name="_privacy_policy">Kebijakan Privasi</string>
+<string name="are_you_sure_delete">Anda yakin ingin menghapus Tawaran Pekerjaan ini?</string>
+<string name="are_you_sure_cancel">Anda yakin ingin menutup Tawaran Pekerjaan ini?</string>
+<string name="experience">Pengalaman</string>
+<string name="yesterday">Kemarin</string>
+<string name="you_want_to_logout">Anda yakin ingin keluar?</string>
+<string name="you_want_to_disconnect">Anda yakin ingin memutuskan sambungan? (*Ini seharusnya ditampilkan di mana?*)</string>
+<string name="change_password">Ubah Kata Sandi</string>
+<string name="file_size_10mb_greater">Ukuran file tidak boleh lebih dari 10 MB</string>
+<string name="please_select_valid_document_type">Silakan pilih tipe dokumen yang valid</string>
+<string name="are_you_sure_want_to_cancel">Anda yakin ingin membatalkan?</string>
+<string name="please_enter_your_email">Masukkan email Anda</string>
+<string name="job_location">Lokasi Pekerjaan</string>
+<string name="no_chat_found">Belum ada percakapan.</string>
+<string name="choose">Pilih</string>
+<string name="please_choose">Silakan pilih</string>
+<string name="overseas_login_popup">Pengajuan Anda telah diterima.\nJika Anda terpilih untuk melanjutkan proses wawancara, mitra agensi lokal kami akan menghubungi Anda dengan langkah selanjutnya. \n\nTerima kasih atas ketertarikan Anda!</string>
+<string name="you_can_apply_to_job_offers_from_this_section">Lihat undangan kerja dari pemberi kerja berkualitas.\n</string>
+<string name="how_is">Bagaimana</string>
+<string name="doing_so_far">sejauh ini?</string>
+<string name="interpreter">Penerjemah</string>
+<string name="attachment_">[Lampiran]</string>
+<string name="suggested_message">Kami akan memperbarui layar ini saat kami menemukan pemberi kerja yang cocok.</string>
+<string name="suggested_message_employe">Kami akan memperbarui layar ini saat kami menemukan ART yang cocok.</string>
+<string name="restricted_message">Harap dicatat: Membagikan detail kontak (seperti nomor telepon, email, alamat, media sosial, atau lokasi pertemuan) tidak diizinkan di MaidMatch sampai kontrak ditandatangani. Pelanggaran apa pun dapat menyebabkan akun Anda ditangguhkan atau diblokir.</string>
+<string name="jan">Jan</string>
+<string name="fab">Feb</string>
+<string name="mar">Mar</string>
+<string name="apr">Apr</string>
+<string name="may">Mei</string>
+<string name="jun">Jun</string>
+<string name="july">Jul</string>
+<string name="aug">Agu</string>
+<string name="sept">Sep</string>
+<string name="oct">Okt</string>
+<string name="nov">Nov</string>
+<string name="dec">Des</string>
+<string name="extend_job_offer_message">Perpanjang tawaran selama 30 hari lagi?</string>
+<string name="employee_ban_message">Akun Anda telah diblokir. Untuk bantuan lebih lanjut, silakan hubungi Layanan Pelanggan.</string>
+<string name="back">Kembali</string>
+<string name="back_to_main">Kembali ke Utama</string>
+<string name="let_us_find_ur_match">Biarkan kami menemukan kecocokan Anda.</string>
+<string name="thanks_for_submitting">Terima kasih telah mengirim!</string>
+<string name="login_">Masuk</string>
+<string name="salary_expectations">Ekspektasi Gaji</string>
+<string name="please_select_office_location">Silakan pilih lokasi kantor</string>
+<string name="please_select_minimum_education">Silakan pilih pendidikan minimum</string>
+<string name="_search">Cari</string>
+<string name="iam_interested">Saya Berminat</string>
+<string name="adjust_your_search_criteria">Sesuaikan kriteria pencarian Anda untuk menemukan kandidat tersedia</string>
+<string name="as_soon_as_there_a_match">Begitu ada kecocokan,\nakan kami tampilkan di sini.</string>
+<string name="no_applications_yet">Belum ada lamaran. Tenang,\n akan segera datang!</string>
+<string name="stay_tuned">Pantau terus!</string>
+<string name="to_get_started">Untuk memulai, undang ART untuk wawancara!</string>
+<string name="no_completed_interviews_yet">Belum ada wawancara selesai.</string>
+<string name="are_you_sure_no_longer_interested">Anda yakin tidak tertarik lagi?</string>
+<string name="are_you_sure_cancel_interview">Anda yakin ingin membatalkan wawancara?</string>
+<string name="are_you_sure_cancel_interview_request">Apakah Anda yakin ingin membatalkan permintaan wawancara?</string>
+<string name="no_upcoming_interviews_yet">Belum ada wawancara mendatang.</string>
+<string name="if_you_need_to_cancel_an_interview">Jika perlu membatalkan wawancara, lakukan setidaknya 24 jam sebelumnya.</string>
+<string name="to_reschedule_an_interview">Untuk menjadwal ulang wawancara, buka catatan janji di bawah.</string>
+<string name="ready_to_extend_an_offer_let_us_know_so_we_can_assist_you_with_next_steps">Siap memperpanjang penawaran? Beri tahu kami agar kami dapat membantu langkah selanjutnya.</string>
+<string name="interview_again">Wawancara Lagi</string>
+<string name="start_hiring_">Mulai Rekrut</string>
+<string name="_New">+Baru</string>
+<string name="would_you_like_to_reactivate_your_Job_offer">Ingin mengaktifkan kembali Tawaran Pekerjaan Anda?</string>
+<string name="ready_to_start_hiring">Siap Mulai Merekrut?</string>
+<string name="itll_take_5_minutes">Hanya butuh 5 menit.</string>
+<string name="my_account">Akun Saya</string>
+<string name="address">Alamat</string>
+<string name="contact">Kontak</string>
+<string name="phone_number">Nomor Telepon</string>
+<string name="social_accounts">Akun Sosial</string>
+<string name="facebook">Facebook</string>
+<string name="google">Google</string>
+<string name="not_Connected">Tidak Tersambung</string>
+<string name="disconnect">Putuskan</string>
+<string name="change_phone_no">Ganti No. Telepon</string>
+<string name="change_email">Ganti Email</string>
+<string name="email_sent">Email Terkirim!</string>
+<string name="email_verification_sent">Email verifikasi telah dikirim ke</string>
+<string name="please_check">Silakan konfirmasi.</string>
+<string name="current_address">Alamat saat ini</string>
+<string name="add_to_calendar">Tambahkan ke Kalender</string>
+<string name="schedule_interview">Jadwalkan Wawancara</string>
+<string name="share">Bagikan</string>
+<string name="passport_expiry_date">Tanggal Kedaluwarsa Paspor</string>
+<string name="passport">Paspor</string>
+<string name="reactivate_offer">Aktifkan Ulang Tawaran</string>
+<string name="offer_location">Lokasi Kantor</string>
+<string name="my_profile">Profil Saya</string>
+<string name="ypur_job_offer_has_expired">Tawaran Pekerjaan Anda Telah Kedaluwarsa</string>
+<string name="its_a_match">Cocok!</string>
+<string name="a_candidate_is_intersted_in_your_job_offer">Seorang kandidat tertarik pada tawaran pekerjaan Anda.</string>
+<string name="your_phone_number_has_been_successfully_changed">Nomor ponsel Anda berhasil diubah.</string>
+<string name="please_repost_if_you_would_like_us_to_continue_assisting_you">Silakan unggah ulang jika Anda ingin kami terus membantu.</string>
+<string name="kindly_provide_more_details_about_the_issue_so_we_can_work_to_resolve_it">Mohon beri detail lebih lanjut tentang masalahnya agar kami bisa menyelesaikannya.</string>
+<string name="please_tell_use_more_about_your_expirence_so_we_can_improve">Ceritakan lebih banyak tentang pengalaman Anda agar kami dapat meningkatkan layanan.</string>
+<string name="tell_us_your_requirements_so_we_can_match_you_with_the_right_helper">Sebutkan kebutuhan Anda agar kami dapat mencarikan ART yang tepat.</string>
+<string name="these_applicants_are_interested_in_your_job_offer">Pelamar berikut tertarik pada tawaran pekerjaan Anda.</string>
+<string name="reject_application">Setelah dihapus, mereka tidak akan muncul lagi sebagai calon cocok.</string>
+<string name="reschedule_interview">Jadwalkan Ulang Wawancara</string>
+<string name="request_interview">Minta Wawancara</string>
+<string name="completed_interviews_will_appear_here">Wawancara yang selesai akan tampil di sini.</string>
+<string name="if_you_need_to_cancel_an_interview_please_do_so_at_least_24_hours_in_advance">Jika perlu membatalkan wawancara, lakukan setidaknya 24 jam sebelumnya.</string>
+<string name="no_invites_yet_dont_worry_theyll_come_soon">Belum ada Undangan. Tenang, akan segera datang!</string>
+<string name="jobs_youve_applied_to_are_shown_here">Belum ada lamaran.</string>
+<string name="if_youre_invited_to_apply_for_a_job_well_show_it_here">Belum ada Undangan. Tenang, \nakan segera datang!</string>
+<string name="well_let_you_know_if_the_candidate_accepts">Kami akan memberi tahu Anda jika kandidat menerima!</string>
+<string name="interview_remotely_by_video_or_phone">Wawancara jarak jauh via video atau telepon</string>
+<string name="to_schedule_an_interview_later_just_find_the_applicant_under_matched">Untuk menjadwalkan wawancara nanti, temukan pelamar di bagian “Cocok”</string>
+<string name="decline_invitation_to_apply">Anda yakin ingin menghapus pekerjaan ini?</string>
+<string name="are_you_sure_you_want_to_cancel_your_application">Anda yakin ingin membatalkan lamaran Anda?</string>
+<string name="this_section_isnt_ready_yet_you_can_qualified_employers_under_find_job">Bagian ini belum siap. Anda dapat menemukan pemberi kerja berkualitas di “Cari Pekerjaan”.</string>
+<string name="enter_mobile_no">Masukkan No. Ponsel</string>
+<string name="please_fill_email_id_first">Masukkan Email</string>
+<string name="incomplete_profile">Profil Belum Lengkap</string>
+<string name="photo_required">Foto Diperlukan</string>
+<string name="change_location">Ubah Lokasi</string>
+<string name="update_visa_expiry_date">Perbarui Tanggal Kedaluwarsa Visa</string>
+<string name="update_contract_end_date">Perbarui Tanggal Berakhir Kontrak</string>
+<string name="want_to_change_location">Anda yakin ingin mengubah lokasi?</string>
+<string name="well_let_you_know_if_the_employer_accepts">Kami akan memberi tahu jika pemberi kerja menerima!</string>
+<string name="we_cant_match_you_with_employers_until_you_add_a_photo">Kami tidak dapat mencocokkan Anda dengan pemberi kerja sebelum Anda menambahkan foto.</string>
+<string name="so_we_can_send_you_qualified_candidates">Supaya kami dapat mengirim kandidat berkualitas</string>
+<string name="please_complete_your_profile_to_match_with_employers">Lengkapi profil Anda untuk cocok dengan pemberi kerja.</string>
+<string name="please_update_your_visa_expiry_date_to_match_with_employers">Perbarui Tanggal Kedaluwarsa Visa agar dapat cocok dengan pemberi kerja.</string>
+<string name="please_update_your_contract_end_date_to_match_with_employers">Perbarui Tanggal Berakhir Kontrak agar dapat cocok dengan pemberi kerja.</string>
+<string name="once_a_referral_has_been_approved">Setelah referensi disetujui, hadiah akan kami transfer ke rekening Anda 2–3 minggu setelah teman Anda memulai kontrak baru.</string>
+<string name="please_fill_in_at_least_one_field">Harap isi minimal satu kolom</string>
+<string name="age_must_be_65_or_over">Usia harus 65+</string>
+<string name="age_must_be_120">Usia harus kurang dari 120</string>
+<string name="notify_sub_text">Agar kami dapat memberi tahu saat ada calon cocok.</string>
+<string name="notify_head_text">Aktifkan Notifikasi</string>
+<string name="let_s_go">Ayo Mulai!</string>
+<string name="my_application">Lamaran Saya</string>
+<string name="we_re_here_to_assist_if_you_need_help_obtaining_any_of_the_items_below">Kami siap membantu jika Anda membutuhkan bantuan mendapatkan item di bawah.</string>
+<string name="don_t_have_your_passport">Belum punya Paspor?</string>
+<string name="not_uploaded">Belum Diunggah</string>
+    <string name="uploaded">Diunggah</string>
+<string name="indonesion_id">KTP Indonesia</string>
+<string name="birth_certificate">Akta Kelahiran</string>
+<string name="education_certificate">Ijazah</string>
+<string name="family_certificate">Kartu Keluarga</string>
+<string name="click_to_view_sample">Klik untuk Lihat Contoh</string>
+<string name="you_have_completed_your_registration_and_are_one_step_closer_to_finding_the_perfect_job_match">Anda selangkah lebih dekat untuk menemukan pasangan kerja yang sempurna.</string>
+<string name="hurrah">Hore!</string>
+
+    <string name="please_provide_detailed_job_description">Mohon berikan deskripsi pekerjaan yang rinci</string>
+    <string name="check_here_to_view_workers_who_have_applied_for_your_job_offer">Lihat pelamar kerja dan kecocokan terkonfirmasi.</string>
+    <string name="view_your_interview_schedule_in_this_section">Pantau wawancara yang akan datang.</string>
+    <string name="send_interview_request">Kirim Permintaan Wawancara</string>
+    <string name="i_will_upload_later">Saya akan unggah nanti</string>
+    <string name="draft">Draf</string>
+    <string name="delete">Hapus</string>
+    <string name="deleted">Dihapus</string>
+    <string name="open">Buka</string>
+    <string name="extend_offer_for_another_30_days">Perpanjang tawaran selama\n 30 hari?</string>
+    <string name="select">Pilih</string>
+    <string name="change_branch_office_to">Pilih Lokasi Kantor Baru</string>
+    <string name="remove_applicant">Hapus Pelamar</string>
+    <string name="not_interested">Tidak Berminat</string>
+    <string name="job_description">Deskripsi Pekerjaan</string>
+    <string name="no_invit3es_yet_don_t_worry_nthey_ll_come_soon">Belum ada Undangan. Tenang, \nakan segera datang!</string>
+    <string name="preferred_interview_locations">Lokasi Wawancara Pilihan</string>
+    <string name="are_you_sure">Anda yakin?</string>
+    <string name="add_another_residential_address">+ Tambahkan Alamat Tempat Tinggal Lainnya</string>
+    <string name="add_another_correspondence_address">+ Tambahkan Alamat Korespondensi Lainnya</string>
+    <string name="correspondence_address_if_different_from_residential_address">Alamat korespondensi</string>
+    <string name="correspondence_address_if_different_from_residential_address2">Alamat korespondensi 2</string>
+    <string name="residential_address">Alamat tempat tinggal</string>
+    <string name="your_5_star_reviews_mean_a_lot_to_us_we_would_greatly_appreciate_if_you_can_take_a_quick_moment_to_rate_us_on_our_google_business_page">Ulasan 5 bintang Anda sangat berarti bagi kami! Mohon luangkan sebentar untuk memberi rating di Halaman Google Business kami.</string>
+    <string name="may_be_later">Nanti saja</string>
+    <string name="residential_address_2">Alamat tempat tinggal 2</string>
+    <string name="your_satisfaction_is_our_priority_tell_us_why_your_account_manager_isn_t_meeting_your_needs_and_we_ll_match_you_with_a_new_one_right_away">Kepuasan Anda prioritas kami. Jelaskan mengapa manajer akun Anda belum memenuhi kebutuhan, dan kami akan segera mencarikan yang baru.</string>
+    <string name="interview_upcoming">Wawancara Mendatang</string>
+    <string name="worker_available">Ketersediaan Pekerja</string>
+    <string name="in_review">Dalam Tinjauan</string>
+
+    <string name="thank_you_for_your_feedback">Terima kasih atas masukan Anda.</string>
+    <string name="thank_you_feedback_content_main"><![CDATA[Apa yang terjadi selanjutnya: <br>• Ulasan Anda akan dibaca oleh tim kami untuk memahami pengalaman Anda. <br> • Kami mungkin menghubungi Anda langsung untuk pertanyaan lanjutan. <br> • Silakan cek kembali untuk melihat bagaimana kami terus meningkatkan layanan berkat ulasan dari pelanggan seperti Anda. <br> Sekali lagi, terima kasih telah meluangkan waktu untuk memberikan masukan.<br> Kami berkomitmen pada peningkatan berkelanjutan, dan Anda berperan penting dalam proses tersebut.]]></string>
+    <string name="domestic_helper">Asisten RT</string>
+    <string name="please_select_my_role">Silakan pilih peran Anda</string>
+    <string name="domicile_address">Alamat Domisili</string>
+    <string name="present_address">Alamat Saat Ini</string>
+    <string name="return_to_main_menu">Kembali ke Menu Utama</string>
+    <string name="worker_current_location">Lokasi ART saat ini</string>
+    <string name="reset">Atur Ulang</string>
+    <string name="clear_filter">Hapus Filter</string>
+    <string name="start_date_cannot_be_in_the_past">Tanggal mulai tidak boleh di masa lalu</string>
+    <string name="if_different_from_residential_address">(Jika berbeda dengan alamat tempat tinggal)</string>
+    <string name="please_accept_the_interview_to_confirm_the_appointment">Silakan terima wawancara untuk mengonfirmasi janji!</string>
+    <string name="we_ll_let_you_know_asap_if_we_hear_back_from_the_employer">Kami akan memberi tahu Anda secepatnya jika mendapat balasan dari pemberi kerja.</string>
+    <string name="to_reschedule_an_interview_please_open_the_appointment_record_below">Untuk menjadwalkan ulang wawancara, buka catatan janji di bawah.</string>
+    <string name="fixed_amount">Jumlah Tetap</string>
+    <string name="confirm_details">Konfirmasi Detail</string>
+    <string name="please_enter_minimum_salary">Masukkan gaji minimum</string>
+    <string name="please_enter_maximum_salary">Masukkan gaji maksimum</string>
+    <string name="maximum_salary_should_be_greater_than_minimum_salary">Gaji maksimum harus lebih besar dari gaji minimum</string>
+    <string name="please_enter_the_fixed_amount">Masukkan gaji</string>
+    <string name="profile_details">Detail Profil</string>
+    <string name="log_in_with_apple">Masuk dengan Apple</string>
+    <string name="log_in_with_google">Masuk dengan Google</string>
+    <string name="log_in_with_facebook">Masuk dengan Facebook</string>
+    <string name="turn_on_notfications_to_know_when_you_have_a_match">Aktifkan notifikasi untuk kecocokan baru, pesan, dan pengingat wawancara</string>
+    <string name="skip_for_now">Lewati dulu</string>
+    <string name="takes_5_7_minutes">Butuh 5–7 menit.</string>
+    <string name="check_here_for_personalized_job_recommendations_from_our_team">Cek di sini untuk rekomendasi kerja pribadi dari tim kami.</string>
+    <string name="next_step_indo">Untuk menyelesaikan aplikasi Anda, kami perlu beberapa informasi penting. Ini membantu kami memverifikasi identitas Anda sehingga kami bisa menampilkan profil Anda kepada pemberi kerja. \n\nMari mulai!</string>
+    <string name="feedback">Umpan Balik</string>
+    <string name="before_we_can_process_your_application_we_first_need_to_verify_your_identity">Sebelum kami memproses aplikasi Anda, kami perlu memverifikasi identitas Anda.</string>
+    <string name="click_on_the_steps_below_to_learn_more">Klik item di bawah untuk mempelajari lebih lanjut:</string>
+    <string name="identity_verification">Verifikasi Identitas</string>
+    <string name="thanks_upload_passport"><![CDATA[Terima kasih! Tim kami akan meninjau pengiriman untuk memastikan memenuhi persyaratan. <br><br> Jika Anda ingin mengirim ulang, kembali ke layar sebelumnya dan pilih “Unggah Lagi”.]]></string>
+    <string name="languages_spoken">Bahasa yang Dikuasai</string>
+    <string name="age_of_elderly_person_you_have_provided_care_for">Usia lansia yang pernah Anda rawat</string>
+    <string name="which_age_groups_have_you_cared_for_in_your_previous_roles">Kelompok usia mana yang pernah Anda rawat di peran sebelumnya?</string>
+    <string name="tasks_you_have_performed_while_caring_for_children">Tugas yang Anda lakukan saat merawat anak</string>
+    <string name="household_chores_experience">Pengalaman tugas rumah tangga</string>
+    <string name="main_responsibilities">Tanggung jawab utama</string>
+    <string name="household_chores">Pekerjaan Rumah Tangga</string>
+    <string name="infant_child_care">Perawatan Bayi / Anak</string>
+    <string name="elderly_care">Perawatan Lansia</string>
+    <string name="services">Layanan</string>
+    <string name="scan">Pindai</string>
+    <string name="the_elderly_age_should_be_more_than_65">Usia harus 65+</string>
+    <string name="the_age_should_be_less_than_150">Usia harus kurang dari 120</string>
+    <string name="driving">Mengemudi</string>
+    <string name="provide_care_for_elderly">Merawat lansia</string>
+    <string name="expanded_profile">Profil Diperluas</string>
+    <string name="baby_care">Perawatan Bayi</string>
+    <string name="has_cared_for">PERNAH MERAWAT</string>
+    <string name="experienced_in">Berpengalaman dalam</string>
+    <string name="extend">Perpanjang</string>
+    <string name="_1_review_the_uploaded_image"><![CDATA[<b><font color="#000000">1. Tinjau</font></b> Gambar yang Diunggah]]></string>
+    <string name="_2_if_details_are_clear_select_submit"><![CDATA[2. Jika detail sudah jelas, pilih <b><font color="#000000">“Kirim”</font></b>]]></string>
+    <string name="_3_if_not_choose_upload_again"><![CDATA[3. Jika tidak, pilih <b><font color="#000000">“Unggah Ulang”</font></b>]]></string>
+    <string name="job_offers">Tawaran Pekerjaan</string>
+    <string name="interview_now">Wawancara Sekarang</string>
+    <string name="it_s_lost_stolen">Hilang / Dicuri</string>
+    <string name="i_have_my_passport_but_it_s_expired">Saya punya paspor, tetapi sudah kedaluwarsa</string>
+    <string name="i_ve_never_applied_for_a_passport_before">Saya belum pernah mengajukan paspor sebelumnya</string>
+    <string name="incorrect_information_can_impact_the_success_of_your_application">Informasi yang salah dapat mempengaruhi keberhasilan aplikasi Anda.</string>
+    <string name="next_step_filipino">Untuk menyelesaikan aplikasi Anda dan menampilkan profil kepada pemberi kerja, Anda harus memenuhi beberapa persyaratan penting terlebih dahulu. Persyaratan ini ditetapkan oleh pemerintah Filipina dan memungkinkan kami menentukan kelayakan Anda untuk bekerja di luar negeri. Mari kita mulai!</string>
+    <string name="have_you_worked_abroad_before">Apakah Anda pernah bekerja di luar negeri sebelumnya?</string>
+    <string name="i_have_worked_in">Saya pernah bekerja di:</string>
+
+    <string name="peos_certificate">Sertifikat PEOS</string>
+    <string name="e_registration">e-Pendaftaran</string>
+    <string name="tesda">TESDA</string>
+    <string name="indonesian_id">KTP Indonesia</string>
+    <string name="e_registration_step"><![CDATA[
+        Departemen Pekerja Migran (DMW) mewajibkan semua pekerja luar negeri untuk mendaftar di portal online mereka. Untuk menyelesaikan proses ini, Anda memerlukan paspor yang valid.<br/><br/>
+        Pendaftaran biasanya memakan waktu sekitar <b>15 menit</b> untuk diselesaikan.<br/><br/>
+        Silakan ikuti langkah-langkah berikut:<br/>
+        <b>Langkah 1:</b> Kunjungi portal <a href="https://onlineservices.dmw.gov.ph/OnlineServices/(S(wu1e2sxsliarsiimqylobqkc))/POEAOnline.aspx?">e-Pendaftaran DMW</a>  dan selesaikan pendaftaran Anda.<br/><br/>
+        <b>Langkah 2:</b> Setelah mendaftar, Anda akan menerima Lembar Informasi Pekerja. Gunakan aplikasi pemindai seperti <i>Adobe Scan</i> (gratis di Android dan iOS) untuk membuat hasil scan berkualitas tinggi dari seluruh lembar dalam format <b>PDF</b>.<br/><br/>
+        Pastikan hasil scan jelas dan semua bidang mudah dibaca. (<i>Lihat contoh di bawah sebagai referensi.</i>)<br/><br/>
+        <b>Langkah 3:</b> Unggah Lembar Informasi Pekerja Anda dengan memilih tombol “<b>Unggah</b>”. Ini akan memungkinkan kami mengonfirmasi bahwa Anda telah berhasil menyelesaikan e-Pendaftaran Anda.
+        ]]></string>
+    <string name="tesda_info"><![CDATA[
+        <p>Langkah terakhir adalah memastikan Anda memiliki <b>sertifikasi TESDA Domestic Work NC II yang valid</b> yang diperlukan untuk bekerja di luar negeri sebagai pekerja rumah tangga.</p>
+        <p>Sertifikasi ini, yang diberikan oleh <b>Badan Pendidikan Teknis dan Pengembangan Keahlian (TESDA)</b>, menegaskan kualifikasi Anda untuk pekerjaan rumah tangga. <b>Sertifikasi TESDA Domestic Work NC II berlaku selama 5 tahun</b> sejak tanggal penerbitan.</p>
+        <br>
+        <p>Apakah Anda memiliki sertifikat <b>TESDA Domestic Work NC II yang valid</b> yang diterbitkan dalam 5 tahun terakhir?</p>
+        ]]>
+    </string>
+    <string name="tesda_upload_certificate_steps"><![CDATA[
+        <p>Silakan unggah salinan hasil scan dari sertifikat TESDA Domestic Work NC II Anda yang valid. Untuk memastikan pengajuan Anda memenuhi standar TESDA, ikuti pedoman di bawah ini:</p>
+        <p><b>Langkah 1:</b> Gunakan aplikasi pemindai seperti Adobe Scan (gratis di Android dan iOS) untuk menghasilkan hasil scan berkualitas tinggi dari seluruh sertifikat dalam format PDF.</p>
+        <p>Pastikan hasil scan tajam dan semua bidang mudah dibaca. (Lihat contoh di bawah sebagai referensi.)</p>
+        <p>Detail berikut harus terlihat jelas sebelum dipindai:</p>
+        <ul>
+            <li>Nama Lengkap</li>
+            <li>Program yang Diselesaikan</li>
+            <li>Tanggal Penerbitan</li>
+            <li>Nomor Sertifikat</li>
+            <li>Tanda Tangan TESDA dan Stempel Resmi</li>
+        </ul>
+        <p><b>Langkah 2:</b> Ketuk tombol “Unggah” di bawah ini untuk mengirim sertifikat Anda.</p>
+    ]]></string>
+    <string name="peos_steps"><![CDATA[
+        Setelah Anda menyelesaikan e-Pendaftaran, langkah berikutnya adalah menyelesaikan <b>Seminar Orientasi Pra-Kerja (PEOS)</b>.<br/><br/>
+        PEOS adalah seminar online wajib yang disediakan oleh <b>DMW</b> untuk mendidik Anda tentang hak, tanggung jawab, dan informasi penting mengenai bekerja di luar negeri.<br/><br/>
+        Seminar ini biasanya memakan waktu sekitar <b>satu jam</b> untuk diselesaikan.<br/><br/>
+        Silakan ikuti langkah-langkah berikut:<br/><br/>
+        <b>Langkah 1:</b> Kunjungi situs <a href="https://peos.dmw.gov.ph/index_peos.php">web PEOS</a>  dan selesaikan semua modul seminar yang diperlukan.<br/><br/>
+        <b>Langkah 2:</b> Setelah menyelesaikan seminar, Anda akan menerima Sertifikat PEOS. Gunakan aplikasi pemindai seperti <b>Adobe Scan</b> (gratis di Android dan iOS) untuk membuat hasil scan berkualitas tinggi dari seluruh sertifikat dalam format PDF.<br/><br/>
+        Pastikan hasil scan jelas dan semua bidang mudah dibaca. (Lihat contoh di bawah sebagai referensi.)<br/><br/>
+        <b>Langkah 3:</b> Unggah Sertifikat PEOS Anda dengan memilih tombol “<b>Unggah</b>” di bawah ini. Ini akan memungkinkan kami mengonfirmasi bahwa Anda telah berhasil menyelesaikan seminar.
+    ]]></string>
+    <string name="application_requirements">Persyaratan Aplikasi</string>
+    <string name="filipino_sub_text">Untuk menyelesaikan aplikasi Anda, Anda harus memenuhi beberapa persyaratan penting terlebih dahulu. Persyaratan ini ditetapkan oleh pemerintah Filipina untuk memastikan Anda benar-benar siap dan memenuhi syarat untuk bekerja di luar negeri.</string>
+    <string name="upload_again">Unggah Lagi</string>
+    <string name="no_my_tesda_certificate_has_expired">Tidak, sertifikat TESDA saya telah kedaluwarsa</string>
+    <string name="no_i_have_never_taken_tesda">Tidak, saya belum pernah mengikuti TESDA</string>
+    <string name="renew_tesda_certification"><![CDATA[
+        <big><b>Perbarui Sertifikasi TESDA Anda</b></big><br/><br/>
+        Jika sertifikat TESDA Domestic Work NC II Anda telah kedaluwarsa, maka harus diperbarui sebelum Anda dapat melanjutkan aplikasi Anda.<br/><br/>
+        <b>Langkah 1:</b> Hubungi TESDA atau pusat pelatihan tempat Anda memperoleh sertifikasi asli. Mereka akan memberitahu apakah Anda perlu mengikuti kursus penyegaran atau mengulang penilaian.<br/><br/>
+        <b>Langkah 2:</b> Daftar di kursus atau penilaian yang diperlukan sesuai persyaratan TESDA. Setelah Anda menyelesaikan proses pembaruan, Anda akan menerima sertifikat TESDA Domestic Work NC II yang diperbarui.<br/><br/>
+        <b>Langkah 3:</b> Gunakan aplikasi pemindai seperti Adobe Scan (gratis di Android dan iOS) untuk membuat hasil scan berkualitas tinggi dari seluruh sertifikat dalam format PDF.<br/><br/>
+        Pastikan hasil scan jelas dan semua bidang mudah dibaca. (Lihat contoh di bawah sebagai referensi.)<br/><br/>
+        <b>Langkah 4:</b> Ketuk tombol “Unggah” di bawah ini untuk mengirim sertifikat Anda.
+    ]]></string>
+    <string name="passport_upload_steps"><![CDATA[
+    Harap ikuti langkah‑langkah di bawah untuk mengunggah foto paspor Anda. (Tanggal paspor bisa masih berlaku atau sudah kedaluwarsa.)<br/><br/>
+    <b><font color="#212121">Langkah 1:</font></b> Buka paspor Anda pada halaman foto.<br/><br/>
+    <b><font color="#212121">Langkah 2:</font></b> Pastikan <b><font color="#212121">Tanggal Kedaluwarsa Paspor</font></b>, <b><font color="#212121">Nama</font></b>, <b><font color="#212121">Tanggal Lahir</font></b>, dan <b><font color="#212121">Tempat Lahir</font></b> terlihat jelas sebelum mengambil gambar.<br/><br/>
+    <b><font color="#212121">Langkah 3:</font></b> Ketuk “Unggah”.
+]]></string>
+    <string name="tesda_obtain_certificate"><![CDATA[
+        Dapatkan Sertifikasi TESDA Anda<br/><br/>
+        Untuk bekerja di luar negeri sebagai pekerja rumah tangga di Hong Kong, Anda perlu memperoleh sertifikasi TESDA Domestic Work NC II. Ikuti langkah-langkah berikut untuk memulai:<br/><ol>
+            <li>Temukan pusat pelatihan yang diakreditasi TESDA di dekat Anda yang menawarkan kursus Domestic Work NC II. Anda dapat menemukan daftar pusat terakreditasi di situs web TESDA atau mengunjungi kantor TESDA untuk bantuan.</li>
+            <li>Daftarlah di kursus tersebut. Kursus ini mencakup keterampilan dan pengetahuan yang diperlukan untuk pekerjaan rumah tangga di Hong Kong, termasuk manajemen rumah tangga, pengasuhan anak, dan perawatan lansia.</li>
+            <li>Selesaikan program pelatihan dan lulus penilaian kompetensi yang diperlukan. Setelah berhasil, Anda akan menerima sertifikat TESDA Domestic Work NC II.</li>
+            <li>Setelah Anda memperoleh sertifikat, gunakan aplikasi pemindai seperti Adobe Scan (gratis di Android dan iOS) untuk membuat hasil scan berkualitas tinggi dari seluruh sertifikat dalam format PDF. Pastikan hasil scan jelas dan semua bidang mudah dibaca. (Lihat contoh di bawah sebagai referensi.)</li>
+            <li>Ketuk tombol “Unggah” di bawah ini untuk mengirim sertifikat Anda.</li>
+        </ol>
+    ]]></string>
+    <string name="please_select_the_expected_start_date">Silakan pilih tanggal mulai yang diharapkan</string>
+    <string name="complete">Selesai</string>
+    <string name="we_couldn_t_determine_your_location_please_select_your_country_to_continue">Kami tidak dapat menentukan lokasi Anda. Silakan pilih negara Anda untuk melanjutkan</string>
+    <string name="review_image">Tinjau Gambar</string>
+    <string name="are_you_sure_you_want_to_decline_this_interview_will_get_cancelled_once_declined">Anda yakin ingin menolak? Wawancara ini akan dibatalkan.</string>
+    <string name="suggested_date_and_time">Tanggal dan Waktu yang Disarankan</string>
+    <string name="declined_interview">Wawancara Ditolak</string>
+    <string name="email_id">Email</string>
+    <string name="password">Kata Sandi</string>
+    <string name="re_enter_password">Masukkan Ulang Kata Sandi</string>
+    <string name="please_ensure_your_password_has_a_minimum_of_8_characters">Pastikan kata sandi Anda memiliki minimal 8 karakter</string>
+    <string name="forgot_password">Lupa Kata Sandi?</string>
+    <string name="or_email">Atau</string>
+    <string name="incomplete">Belum Lengkap</string>
+    <string name="password_should_be_minimum_8_characters">Pastikan kata sandi Anda minimal 8 karakter</string>
+    <string name="visa_expiry_date_must_be_after_early_release_date">Tanggal Pulang Dini harus lebih awal dari Tanggal Kedaluwarsa Visa</string>
+    <string name="i_don_t_have_my_passport_because">Saya tidak punya paspor karena</string>
+    <string name="you_are_one_step_closer_to_finding_the_perfect_job_match">Anda selangkah lebih dekat untuk menemukan kecocokan pekerjaan yang sempurna.</string>
+    <string name="join_with_google_meet">Bergabung ke Wawancara Video</string>
+    <string name="indonesian_id_upload_steps"><![CDATA[
+ Silakan ikuti langkah-langkah di bawah ini untuk mengunggah foto %1$s Anda:<br/><br/> <b>Langkah 1</b>: Pastikan <b>Nama</b>,
+  <b>Tanggal Lahir</b>, dan <b>Tempat Lahir</b>
+  Anda terlihat jelas sebelum mengunggah foto.<br/><br/>
+   <b>Langkah 2</b>: Ketuk "Unggah".
+]]></string>
+    <string name="document_verified"><![CDATA[Sertifikat %1$s Anda telah diterima. <br/><br/>Pilih “Lamaran Saya” untuk melanjutkan aplikasi Anda.]]></string>
+    <string name="indonesian_pt_requirements">Silakan bekerja sama dengan PT Indonesia Anda untuk menyelesaikan langkah‑langkah di bawah. Semua langkah harus diselesaikan sebelum kami dapat memproses aplikasi Anda.</string>
+    <string name="medical">Pemeriksaan Medis</string>
+    <string name="submit_documents">Kirim Dokumen</string>
+    <string name="training_certificate">Sertifikat Pelatihan</string>
+    <string name="labour_id">ID Tenaga Kerja</string>
+    <string name="medical_flow">Pemeriksaan medis Anda adalah bagian wajib dari proses pra‑penempatan dan harus dilakukan di klinik terakreditasi.<br/><br/> PT Anda akan membantu membuat janji.</string>
+    <string name="not_yet">Belum</string>
+    <string name="do_you_have_a_birth_certificate">Saya tidak memiliki akta kelahiran karena</string>
+    <string name="labour_id_steps">ID Tenaga Kerja penting untuk bekerja di luar negeri. PT Anda akan berkoordinasi dengan otoritas setempat untuk mendapatkan ID Tenaga Kerja Anda.<br/><br/>Harap beri tahu kami setelah PT Anda mengajukan ID tersebut sehingga kami dapat melanjutkan aplikasi Anda.</string>
+    <string name="training_certificate_steps"><![CDATA[PT Anda akan membantu menjadwalkan dan menyelesaikan pelatihan Anda. <br/><br/>Harap konfirmasi setelah Anda menyelesaikan pelatihan agar kami dapat menindaklanjuti dengan PT Anda.]]></string>
+    <string name="submit_documents_steps"><![CDATA[Tinjau daftar dokumen yang diperlukan di bawah dan centang yang sudah Anda serahkan ke PT.<br/><br/> Setelah semua dokumen diserahkan, pilih “Konfirmasi” untuk melanjutkan aplikasi Anda.]]></string>
+    <string name="review_upload">Tinjau Unggahan</string>
+    <string name="forgot_password_link">Masukkan alamat email yang terdaftar di akun Anda, dan kami akan mengirimkan tautan untuk membuat kata sandi baru.</string>
+    <string name="create_password">Buat Kata Sandi</string>
+    <string name="please_enter_password">Masukkan kata sandi</string>
+    <string name="your_email_address">Alamat email Anda</string>
+    <string name="so_we_can_match_you_with_qualified_employers">Agar kami dapat mencocokkan Anda dengan pemberi kerja berkualitas</string>
+    <string name="understood">Mengerti</string>
+    <string name="we_ll_help_you_apply_for_a_passport_at_a_later_date">Kami akan membantu Anda mengajukan paspor di kemudian hari.</string>
+    <string name="for_now_please_continue_with_the_other_steps_in_your_application">Untuk saat ini, lanjutkan langkah lainnya dalam aplikasi Anda.</string>
+    <string name="i_have_my_birth_certificate_but_the_date_of_birth_doesn_t_match_what_s_shown_on_my_passport">Saya memiliki akta kelahiran, tetapi tanggal lahirnya tidak sesuai dengan yang tertera di paspor saya</string>
+    <string name="never_applied_before">Belum Pernah Mengajukan</string>
+    <string name="verified">terverifikasi</string>
+    <string name="no_problem_we_ll_continue_searching_for_qualified_candidates_for_you_to_review">Tidak masalah! Kami akan terus mencari kandidat berkualitas untuk Anda tinjau.</string>
+    <string name="have_you_completed_your_medical_check_up">Apakah Anda telah menyelesaikan pemeriksaan medis?</string>
+    <string name="indno_pt_not_yet"><![CDATA[Jika Anda membutuhkan bantuan membuat janji, hubungi PT Anda. <br><br>Jika Anda kesulitan menghubungi PT atau memerlukan bantuan lebih lanjut, beri tahu kami.]]></string>
+    <string name="branch_address_not_found">Alamat Cabang tidak ditemukan. (*Di mana ini ditampilkan?*)</string>
+    <string name="click_on_the_steps_below_to_update_your_progress">Klik langkah‑langkah di bawah untuk memperbarui progres Anda:</string>
+    <string name="have_you_completed_your_training">Apakah Anda telah menyelesaikan pelatihan?</string>
+    <string name="has_your_pt_submitted_your_labour_id_application_yet">Apakah PT Anda sudah mengajukan aplikasi ID Tenaga Kerja Anda?</string>
+    <string name="completed_interview_employer_text">Jika Anda tertarik memperpanjang tawaran, beri tahu kami.
+
+Staf kami akan segera menghubungi Anda untuk membahas langkah selanjutnya.</string>
+    <string name="suggested_worker_text">Kami akan memperbarui layar ini saat kami menemukan pemberi kerja yang cocok.</string>
+<string name="don_t_have_your_birth_certificate">Belum punya Akta Kelahiran?</string>
+<string name="i_have_my_birth_certificate">Saya memiliki Akta Kelahiran</string>
+<string name="the_end_date_cannot_come_before_the_start_date">Tanggal akhir tidak boleh sebelum tanggal mulai</string>
+<string name="so_we_can_send_you_job_offers">Agar kami dapat mengirim Tawaran Pekerjaan</string>
+<string name="agency">Agensi</string>
+<string name="home">Beranda</string>
+<string name="baby_care_toddler_care_child_care">Perawatan Bayi / Balita / Anak</string>
+<string name="my_skills_profile">Keahlian Saya</string>
+<string name="cuisines">Masakan</string>
+<string name="not_complete">Belum Lengkap</string>
+<string name="please_select_start_month">Pilih bulan mulai</string>
+<string name="please_select_start_year">Pilih tahun mulai</string>
+<string name="please_follow_the_steps_below_to_upload_a_photo_of_your_passport_the_passport_date_can_be_valid_or_expired">Silakan ikuti langkah di bawah untuk mengunggah foto paspor Anda. (Tanggal paspor bisa masih berlaku atau sudah kedaluwarsa.)</string>
+<string name="step_1_open_your_passport_to_the_photo_page">Langkah 1: Buka paspor Anda pada halaman foto.</string>
+<string name="step_2_ensure_your_passport_expiration_date_name_date_of_birth_and_place_of_birth_are_clearly_visible_before_capturing_the_image">Langkah 2: Pastikan Tanggal Kedaluwarsa Paspor, Nama, Tanggal Lahir, dan Tempat Lahir terlihat jelas sebelum mengambil gambar.</string>
+<string name="step_3_tap_upload">Langkah 3: Ketuk “Unggah”.</string>
+<string name="ready_to_start_hiring_">Siap mulai merekrut?</string>
+<string name="caregiver_course">Kursus Caregiver</string>
+<string name="bachelor_in_education">Sarjana Pendidikan</string>
+<string name="midwifery_course">Kursus Kebidanan</string>
+<string name="bachelor_of_nursing">Sarjana Keperawatan</string>
+<string name="elementary_primary">Sekolah Dasar</string>
+<string name="junior_high_school">Sekolah Menengah Pertama</string>
+<string name="senior_high_school">Sekolah Menengah Atas</string>
+<string name="divorced">Bercerai</string>
+<string name="widowed">Janda/Duda</string>
+<string name="separated">Pisah</string>
+<string name="_0_6_months">0–6 bulan</string>
+<string name="_7_12_months">7–12 bulan</string>
+<string name="_18_years">18+ tahun</string>
+<string name="christian">Kristen</string>
+<string name="muslim">Muslim</string>
+<string name="buddhist">Buddha</string>
+<string name="not_religious">Tidak Beragama</string>
+<string name="english">Bahasa Inggris</string>
+<string name="cantonese">Kanton</string>
+<string name="mandarin">Mandarin</string>
+<string name="arabic">Arab</string>
+<string name="tagalog">Tagalog</string>
+<string name="indonesian">Bahasa Indonesia</string>
+<string name="hindi">Hindi</string>
+<string name="japanese">Jepang</string>
+<string name="thai">Thai</string>
+<string name="filipino">Filipino</string>
+<string name="bangladeshi">Bangladesh</string>
+<string name="hong_kong">Hong Kong</string>
+<string name="macau">Makau</string>
+<string name="prefer_finished_contract">Prefer Kontrak Selesai</string>
+<string name="require_finished_contract">Wajib Kontrak Selesai</string>
+<string name="please_select_the_cooking">Pilih jenis masakan</string>
+<string name="invitation_to_interview">Undangan Wawancara</string>
+<string name="_20_years_plus">20+ tahun</string>
+<string name="age_group_newborn">Bayi baru lahir (0–1 tahun)</string>
+<string name="age_group_infant">Bayi (1–3 tahun)</string>
+<string name="age_group_toddler">Balita (3–5 tahun)</string>
+<string name="age_group_child">Anak (5–12 tahun)</string>
+<string name="age_group_teen">Remaja (13–18 tahun)</string>
+<string name="task_changing_diapers">Ganti popok</string>
+<string name="task_feeding">Memberi makan</string>
+<string name="task_preparing_food">Menyiapkan makanan</string>
+<string name="task_sterilizing_bottles">Mensterilkan botol</string>
+<string name="task_night_care_baby">Perawatan malam untuk bayi</string>
+<string name="task_night_care_toddler">Perawatan malam untuk balita/anak</string>
+<string name="task_special_needs_care">Merawat anak dengan kebutuhan khusus</string>
+<string name="task_assist_daily_activities">Membantu kegiatan sehari-hari</string>
+<string name="task_medication_management">Mengelola obat</string>
+<string name="task_monitoring_health">Memantau kesehatan (mis. tekanan darah)</string>
+<string name="task_mobility_assistance">Bantuan mobilitas (mis. kursi roda)</string>
+<string name="task_meal_preparation">Menyiapkan makanan</string>
+<string name="task_physical_therapy">Membantu fisioterapi</string>
+<string name="task_special_needs_elderly">Merawat lansia dengan kebutuhan khusus</string>
+<string name="task_general_cleaning">Pembersihan umum</string>
+<string name="task_furniture_care">Perawatan furnitur</string>
+<string name="task_washing_machine">Mesin cuci</string>
+<string name="task_bed_making">Merapikan tempat tidur</string>
+<string name="task_window_cleaning">Membersihkan jendela</string>
+<string name="task_ironing">Menyetrika</string>
+<string name="task_sewing">Menjahit</string>
+<string name="task_hand_washing">Mencuci pakaian dengan tangan</string>
+<string name="task_floor_cleaning">Membersihkan lantai</string>
+<string name="task_vacuum_cleaning">Menyedot debu</string>
+
+<string name="finished_contract">Kontrak Selesai | Akan Berakhir</string>
+<string name="terminated_employer_relocation">Diberhentikan | Majikan Pindah</string>
+<string name="terminated_employer_financial">Diberhentikan | Masalah Keuangan</string>
+<string name="terminated_employer_pass_away">Diberhentikan | Majikan Meninggal</string>
+<string name="terminated_other_reason">Diberhentikan karena Alasan Lain</string>
+<string name="break_contract">Saya ingin memutus kontrak</string>
+<string name="plan_renew_contract">Berencana perpanjang kontrak</string>
+<string name="find_new_employer">Cari pemberi kerja baru</string>
+<string name="renew_contract">Perpanjang kontrak saya</string>
+<string name="accommodation_own_room">Kamar sendiri</string>
+<string name="accommodation_share_with_kid">Berbagi dengan anak</string>
+<string name="accommodation_share_with_coworker">Berbagi dengan rekan kerja</string>
+<string name="accommodation_share_with_elderly">Berbagi dengan lansia</string>
+<string name="accommodation_to_be_discussed">Akan didiskusikan</string>
+<string name="accommodation_live_out">Tinggal di luar</string>
+<string name="accommodation_flexible">Fleksibel</string>
+<string name="availability_fixed_date">Tanggal Tetap</string>
+<string name="availability_2_weeks">2 Minggu</string>
+<string name="availability_1_month">1 Bulan</string>
+<string name="availability_2_months">2 Bulan</string>
+<string name="availability_3_months">3 Bulan</string>
+<string name="day_off_flexible">Fleksibel</string>
+<string name="day_off_saturday_or_sunday">Sabtu atau Minggu</string>
+<string name="day_off_sunday">Minggu</string>
+<string name="day_off_saturday">Sabtu</string>
+<string name="day_off_friday">Jumat</string>
+<string name="day_off_thursday">Kamis</string>
+<string name="day_off_wednesday">Rabu</string>
+<string name="day_off_tuesday">Selasa</string>
+<string name="day_off_monday">Senin</string>
+<string name="lost_stolen">Hilang/Dicuri</string>
+<string name="token_is_expired">Sesi Anda telah berakhir. Silakan masuk kembali untuk melanjutkan.</string>
+<string name="_2_years">2 tahun</string>
+<string name="maternity_course">Kursus Maternitas</string>
+<string name="minimum_salary_should_be_greater_than">Gaji minimum harus lebih besar dari</string>
+<string name="hkd">HKD</string>
+<string name="add">Tambah</string>
+<string name="please_select_end_year">Pilih tahun berakhir</string>
+<string name="please_select_end_month">Pilih bulan berakhir</string>
+<string name="yr_old">%1$s thn</string>
+<string name="salary_should_be_greater_than">Gaji harus lebih besar dari</string>
+<string name="you_already_have_a_future_contract_end_date_for_another_work_experience">Anda sudah memiliki tanggal akhir kontrak mendatang untuk pengalaman kerja lain.</string>
+<string name="finished_contract_past_date">Kontrak Selesai</string>
+<string name="you_already_have_the_same_contract_end_date_for_another_work_experience">Anda sudah memiliki tanggal akhir kontrak yang sama untuk pengalaman kerja lain.</string>
+<string name="none">Tidak ada</string>
+<string name="any_day">Hari apa saja</string>
+<string name="the_weight_should_be_less_than_150">Berat tidak boleh >150 kg</string>
+<string name="pre_departure_requirements">Persyaratan Pra-Keberangkatan</string>
+    <string name="please_work_with_your_philippines_agency_to_complete_the_steps_below_all_steps_must_be_completed_before_you_can_deploy_abroad">Silakan bekerja sama dengan agensi Anda di Filipina untuk menyelesaikan langkah-langkah di bawah ini. Semua langkah harus diselesaikan sebelum Anda dapat berangkat ke luar negeri.</string>
+    <string name="filipino_completed_steps">Semua langkah telah selesai. Kami akan memberi tahu Anda jika kami memerlukan dokumen tambahan.\n\nJika Anda terpilih untuk melanjutkan proses wawancara, mitra agensi lokal kami akan menghubungi Anda untuk langkah selanjutnya.\n\nTerima kasih atas minat Anda!</string>
+    <string name="medical_pre_departure">Pemeriksaan medis Anda adalah bagian wajib dari proses pra‑keberangkatan dan harus dilakukan di klinik terakreditasi DMW. <br/><br/>Agensi Filipina Anda akan membantu membuat janji.</string>
+    <string name="tesda_domestic_work_nc_ii_certificate">Sertifikat TESDA Domestic Work NC II</string>
+    <string name="have_you_completed_your_pag_ibig_enrollment">Apakah Anda sudah mendaftar Pag‑IBIG?</string>
+    <string name="have_you_completed_your_nbi_clearance">Apakah Anda sudah mendapatkan Surat Keterangan NBI?</string>
+    <string name="have_you_completed_your_philhealth_membership_registration_or_renewal">Apakah Anda sudah mendaftar atau memperbarui keanggotaan PhilHealth?</string>
+    <string name="nbi_clearance_text"><![CDATA[Surat Keterangan NBI diperlukan untuk memverifikasi latar belakang Anda untuk bekerja di luar negeri.<br><br>Agensi Filipina Anda akan memandu langkah‑langkah untuk mendapatkannya.]]></string>
+
+    <string name="phil_health_text"><![CDATA[Sebagai bagian dari proses pra‑keberangkatan, semua OFW wajib memiliki atau memperbarui keanggotaan PhilHealth.<br><br>Agensi rekrutmen Filipina Anda akan memandu langkah‑langkah pendaftaran atau pembaruan.]]></string>
+
+    <string name="pag_ibig_text"><![CDATA[Sebelum berangkat ke luar negeri, OFW wajib mendaftar ke Dana Pag‑IBIG.<br><br>Agensi Filipina Anda akan membantu pendaftaran jika perlu dan memastikan semua kontribusi Anda terbaru.]]></string>
+
+    <string name="pdos_text"><![CDATA[Sebelum berangkat ke luar negeri, Anda wajib mengikuti Seminar Orientasi Pra‑Keberangkatan (PDOS). <br><br>Seminar ini mempersiapkan Anda untuk bekerja di luar negeri dan memberi informasi tentang hak serta kewajiban Anda. <br><br>Agensi Filipina Anda akan membantu menyelesaikan proses ini.]]></string>
+
+    <string name="owwa_text"><![CDATA[Sebagai bagian dari proses pra‑keberangkatan, Anda wajib mendaftar ke OWWA. <br><br>Agensi Filipina Anda akan membantu memastikan keanggotaan OWWA Anda aktif dan valid.]]></string>
+
+    <string name="oec_text"><![CDATA[Overseas Employment Certificate (OEC) diwajibkan oleh DMW sebelum Anda berangkat bekerja ke luar negeri. <br><br>Agensi rekrutmen Filipina Anda akan membantu memperoleh sertifikat ini sebagai bagian dari proses pra‑keberangkatan.]]></string>
+
+    <string name="pre_departure_not_verified_txt"><![CDATA[Jika Anda memerlukan bantuan, hubungi agensi Filipina Anda.<br><br>Jika Anda kesulitan menghubungi agensi, beri tahu kami.]]></string>
+
+    <string name="you_have_no_active_job_offers">Anda tidak memiliki tawaran kerja aktif</string>
+    <string name="have_you_enrolled_in_owwa_or_is_your_membership_still_valid">Apakah Anda sudah terdaftar di OWWA atau keanggotaan Anda masih berlaku?</string>
+    <string name="have_you_secured_your_overseas_employment_certificate_oec">Apakah Anda sudah mendapatkan OEC?</string>
+    <string name="have_you_completed_your_pre_departure_orientation_seminar_pdos">Apakah Anda sudah menyelesaikan PDOS?</string>
+    <string name="please_continue_with_the_other_steps_in_your_application">Silakan lanjutkan langkah lainnya dalam aplikasi Anda.</string>
+
+    <string name="other_location">Lokasi Lain</string>
+    <string name="action_required">Tindakan Diperlukan</string>
+    <string name="i_have_my_passport">Saya memiliki paspor</string>
+    <string name="you_re_almost_there">Hampir Selesai!</string>
+    <string name="what_s_next_br_br">Apa selanjutnya?
+
+</string>
+    <string name="final_arrangements_br">Pengaturan Akhir
+</string>
+    <string name="your_philippines_recruitment_agency_will_inform_you_once_your_departure_date_and_other_important_details_are_confirmed_please_keep_an_eye_out_for_further_instructions_from_your_agency">Agensi rekrutmen Filipina Anda akan memberi tahu setelah tanggal keberangkatan dan detail penting lainnya dikonfirmasi.
+
+Pantau instruksi selanjutnya dari agensi Anda!</string>
+    <string name="this_employer_is_interested_in_your_application">Pemberi kerja ini tertarik pada aplikasi Anda!</string>
+    <string name="confirm_processing_agency">Konfirmasi Agensi Pemrosesan</string>
+    <string name="this_agency_processing_sub_text">Agensi ini menyatakan Anda telah memilih mereka sebagai mitra pemrosesan lokal.
+
+Dengan melanjutkan, Anda menunjuk agensi ini untuk memproses aplikasi Anda.</string>
+    <string name="i_agree_to_this_agency_processing_my_application_and_accept_the_terms_amp_conditions_and_privacy_policy">Saya setuju agensi ini memproses aplikasi saya dan menerima [Syarat &amp; Ketentuan] dan [Kebijakan Privasi].</string>
+    <string name="need_help">Butuh Bantuan?</string>
+    <string name="country_selection">Pilihan Negara</string>
+
+    <string name="please_select_a_country">Silakan pilih negara</string>
+    <string name="chat_messages">pesan chat</string>
+    <string name="you_have_no_new_notifications">Tidak ada notifikasi baru</string>
+    <string name="not_current_employer">Ini bukan pemberi kerja saya saat ini</string>
+    <string name="other_situation">Situasi Lain</string>
+    <string name="holiday_text_title">Kami mendeteksi Anda sedang berada di luar Hong Kong. Apakah Anda sedang liburan sementara, atau pindah permanen dari Hong Kong</string>
+    <string name="i_ve_relocated_permanently">Saya telah pindah permanen</string>
+    <string name="i_m_on_holiday">Saya sedang liburan</string>
+    <string name="holiday_info_text">Akun Anda kini dalam Mode Liburan. Akses penuh akan dipulihkan saat Anda kembali ke [Hong Kong/Macau] atau memperbarui status ke Pekerja Luar Negeri</string>
+    <string name="update_my_status">Ya, Perbarui Status Saya</string>
+    <string name="i_am_still_employed">Tidak, Saya Masih Bekerja</string>
+    <string name="relocation_confirm_text">Apakah Anda yakin telah meninggalkan %1$s secara permanen dan kembali ke negara asal? Memperbarui status akan mengubah akses dan visibilitas profil Anda</string>
+    <string name="please_enter_your_comments_before_submit">Masukkan komentar Anda sebelum mengirim</string>
+    <string name="employer_finished_or_is_about_to_finish">Apakah kontrak Anda dengan pemberi kerja ini telah selesai atau akan segera selesai?</string>
+    <string name="break_your_contract_with_this_employer">Apakah Anda ingin memutus kontrak dengan pemberi kerja ini?</string>
+    <string name="terminated_or_is_about_to_be_terminated">Apakah kontrak Anda dengan pemberi kerja ini telah diakhiri atau akan diakhiri?</string>
+    <string name="kindly_provide_more_details_on_your_current_contract_situation">Mohon berikan detail lebih lanjut tentang situasi kontrak Anda saat ini.</string>
+    <string name="indonesian_nationality">Indonesia</string>
+    <string name="our_records_show_you_were_most_recently_employed_with">Catatan kami menunjukkan bahwa pekerjaan terakhir Anda adalah dengan </string>
+    <string name="maximum_salary_should_be_not_greater_than_hkd">Gaji maksimum tidak boleh lebih dari %1$d HKD.</string>
+    <string name="minimum_salary_should_be_greater_than_hkd">Gaji minimum harus lebih dari %1$d HKD.</string>
+    <string name="role_caregiving">Pengasuhan</string>
+    <string name="role_education">Pendidikan</string>
+    <string name="role_maternity">Kehamilan</string>
+    <string name="role_midwifery">Kebidanan</string>
+    <string name="role_nursing">Keperawatan</string>
+    <string name="welcome_to_hong_kong">Selamat datang di Hong Kong</string>
+    <string name="welcome_back_to_your_account_is_reactivated_and_you_can_now_access_all_features">
+        Selamat datang kembali di %1$s! Akun Anda telah diaktifkan kembali dan Anda sekarang dapat mengakses semua fitur.
+    </string>
+    <string name="welcome_to">Selamat datang di %1$s</string>
+    <string name="log_in_with_email">Masuk dengan Email</string>
+
+    <string name="privacy_policy">Kebijakan Privasi</string>
+    <string name="agree_text">Dengan mendaftar, Anda menyetujui %1$s dan %2$s kami.</string>
+    <string name="overseas_to_local_title">Kami mendeteksi bahwa Anda telah kembali ke %1$s. Silakan berikan nomor telepon lokal Anda untuk mengonfirmasi status Anda sebagai Pekerja Lokal.></string>
+    <string name="label_dayOfWeek_short_monday">Sen</string>
+    <string name="label_dayOfWeek_short_tuesday">Sel</string>
+    <string name="label_dayOfWeek_short_wednesday">Rab</string>
+    <string name="label_dayOfWeek_short_thursday">Kam</string>
+    <string name="label_dayOfWeek_short_friday">Jum</string>
+    <string name="label_dayOfWeek_short_saturday">Sab</string>
+    <string name="label_dayOfWeek_short_sunday">Min</string>
+
+    <string name="camera_permission_is_required_to_scan_qr_codes">Izinkan akses kamera untuk memindai kode QR.></string>
+
+    <string name="today">Hari Ini</string>
+    <string name="promotion">Promosi</string>
+    <string name="no_job_offers">Anda tidak memiliki tawaran pekerjaan aktif. Kunjungi halaman Tawaran Pekerjaan untuk membuat tawaran baru atau selesaikan draf agar Anda bisa mulai mencocokkan dengan pekerja.</string>
+    <string name="view_job_offers">Lihat Tawaran Pekerjaan</string>
+    <string name="original">Asli: </string>
+    <string name="login_or_sign_up">Masuk atau Daftar</string>
+    <string name="enter_password">Masukkan Kata Sandi</string>
+    <string name="available">Tersedia</string>
+    <string name="your_reschedule_request_message">Permintaan penjadwalan ulang Anda menunggu persetujuan dari pemberi kerja</string>
+    <string name="your_reschedule_request_is_pending_for_the_worker_to_accept">Permintaan penjadwalan ulang Anda menunggu persetujuan dari pekerja</string>
+    <string name="jobs">pekerjaan</string>
+    <string name="set_your_profile_to_public">Atur profil Anda menjadi Publik untuk dapat dicocokkan dengan Pemberi Kerja!</string>
+    <string name="to_continue_please_turn_on_the_location_permission_from_settings">Aktifkan lokasi di Pengaturan untuk melanjutkan.</string>
+    <string name="delete_work_experience">Hapus Pengalaman Kerja?</string>
+    <string name="i_agree_to_this_agency_processing_my_application_and_accept_the_terms_conditions_and_privacy_policy"><![CDATA[Saya setuju agensi ini memproses aplikasi saya dan menerima Syarat & Ketentuan serta Kebijakan Privasi.]]></string>
+    <string name="title_nbi_clearance">NBI Clearance</string>
+    <string name="title_phil_health">PhilHealth</string>
+    <string name="title_pag_ibig">Pag-IBIG</string>
+    <string name="title_pdos">PDOS</string>
+    <string name="title_owwa">OWWA</string>
+    <string name="title_oec">OEC</string>
+    <string name="license_no">Nomor Lisensi:</string>
+    <string name="view_translation">Lihat Terjemahan</string>
+    <string name="no_link_found">tautan tidak ditemukan</string>
+    <plurals name="time_minute">
+        <item quantity="one">%d menit</item>
+        <item quantity="other">%d menit</item>
+    </plurals>
+
+    <plurals name="time_hour">
+        <item quantity="one">%d jam</item>
+        <item quantity="other">%d jam</item>
+    </plurals>
+
+    <plurals name="time_day">
+        <item quantity="one">%d hari</item>
+        <item quantity="other">%d hari</item>
+    </plurals>
+
+    <plurals name="time_week">
+        <item quantity="one">%d minggu</item>
+        <item quantity="other">%d minggu</item>
+    </plurals>
+
+    <plurals name="time_month">
+        <item quantity="one">%d bulan</item>
+        <item quantity="other">%d bulan</item>
+    </plurals>
+
+    <plurals name="time_year">
+        <item quantity="one">%d tahun</item>
+        <item quantity="other">%d tahun</item>
+    </plurals>
+
+    <string name="time_ago">%1$s lalu</string>
+
+    <string name="i_m_open_to_working_in">Saya bersedia bekerja di</string>
+    <string name="tell_employers_more_about_you_optional">Ceritakan lebih lanjut kepada majikan tentang Anda (opsional)</string>
+    <string name="how_did_will_this_job_end">Bagaimana pekerjaan ini berakhir / akan berakhir?</string>
+    <string name="briefly_describe_your_family_who_needs_care_and_your_expectations_for_the_role">Jelaskan secara singkat tentang keluarga Anda, siapa yang butuh perawatan, dan harapan Anda untuk peran ini.</string>
+    <string name="earliest_date_you_can_start_work">Tanggal paling awal Anda dapat mulai bekerja</string>
+    <string name="please_select_reason">Silakan pilih alasan</string>
+    <string name="current_contract">Kontrak Saat Ini</string>
+    <string name="confirm_current_contract">Konfirmasi: Kontrak Saat Ini</string>
+    <string name="termination_reason">Alasan pemutusan</string>
+    <string name="job_status">Status pekerjaan</string>
+    <string name="please_select_earliest_date">Silakan pilih tanggal paling awal</string>
+    <string name="past_work_experience_must_end_on_or_before_your_current_contract_end_date">Pengalaman kerja terdahulu harus berakhir pada atau sebelum tanggal berakhir kontrak saat ini.</string>
+    <string name="share_your_background_family_you_support_and_why_you_are_looking_for_this_job_this_helps_employers_understand_your_situation_better">Bagikan latar belakang Anda, keluarga yang Anda dukung, dan mengapa Anda mencari pekerjaan ini. Ini membantu majikan memahami situasi Anda dengan lebih baik.</string>
+    <string name="move_to_current_contract">Pindah ke Kontrak Saat Ini</string>
+    <string name="please_fill_the_contract_status">Silakan isi status kontrak</string>
+    <string name="move_to_past_experience">Pindah ke Pengalaman Terdahulu</string>
+    <string name="other_reason">Alasan lain</string>
+    <string name="complete_your_profile_to_receive_personalized_job_recommendations_from_our_team">Lengkapi profil Anda untuk menerima rekomendasi pekerjaan yang disesuaikan dari tim kami.</string>
+    <string name="check_in">Check in</string>
+    <string name="any_location">Lokasi Mana Saja</string>
+    <string name="check_out">Check out</string>
+    <string name="performance_bonus">Bonus kinerja</string>
+    <string name="negotiable">(Bisa dinegosiasikan)</string>
+    <string name="this_feature_is_available_only_when_you_are_in_hong_kong_or_macau">Fitur ini hanya tersedia saat Anda berada di Hong Kong atau Makau.</string>
+    <string name="this_action_is_allowed_only_when_your_profile_is_available">Tindakan ini hanya diizinkan saat profil Anda Tersedia.</string>
+    <string name="check_in_time_expired_please_try_again">Waktu check-in telah berakhir. Silakan coba lagi.</string>
+    <string name="not_visible">Tidak terlihat</string>
+    <string name="your_email_has_been_successfully_changed">Email Anda telah berhasil diubah</string>
+    <string name="add_email">Tambah Email</string>
+    <string name="would_you_like_to_add_another_past_work_experience">Apakah Anda ingin menambahkan pengalaman kerja terdahulu lainnya?</string>
+    <string name="your_branch_office_has_been_successfully_changed">"Kantor cabang Anda telah berhasil diubah. "</string>
+    <string name="location_is_turned_off">Lokasi dinonaktifkan</string>
+    <string name="please_enter_your_reason_and_confirm">Masukkan alasan Anda dan konfirmasi</string>
+    <string name="thank_you_for_your_patience">Terima kasih atas kesabaran Anda.</string>
+    <string name="we_ve_received_your_account_manager_change_request_someone_from_our_team_will_reach_out_to_you_shortly_on_next_steps">Kami telah menerima permintaan penggantian Manajer Akun Anda. \n\nSeseorang dari tim kami akan segera menghubungi Anda mengenai langkah selanjutnya.</string>
+    <string name="open_settings">Buka Pengaturan</string>
+    <string name="work_experience_must_be_at_least_1_month">Pengalaman kerja minimal 1 bulan.</string>
+    <string name="start_date_must_be_before_end_date">Tanggal mulai harus sebelum tanggal berakhir.</string>
+    <string name="switch_to_overseas">Beralih ke Luar Negeri</string>
+    <string name="if_you_are_no_longer_returning_to_1s_you_can_switch_to_an_overseas_profile_you_will_need_to_complete_a_new_application_as_an_overseas_worker_you_will_be_logged_out">Jika Anda tidak lagi kembali ke %1s, Anda dapat beralih ke profil luar negeri. Anda perlu melengkapi aplikasi baru sebagai pekerja luar negeri. Anda akan dikeluarkan dari akun.</string>
+    <string name="maidmatch_is_only_available_in_hong_kong_macau">MaidMatch hanya tersedia di Hong Kong/Makau</string>
+    <string name="if_you_need_assistance_please_contact_your_agency">Jika Anda butuh bantuan, silakan hubungi agensi Anda.</string>
+    <string name="to_keep_access_to_your_account_while_you_re_away_from_hong_kong_macau_please_add_an_email_address">Untuk tetap dapat mengakses akun saat Anda berada di luar Hong Kong/Makau, silakan tambahkan alamat email.</string>
+    <string name="no_worries">Jangan Khawatir!</string>
+    <string name="please_check_your_chat_messages_for_detailed_instructions_on_how_you_can_apply_for_a_new_passport">
+         Silakan periksa pesan chat Anda untuk instruksi rinci tentang cara mengajukan paspor baru.
+    </string>
+    <string name="please_check_your_chat_messages_for_detailed_instructions_on_how_you_can_apply_for_a_new_birth_certificate">
+         Silakan periksa pesan chat Anda untuk instruksi rinci tentang cara mengajukan Akta Kelahiran baru
+    </string>
+    <string name="earliest_start">Mulai Paling Awal</string>
+    <string name="start_date_cannot_be_the_same_as_another_work_experience">Tanggal mulai tidak boleh sama dengan pengalaman kerja lainnya.</string>
+    <string name="overlapping_work_experience_this_entry_overlaps_with_your_existing_experience">Pengalaman Kerja Tumpang Tindih. Entri ini tumpang tindih dengan pengalaman Anda yang sudah ada (</string>
+    <string name="overlapping_work_experience_detailed">Pengalaman Kerja Tumpang Tindih. Entri ini tumpang tindih dengan pengalaman %1$s Anda (%2$s - %3$s). Seorang asisten hanya dapat bekerja untuk satu majikan pada satu waktu.</string>
+    <string name="duplicate_work_experience_detected_an_identical_work_experience_entry_already_exists">Pengalaman Kerja Duplikat Terdeteksi. Entri pengalaman kerja yang identik sudah ada di profil Anda.\n</string>
+
+    <string name="month_january">Januari</string>
+    <string name="month_february">Februari</string>
+    <string name="month_march">Maret</string>
+    <string name="month_april">April</string>
+    <string name="month_may">Mei</string>
+    <string name="month_june">Juni</string>
+    <string name="month_july">Juli</string>
+    <string name="month_august">Agustus</string>
+    <string name="month_september">September</string>
+    <string name="month_october">Oktober</string>
+    <string name="month_november">November</string>
+    <string name="month_december">Desember</string>
+    <string name="notification_permission_is_required_please_allow_notification_permission_from_settings">Notification permission is required, Please allow notification permission from settings</string>
+    <string name="you_have_already_added_the_maximum_of_two_jobs">You have already added the maximum of two jobs.</string>
+    <!-- Check-in timer warning notification (CheckInTimerService) -->
+    <string name="checkin_warning_title">⏰ Tersisa %1$d menit</string>
+    <string name="checkin_warning_text">Check-out otomatis akan segera dilakukan</string>
+</resources>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

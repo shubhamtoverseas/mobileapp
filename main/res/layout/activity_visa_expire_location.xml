@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.worker.VisaExpiryDateActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <TextView
+            android:id="@+id/txtPassport"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/cooper_light"
+            android:text="@string/do_you_have_a_valid_passport"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/llPassportValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_weight="2"
+            android:backgroundTint="@color/_FAFAFA"
+            android:elevation="@dimen/_1sdp"
+            app:cardCornerRadius="@dimen/_26sdp"
+            app:cardElevation="@dimen/_1sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtPassport"
+            app:rippleColor="@android:color/transparent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <TextView
+                    android:id="@+id/txtYes"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/drawable_edit_text_bg_round"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="center"
+                    android:letterSpacing="0.01"
+                    android:onClick="onClick"
+                    android:padding="@dimen/_7sdp"
+                    android:text="@string/yes"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp" />
+
+                <TextView
+                    android:id="@+id/txtNo"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="center"
+                    android:letterSpacing="0.01"
+                    android:onClick="onClick"
+                    android:padding="@dimen/_7sdp"
+                    android:text="@string/no"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_14sdp" />
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_35sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:fontFamily="@font/cooper_light"
+            android:text="@string/passport_expiry_date"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llPassportValue" />
+
+        <EditText
+            android:id="@+id/edtDate"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_44sdp"
+            android:includeFontPadding="false"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:background="@drawable/editext_bg_default"
+            android:clickable="false"
+            android:drawableEnd="@drawable/ic_interview_icon"
+            android:focusable="false"
+            android:fontFamily="@font/mabry_pro"
+            android:hint="@string/date_n_time"
+            android:inputType="date"
+            android:longClickable="false"
+            android:onClick="onClick"
+            android:paddingStart="@dimen/_15sdp"
+            android:paddingEnd="@dimen/_15sdp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/_898989"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtErrorDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="start"
+            android:paddingStart="@dimen/_8sdp"
+            android:text="@string/please_select_date"
+            android:textColor="@color/red"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/edtDate" />
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnContinue"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_46sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:background="@drawable/drawable_button_bg"
+            android:fontFamily="@font/cooper_medium"
+            android:gravity="center"
+            android:lineSpacingExtra="6.5sp"
+            android:onClick="onClick"
+            android:stateListAnimator="@null"
+            android:text="@string/_continue"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

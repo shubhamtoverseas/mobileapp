@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/_009AFA</item>
+        <item name="colorPrimaryDark">@color/_009AFA</item>
+        <item name="colorAccent">@color/_009AFA</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">true</item>
+    </style>
+    <style name="ImagePickerTheme" parent="AppTheme">
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
+
+    <!-- res/values/styles.xml -->
+    <style name="TopRoundedImage" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/_10sdp</item>
+        <item name="cornerSizeTopRight">@dimen/_10sdp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="AppTheme.Launcher" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_screen_background</item>
+    </style>
+    <style name="Dialog.FullScreenWithStatusBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+    <style name="Animation.Activity.Translucent.Style" parent="@android:style/Animation.Translucent">
+        <item name="android:windowEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:windowExitAnimation">@anim/slide_out_left</item>
+    </style>
+
+    <style name="ProgressBar">
+        <item name="colorAccent">@color/_009AFA</item>
+    </style>
+
+    <style name="Calendar" parent="AppTheme">
+        <item name="colorAccent">@color/_009AFA</item>
+        <item name="android:weekDayTextAppearance">@style/TextAppearance.AppCompat.Medium</item>
+        <item name ="android:headerMonthTextAppearance">@style/TextAppearance.AppCompat.Body1</item>
+        <item name="android:dateTextAppearance">@style/TextAppearance.AppCompat.Medium</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:state_selected">@color/_009AFA</item>
+        <item name="android:headerDayOfMonthTextAppearance">@style/TextAppearance.AppCompat.Medium</item>
+    </style>
+
+    <style name="SplashTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/colorAccent</item>
+        <item name="android:windowLightStatusBar" tools:ignore="NewApi">true</item>
+        <item name="colorPrimaryDark">@color/colorAccent</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <style name="dialogTheme" parent="android:style/Theme.Translucent">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="MyCustomTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/_009AFA</item>
+        <item name="colorPrimaryDark">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:colorBackground">@android:color/background_light</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+
+    <style name="TextInputLayoutHintText">
+        <item name="android:textColor">#909090</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+    </style>
+    <style name="TabSelectedTextAppearance">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+        <item name="android:gravity">start|center</item>
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+    </style>
+    <style name="MyCustomTextAppearance">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+        <item name="android:gravity">start|center</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+    </style>
+    <style name="TextAppearanceCustom_Badge">
+        <item name="android:layout_width">@dimen/_22sdp</item>
+        <item name="android:layout_height">@dimen/_22sdp</item>
+        <item name="android:paddingTop">@dimen/_8sdp</item>
+        <item name="android:paddingBottom">@dimen/_8sdp</item>
+        <item name="android:paddingStart">@dimen/_5sdp</item>
+        <item name="android:paddingEnd">@dimen/_6sdp</item>
+        <item name="android:textSize">@dimen/_11sdp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+    </style>
+    <style name="BadgeTextAppearance">
+        <item name="android:layout_width">@dimen/_15sdp</item>
+        <item name="android:layout_height">@dimen/_15sdp</item>
+        <item name="android:paddingTop">@dimen/_3sdp</item>
+        <item name="android:paddingBottom">@dimen/_3sdp</item>
+        <item name="android:paddingStart">@dimen/_1sdp</item>
+        <item name="android:paddingEnd">@dimen/_1sdp</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+    </style>
+
+    <style name="dialog_theme">
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+
+
+    <style name="DialogTheme" parent="android:Theme.Dialog">
+
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <!-- No backgrounds, titles or window float -->
+        <item name="android:layout_gravity">center</item>
+        <item name="android:windowBackground">@color/_009AFA</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+    </style>
+
+    <style name="SCBSwitch" parent="Theme.AppCompat.Light">
+        <!-- active thumb & track color (30% transparency) -->
+        <item name="colorControlActivated">@color/_009AFA</item>
+        <!-- inactive thumb color -->
+        <item name="colorSwitchThumbNormal">#ffffff
+        </item>
+        <!-- inactive track color (30% transparency) -->
+        <item name="android:colorForeground">#909090</item>
+    </style>
+
+
+
+    <style name="NavigationDrawerStyle">
+
+        <item name="android:textSize">@dimen/_14sdp</item>
+        <item name="fontFamily">@string/font_regular</item>
+        <!-- text size in menu-->
+        <!-- item size in menu-->
+        <item name="android:listPreferredItemHeightSmall">@dimen/_50sdp</item>
+        <item name="listPreferredItemHeightSmall">@dimen/_50sdp</item>
+
+        <!-- item padding left in menu-->
+        <item name="android:listPreferredItemPaddingLeft">@dimen/_8sdp</item>
+        <item name="listPreferredItemPaddingLeft">@dimen/_8sdp</item>
+
+        <!-- item padding right in menu-->
+        <item name="android:listPreferredItemPaddingRight">@dimen/_8sdp</item>
+        <item name="listPreferredItemPaddingRight">@dimen/_8sdp</item>
+    </style>
+
+    <style name="RatingBarNormal" parent="android:style/Widget.Material.RatingBar">
+        <item name="colorControlNormal">@color/_C0C0C0</item>
+        <item name="colorControlActivated">@color/white</item>
+        <item name="android:stepSize">1.0</item>
+    </style>
+
+
+
+    <style name="CustomCardViewStyle" parent="@style/Widget.MaterialComponents.CardView">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay_card_custom_corners</item>
+    </style>
+
+
+    <style name="ShapeAppearanceOverlay_card_custom_corners" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">@dimen/_30sdp</item>
+        <item name="cornerSizeTopLeft">@dimen/_30sdp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+    </style>
+
+    <style name="MyRadioButton" parent="Theme.AppCompat.Light">
+        <item name="colorControlNormal">@color/_868585</item>
+        <item name="colorControlActivated">@color/_FBBF2A</item>
+
+    </style>
+
+    <style name="ShapeAppearanceOverlay.App.CornerSize10Percent" parent="">
+        <item name="cornerSize">10%</item>
+    </style>
+    <style name="BottomNavigationViewTextStyle">
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+        <item name="android:textSize">@dimen/_9sdp</item>
+        <item name="android:textColor">@color/_898989</item>
+        <item name="android:alpha">0.5</item>
+        <item name="android:paddingTop">@dimen/_2sdp</item>
+    </style>
+
+    <style name="BottomNavigationViewActiveTextStyle">
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+        <item name="android:textSize">@dimen/_9sdp</item>
+        <item name="android:textColor">@color/_009AFA</item>
+        <item name="android:paddingTop">@dimen/_2sdp</item>
+    </style>
+
+    <style name="tvTitleStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/margin_top_content_main</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">@dimen/_18sdp</item>
+    </style>
+    <style name="passportTextStyle">
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:lineSpacingExtra">@dimen/_6sdp</item>
+    </style>
+    <style name="tvTitleStyleCooperLight">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/margin_top_content_main</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+        <item name="android:fontFamily">@font/cooper_light</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">@dimen/_16sdp</item>
+    </style>
+    <style name="tvTitleBoldStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">start|center_horizontal</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+    </style>
+    <style name="tvTitleLightStyle" parent="tvTitleStyle">
+        <item name="android:layout_marginStart">@dimen/dimen_0dp</item>
+        <item name="android:layout_marginEnd">@dimen/dimen_0dp</item>
+        <item name="android:layout_marginTop">@dimen/_8sdp</item>
+        <item name="android:textColor">@color/_898989</item>
+        <item name="android:textSize">@dimen/_16sdp</item>
+    </style>
+<style name="editTextAddressStyle">
+
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">@dimen/_46sdp</item>
+    <item name="android:background">@drawable/editext_bg_grey_border</item>
+    <item name="android:fontFamily">@font/mabry_pro</item>
+    <item name="android:gravity">start|center</item>
+    <item name="android:inputType">textPostalAddress|textMultiLine</item>
+    <item name="android:lineSpacingExtra">@dimen/_4sdp</item>
+    <item name="android:maxLength">1000</item>
+    <item name="android:cursorVisible">true</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:lines">5</item>
+    <item name="android:maxLines">5</item>
+    <item name="android:paddingTop">@dimen/_5sdp</item>
+    <item name="android:paddingBottom">@dimen/_8sdp</item>
+    <item name="android:paddingStart">@dimen/_15sdp</item>
+    <item name="android:paddingEnd">@dimen/_8sdp</item>
+    <item name="android:textColor">@color/black</item>
+    <item name="android:textColorHint">@color/_898989</item>
+    <item name="android:textSize">@dimen/_14sdp</item>
+
+
+
+</style>
+    <style name="editTextStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/box_height</item>
+        <item name="android:layout_marginTop">@dimen/margin_top_content_inner</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+        <item name="android:background">
+            @drawable/my_bg_solid_white_radius_60_stroke_color_1a000000_stroke_width_1dp
+        </item>
+        <item name="android:digits">abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+            _-$#@*!
+        </item>
+        <item name="android:inputType">textCapWords</item>
+        <item name="android:maxLength">50</item>
+        <item name="android:paddingStart">@dimen/left_right_margin</item>
+        <item name="android:paddingEnd">@dimen/left_right_margin</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textColorHint">@color/_898989</item>
+    </style>
+    <style name="editTextOverseasStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/box_height</item>
+        <item name="android:layout_marginTop">@dimen/margin_top_content_inner</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+        <item name="android:background">
+            @drawable/my_bg_solid_white_radius_60_stroke_color_1a000000_stroke_width_1dp
+        </item>
+        <item name="android:maxLength">50</item>
+        <item name="android:paddingStart">@dimen/left_right_margin</item>
+        <item name="android:paddingEnd">@dimen/left_right_margin</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textColorHint">@color/_898989</item>
+    </style>
+    <style name="tvErrorStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_5sdp</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+        <item name="android:paddingStart">@dimen/_8sdp</item>
+        <item name="android:paddingEnd">@dimen/_4sdp</item>
+        <item name="android:text">Error message</item>
+        <item name="android:textColor">@color/red</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="includeSelectionStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/margin_top_content_inner</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+    </style>
+
+    <style name="btnWhiteStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/box_height</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+        <item name="android:layout_marginBottom">@dimen/button_margin_bottom</item>
+        <item name="android:background">@drawable/drawable_button_bg_white</item>
+        <item name="android:gravity">center</item>
+        <item name="android:onClick">onClick</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/_009AFA</item>
+        <item name="android:textSize">@dimen/_18sdp</item>
+        <item name="android:fontFamily">@font/cooper_medium</item>
+    </style>
+
+    <style name="tvErrorStarStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/margin_top_content_main</item>
+        <item name="android:fontFamily">@font/cooper_light</item>
+        <item name="android:gravity">start</item>
+        <item name="android:text">*</item>
+        <item name="android:textColor">@color/red</item>
+        <item name="android:textSize">@dimen/_18sdp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="rvSelectionStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/box_height</item>
+        <item name="android:background">
+            @drawable/my_bg_solid_fafafa_radius_60_stroke_color_0d000000_stroke_width_1dp
+        </item>
+        <item name="android:paddingStart">@dimen/left_right_margin</item>
+        <item name="android:paddingEnd">@dimen/left_right_margin</item>
+    </style>
+
+    <style name="tvSelectionStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_40sdp</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:layout_marginEnd">@dimen/dimen_24dp</item>
+        <item name="android:layout_toStartOf">@+id/ivArrow</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:hint">@string/please_select</item>
+        <item name="android:longClickable">false</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textColorHint">@color/_898989</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+    </style>
+
+    <style name="ivArrowSelectionStyle">
+        <item name="android:layout_width">@dimen/dimen_24dp</item>
+        <item name="android:layout_height">@dimen/dimen_24dp</item>
+        <item name="android:layout_alignParentEnd">true</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:contentDescription">@null</item>
+        <item name="android:src">@drawable/ic_arrow_down</item>
+    </style>
+    <style name="FullScreenDialogWithStatusBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="btnBlueStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_44sdp</item>
+        <item name="android:background">@drawable/drawable_button_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:onClick">onClick</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:text">@string/_continue</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/_16sdp</item>
+        <item name="android:radius">@dimen/_100sdp</item>
+        <item name="android:fontFamily">@font/cooper_medium</item>
+        <item name="android:layout_marginTop">@dimen/_12sdp</item>
+        <item name="android:layout_marginBottom">@dimen/_14sdp</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+
+    </style>
+
+
+    <style name="llInputBoxSmallStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/margin_top_content_inner</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:layout_marginStart">@dimen/left_right_margin</item>
+        <item name="android:layout_marginEnd">@dimen/left_right_margin</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="cvInputBoxSmallStyle">
+        <item name="android:layout_width">@dimen/dimen_120dp</item>
+        <item name="android:layout_height">@dimen/_44sdp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">@dimen/_100sdp</item>
+        <item name="cardElevation">@dimen/card_elevation_small</item>
+        <item name="strokeColor">@color/_EAEAEA</item>
+        <item name="strokeWidth">@dimen/_1sdp</item>
+        <item name="android:layout_margin">@dimen/card_elevation_small</item>
+    </style>
+    <style name="CustomDialogAnimation">
+        <item name="android:windowEnterAnimation">@anim/slide_out_left</item>
+    </style>
+    <style name="etInputBoxSmallStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:digits">0123456789</item>
+        <item name="android:inputType">number</item>
+        <item name="android:maxLength">3</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">@dimen/dimen_20dp</item>
+        <item name="android:paddingEnd">@dimen/dimen_20dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textColorHint">@color/_EAEAEA</item>
+        <item name="android:textSize">@dimen/_16sdp</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:background">@drawable/editext_bg_default</item>
+    </style>
+
+    <style name="tvInputBoxSmallStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/_5sdp</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/_898989</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+    </style>
+    <style name="DialogAnimation" parent="android:Animation">
+        <item name="android:windowEnterAnimation">@anim/slide_out_right</item>
+        <item name="android:windowExitAnimation">@anim/slide_in_left</item>
+    </style>
+    <style name="line_dashed_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_5sdp</item>
+        <item name="android:background">@drawable/dashed_line</item>
+      <!--  <item name="android:layout_marginTop">@dimen/margin_top_content_main</item>-->
+    </style>
+    <style name="line_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/dimen_1dp</item>
+    </style>
+
+    <style name="shadowBottomStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/dimen_20dp</item>
+        <item name="android:background">
+            @drawable/rect_color_transparent
+        </item>
+    </style>
+
+    <!--=====================Edit Job related styles======================-->
+
+    <style name="tvTitleEditJobStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/_898989</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+    </style>
+
+    <style name="tvDescriptionEditJobStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:lineSpacingExtra">@dimen/_5sdp</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+    </style>
+
+    <style name="ivArrowDownEditJobStyle">
+        <item name="android:layout_width">@dimen/_18sdp</item>
+        <item name="android:layout_height">@dimen/_18sdp</item>
+        <item name="android:layout_alignParentEnd">true</item>
+        <item name="android:layout_marginTop">@dimen/_10sdp</item>
+        <item name="android:contentDescription">@string/edit_job</item>
+        <item name="android:src">@drawable/ic_arrow_down</item>
+    </style>
+
+    <style name="llEditJobStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_marginEnd">@dimen/dimen_22dp</item>
+    </style>
+
+    <style name="rlEditJobStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_12sdp</item>
+    </style>
+
+    <style name="line_dashed_edit_job_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_5sdp</item>
+        <item name="android:background">@drawable/dashed_line</item>
+        <item name="android:layout_marginTop">@dimen/_12sdp</item>
+    </style>
+
+    <style name="tvTitleMainEditJobStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_20sdp</item>
+        <item name="android:layout_marginBottom">@dimen/_12sdp</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/_898989</item>
+        <item name="android:textSize">@dimen/_18sdp</item>
+    </style>
+
+    <!--==============================================-->
+
+    <!--=====================Advance filter related styles======================-->
+
+    <style name="tvTitleAdvanceFilterStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/_898989</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+    </style>
+
+    <style name="tvDescriptionAdvanceFilterStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textColorHint">@color/_898989</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+    </style>
+
+    <style name="ivArrowDownAdvanceFilterStyle">
+        <item name="android:layout_width">@dimen/dimen_22dp</item>
+        <item name="android:layout_height">@dimen/dimen_24dp</item>
+        <item name="android:layout_alignParentEnd">true</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:src">@drawable/ic_arrow_down</item>
+    </style>
+
+    <style name="llAdvanceFilterStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_marginTop">@dimen/_22sdp</item>
+        <item name="android:layout_marginEnd">@dimen/dimen_22dp</item>
+        <item name="android:layout_marginStart">@dimen/dimen_49dp</item>
+        <item name="android:layout_centerVertical">true</item>
+    </style>
+
+    <style name="rlAdvanceFilterStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+
+    </style>
+
+    <style name="line_dashed_advance_filter_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/dimen_5dp</item>
+        <item name="android:background">@drawable/dashed_line</item>
+
+    </style>
+
+    <style name="ivAdvanceFilterStyle">
+        <item name="android:layout_width">@dimen/dimen_30dp</item>
+        <item name="android:layout_height">@dimen/dimen_30dp</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:src">@drawable/bag_two</item>
+    </style>
+
+    <style name="no_record_found_style">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_centerInParent">true</item>
+        <item name="android:text">@string/no_chat_found</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+        <item name="android:visibility">invisible</item>
+        <item name="android:layout_marginStart">@dimen/dimen_20dp</item>
+        <item name="android:layout_marginEnd">@dimen/dimen_20dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+    </style>
+<!--    <style name="DefaultNumberPickerTheme" parent="AppTheme">
+        <item name="colorControlNormal">@color/transparent</item>
+        <item name="colorControlHighlight">@color/black</item>
+        <item name="colorPrimaryContainer">@color/_898989</item>
+        <item name="android:textSize">@dimen/_16sdp</item>
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+    </style>-->
+    <style name="CustomMaterialCalendarStyle" parent="Widget.MaterialComponents.MaterialCalendar">
+        <item name="materialCalendarStyle">@style/CustomDayStyle</item>
+    </style>
+
+    <style name="CustomDayStyle">
+        <item name="colorPrimary">@color/_14CDE5</item> <!-- Customize this color -->
+    </style>
+
+    <style name="CornerCut" parent="">
+        <item name="cornerFamilyTopLeft">rounded</item>
+        <item name="cornerFamilyTopRight">cut</item>
+        <item name="cornerFamilyBottomLeft">cut</item>
+        <item name="cornerFamilyBottomRight">rounded</item>
+        <item name="cornerSizeTopLeft">50%</item>
+        <item name="cornerSizeTopRight">25%</item>
+        <item name="cornerSizeBottomLeft">25%</item>
+        <item name="cornerSizeBottomRight">50%</item>
+    </style>
+
+    <style name="HighlightCalendarView" />
+
+    <style name="HighlightCalendarView.MonthTitle">
+        <item name="android:textSize">@dimen/_16sdp</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:fontFamily">@font/cooper_light</item>
+    </style>
+
+    <style name="HighlightCalendarView.DayOfTheWeek">
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+        <item name="android:layout_height">@dimen/minHeight_dayCell</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#757575</item>
+    </style>
+
+    <style name="HighlightCalendarView.DayOfTheMonth">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/_36sdp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">@dimen/_14sdp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#757575</item>
+        <item name="android:background">@color/_009AFA</item>
+        <item name="android:fontFamily">@font/mabry_pro</item>
+    </style>
+    <style name="DefaultNumberPickerTheme" parent="AppTheme">
+        <item name="android:numberPickerStyle">@style/CompactNumberPicker</item>
+        <item name="colorControlNormal">@color/transparent</item>
+        <item name="colorControlHighlight">@color/black</item>
+        <item name="colorPrimaryContainer">@color/_898989</item>
+        <item name="android:textSize">@dimen/_16sdp</item>
+        <item name="android:fontFamily">@font/mabry_pro_medium</item>
+    </style>
+
+    <style name="CompactNumberPicker" parent="android:Widget.Material.NumberPicker">
+        <!-- Reduce padding between pickers -->
+        <item name="android:layout_marginStart">@dimen/_2sdp</item>
+        <item name="android:layout_marginEnd">@dimen/_2sdp</item>
+        <item name="android:layout_width">wrap_content</item>
+    </style>
+    <style name="CustomRangeSliderLabel" parent="Widget.MaterialComponents.Tooltip">
+
+        <!-- Bigger text -->
+        <item name="android:textSize">18sp</item>
+
+        <!-- Text color -->
+        <item name="android:textColor">@color/white</item>
+
+        <!-- Background color -->
+        <item name="backgroundTint">@color/_009AFA</item>
+
+        <!-- Extra padding -->
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+
+    </style>
+
+</resources>

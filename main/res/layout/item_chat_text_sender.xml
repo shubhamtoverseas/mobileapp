@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable
+            name="item"
+            type="ai.maidmatch.models.ConversationListResponse" />
+        <import type="android.view.View" />
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/sender_card_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/chat_item_margin_top"
+        android:layout_marginEnd="@dimen/_80sdp"
+        app:cardUseCompatPadding="false"
+        android:layout_marginStart="@dimen/left_right_margin"
+
+        android:clickable="false"
+        android:focusable="false"
+        android:foreground="@null"
+        app:rippleColor="@android:color/transparent"
+        android:stateListAnimator="@null"
+        android:elevation="0dp"
+        app:cardMaxElevation="0dp"
+        app:cardForegroundColor="@android:color/transparent"
+        app:cardBackgroundColor="#DCF8C6"
+        app:cardCornerRadius="@dimen/_10sdp"
+        app:cardElevation="@dimen/dimen_0dp">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    >
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:clickable="false"
+        android:focusable="false"
+        android:onClick="@{(view) -> itemClickListener.onItemClick(view, item)}"
+        android:padding="@dimen/chat_item_padding_main">
+        <!--  -->
+        <TextView
+        android:id="@+id/sender_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/cooper_medium"
+        android:lineSpacingExtra="@dimen/chat_item_text_line_spacing"
+        android:singleLine="true"
+        android:text="@string/interpreter"
+        android:textColor="@color/_3B566E"
+        android:textSize="@dimen/_12sdp" />
+        <!-- Inline layout: message and time on same line -->
+        <LinearLayout
+            android:id="@+id/inlineLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/sender_name"
+            android:layout_marginEnd="@dimen/_minus12sdp"
+            android:gravity="bottom"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            android:weightSum="2"> <!-- default to gone -->
+
+            <TextView
+                android:id="@+id/messageTextInline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.4"
+                android:autoLink="web|email|phone"
+                android:fontFamily="@font/mabry_pro"
+                android:lineSpacingExtra="@dimen/chat_item_text_line_spacing"
+                android:linksClickable="true"
+                android:maxWidth="@dimen/_220sdp"
+                android:text="@{item.getFormattedMessage(item.content)}"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp" />
+
+            <TextView
+                android:id="@+id/timeTextInline"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_weight="0.6"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="bottom"
+                android:text="@{item.showDate(context)}"
+                android:textColor="@color/_828282"
+                android:textSize="@dimen/_9sdp" />
+        </LinearLayout>
+
+        <!-- Stacked layout: message on top, time below -->
+        <LinearLayout
+            android:id="@+id/stackedLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/sender_name"
+            android:gravity="bottom"
+            android:layoutDirection="ltr"
+            android:orientation="vertical"
+            android:visibility="visible"> <!-- default to gone -->
+
+            <TextView
+                android:id="@+id/messageTextStacked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoLink="web|email|phone"
+                android:fontFamily="@font/mabry_pro"
+                android:lineSpacingExtra="@dimen/chat_item_text_line_spacing"
+                android:linksClickable="true"
+                android:maxWidth="@dimen/_250sdp"
+                android:text="@{item.getFormattedMessage(item.content)}"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp" />
+
+            <TextView
+                android:id="@+id/timeTextStacked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="end"
+                android:text="@{item.showDate(context)}"
+                android:textColor="@color/_828282"
+                android:textSize="@dimen/_9sdp" />
+        </LinearLayout>
+
+
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/view_translation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:fontFamily="@font/mabry_pro"
+        android:paddingStart="@dimen/_2sdp"
+        android:paddingTop="@dimen/_2sdp"
+        android:paddingEnd="@dimen/_2sdp"
+        android:clickable="true"
+        android:focusable="true"
+
+        android:paddingBottom="@dimen/_5sdp"
+        android:text="@string/view_translation"
+        android:textColor="@color/_009AFA"
+        android:textSize="@dimen/_11sdp"
+        android:visibility="@{item.isSourceLanguage?View.VISIBLE:View.GONE}" />
+</LinearLayout>
+
+
+         </com.google.android.material.card.MaterialCardView>
+</layout>

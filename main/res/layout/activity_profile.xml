@@ -1,0 +1,1285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="ai.maidmatch.object.Constants" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.WorkerProfileDetailResponse" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/shimmer_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="@dimen/_45sdp"
+            android:visibility="visible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shimmer_duration="800">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <include layout="@layout/profile_details_shimmer" />
+
+            </LinearLayout>
+        </com.facebook.shimmer.ShimmerFrameLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/dimen_40dp"
+                android:orientation="vertical">
+
+                <!--    <com.facebook.shimmer.ShimmerFrameLayout
+                    android:id="@+id/shimmer_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="visible"
+                    app:shimmer_duration="800">
+
+
+                        <include layout="@layout/worker_profile_shimmer" />
+
+                </com.facebook.shimmer.ShimmerFrameLayout>-->
+
+
+                <RelativeLayout
+                    android:id="@+id/llMain"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone">
+
+
+                    <ImageView
+                        android:id="@+id/imvBg"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_120sdp"
+                        android:scaleType="fitXY"
+                        app:imageAlpha="@{item.showBackgroundAlpha()}"
+                        app:imageRes="@{item.showImageBackground()}" />
+
+                    <View
+                        android:id="@+id/viewTop"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_8sdp"
+                        android:layout_below="@+id/imvBg"
+                        android:layout_marginTop="@dimen/_minus30sdp"
+                        android:background="@drawable/line_gradient_shadow" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/imvBg"
+                        android:layout_marginTop="@dimen/_minus24sdp"
+                        app:cardElevation="@dimen/_8sdp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_65sdp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginStart="@dimen/left_right_margin"
+                                android:layout_marginEnd="@dimen/left_right_margin"
+                                android:fontFamily="@font/cooper_light"
+                                android:gravity="center"
+                                android:text="@{item.name}"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_24sdp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginStart="@dimen/left_right_margin"
+                                android:layout_marginEnd="@dimen/left_right_margin"
+                                android:fontFamily="@font/mabry_pro"
+                                android:gravity="center"
+                                android:text="@{item.showAgeWithCity()}"
+                                android:textColor="@color/_898989"
+                                android:textSize="@dimen/_14sdp" />
+
+                            <LinearLayout
+                                android:id="@+id/layoutRankScores"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_40sdp"
+                                android:layout_marginTop="@dimen/_20sdp"
+                                android:layout_marginEnd="@dimen/_40sdp"
+                                android:baselineAligned="false"
+                                android:gravity="center"
+                                android:visibility="gone"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="@dimen/dimen_0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:gravity="center"
+                                    android:singleLine="true"
+                                    android:text="@{item.showBucket()}"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="|"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp" />
+
+                                <TextView
+                                    android:layout_width="@dimen/dimen_0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:gravity="center"
+                                    android:singleLine="true"
+                                    android:text="@{item.showConditionalFitScore()}"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="|"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp" />
+
+                                <TextView
+                                    android:layout_width="@dimen/dimen_0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:gravity="center"
+                                    android:singleLine="true"
+                                    android:text="@{item.showLateness()}"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="|"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp" />
+
+                                <TextView
+                                    android:layout_width="@dimen/dimen_0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:gravity="center"
+                                    android:singleLine="true"
+                                    android:text="@{item.showTotalRankScore()}"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:baselineAligned="false"
+                                android:weightSum="3">
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:id="@+id/imgexpreience"
+                                        android:layout_width="@dimen/dimen_30dp"
+                                        android:layout_height="@dimen/dimen_30dp"
+                                        android:src="@drawable/ic_exp_new" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/dimen_5dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:gravity="center"
+                                        android:text="@string/experience"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp" />
+
+                                    <TextView
+                                        android:id="@+id/experience"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:layout_width="wrap_content"
+                                        android:gravity="center"
+                                        android:text="@{item.workExperience.name +` `+@string/years_}" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:id="@+id/imgstart"
+                                        android:layout_width="@dimen/dimen_30dp"
+                                        android:layout_height="@dimen/dimen_30dp"
+                                        android:src="@drawable/ic_interview_icon" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/dimen_5dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:gravity="center"
+                                        android:text="@string/can_start"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp" />
+
+                                    <TextView
+                                        android:id="@+id/startDate"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:layout_width="wrap_content"
+                                        android:drawablePadding="@dimen/_2sdp"
+                                        android:text="@{item.showStartDate()}"
+                                        app:drawableEndCompat="@drawable/ic_info_small" />
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:id="@+id/imgLocation"
+                                        android:layout_width="@dimen/dimen_30dp"
+                                        android:layout_height="@dimen/dimen_30dp"
+                                        android:src="@drawable/ic_current_location" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/dimen_6dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:gravity="center"
+                                        android:text="@string/location"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp" />
+
+                                    <TextView
+                                        android:id="@+id/location"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:layout_width="wrap_content"
+                                        android:gravity="center"
+
+                                        android:text="@{item.currentLocationInfo.name}" />
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_24sdp"
+                                android:layout_marginEnd="@dimen/_24sdp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvContractOrOverseas"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_16sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:textColor="@color/_898989"
+                                    android:textSize="@dimen/_12sdp" />
+
+                                <TextView
+                                    android:id="@+id/tvContractOrOverseasValue"
+                                    style="@style/tvTitleBoldStyle"
+                                    android:layout_width="match_parent"
+                                    android:lineSpacingExtra="@dimen/_2sdp" />
+
+                                <View
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_8sdp" />
+
+                                <TextView
+                                    style="@style/tvTitleLightStyle"
+                                    android:layout_marginTop="@dimen/_8sdp"
+                                    android:text="@string/profile" />
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_top_content_inner"
+                                    app:layout_constraintEnd_toEndOf="parent">
+
+                                    <TextView
+                                        android:id="@+id/txtage"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/age"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toStartOf="@+id/txtnationality"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/age"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.age+``}"
+                                        app:layout_constraintStart_toStartOf="@+id/txtage"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtage" />
+
+                                    <TextView
+                                        android:id="@+id/txtnationality"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/nationality"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toEndOf="@+id/txtage"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/nationality"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.nationality.name}"
+                                        app:layout_constraintEnd_toEndOf="@id/txtnationality"
+                                        app:layout_constraintStart_toStartOf="@+id/txtnationality"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtnationality" />
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_top_content_inner_layout">
+                                    <TextView
+                                        android:id="@+id/txtheight"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/height"
+
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toStartOf="@+id/txtChinesehoroscope"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/height"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.height.cm_height}"
+                                        app:layout_constraintStart_toStartOf="@+id/txtheight"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtheight" />
+
+                                    <TextView
+                                        android:id="@+id/txtChinesehoroscope"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/chinese_horoscope"
+
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toEndOf="@+id/txtheight"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/Chinesehoroscope"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.chinese_horoscope_info.name}"
+                                        app:layout_constraintEnd_toEndOf="@id/txtChinesehoroscope"
+                                        app:layout_constraintStart_toStartOf="@+id/txtChinesehoroscope"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtChinesehoroscope" />
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_top_content_inner_layout">
+
+                                    <TextView
+                                        android:id="@+id/txtweight"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/weight"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toStartOf="@+id/txthoroscope"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/weight"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.showWeight(context)}"
+                                        app:layout_constraintStart_toStartOf="@+id/txtweight"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtweight" />
+
+                                    <TextView
+                                        android:id="@+id/txthoroscope"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/horoscope"
+
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toEndOf="@+id/txtweight"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/horoscope"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.horoscope_info.name}"
+                                        app:layout_constraintEnd_toEndOf="@id/txthoroscope"
+                                        app:layout_constraintStart_toStartOf="@+id/txthoroscope"
+                                        app:layout_constraintTop_toBottomOf="@+id/txthoroscope" />
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_top_content_inner_layout"
+                                    android:layout_marginBottom="@dimen/_8sdp">
+
+                                    <TextView
+                                        android:id="@+id/txtreligion"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/religion"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toStartOf="@+id/txtmaritalstatus"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/religion"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.religion.name}"
+                                        app:layout_constraintStart_toStartOf="@+id/txtreligion"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtreligion" />
+
+                                    <TextView
+                                        android:id="@+id/txtmaritalstatus"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/marital_status"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toEndOf="@+id/txtreligion"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                                    <TextView
+                                        android:id="@+id/maritalStatus"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.maritalStatus.name}"
+                                        app:layout_constraintEnd_toEndOf="@id/txtmaritalstatus"
+                                        app:layout_constraintStart_toStartOf="@+id/txtmaritalstatus"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtmaritalstatus" />
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <View
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_8sdp" />
+
+                                <TextView
+                                    style="@style/tvTitleLightStyle"
+                                    android:text="@string/family_background"
+                                    android:visibility="@{item.childrenCount == 0 ? View.GONE : View.VISIBLE}" />
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_top_content_inner"
+                                    android:layout_marginBottom="@dimen/_8sdp"
+                                    android:visibility="@{item.childrenCount == 0 ? View.GONE : View.VISIBLE}">
+
+                                    <TextView
+                                        android:id="@+id/txtchildren"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/number_of_children"
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        app:layout_constraintEnd_toStartOf="@+id/txtageoldestchild"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/children"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.childrenCount+``}"
+                                        app:layout_constraintStart_toStartOf="@+id/txtchildren"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtchildren" />
+
+                                    <TextView
+                                        android:id="@+id/txtageoldestchild"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:layout_marginEnd="8dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/age_of_oldest_child"
+
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        android:visibility="@{item.showOldestChildAge().empty ? View.GONE : View.VISIBLE}"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintHorizontal_chainStyle="spread"
+                                        app:layout_constraintStart_toEndOf="@+id/txtchildren"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/oldestchild"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:text="@{item.showOldestChildAge()}"
+                                        android:visibility="@{item.showOldestChildAge().empty ? View.GONE : View.VISIBLE}"
+                                        app:layout_constraintEnd_toEndOf="@id/txtageoldestchild"
+                                        app:layout_constraintStart_toStartOf="@+id/txtageoldestchild"
+                                        app:layout_constraintTop_toBottomOf="@+id/txtageoldestchild" />
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <View
+                                    style="@style/line_dashed_style"
+                                    android:visibility="@{item.childrenCount == 0 ? View.GONE : View.VISIBLE}" />
+                                <!-- />-->
+
+                                <TextView
+                                    style="@style/tvTitleLightStyle"
+                                    android:text="@string/education"
+                                    android:visibility="@{item.educationTitle().empty?View.GONE:View.VISIBLE}" />
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                    <ImageView
+                                        android:id="@+id/ivCalendar"
+                                        android:layout_width="@dimen/dimen_36dp"
+                                        android:layout_height="@dimen/dimen_34dp"
+                                        android:layout_marginTop="@dimen/_14sdp"
+                                        android:src="@drawable/educational_level"
+                                        android:visibility="@{item.showEducationName().empty?View.GONE:View.VISIBLE}"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/educationtxt"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/dimen_9dp"
+                                        android:layout_marginTop="@dimen/_16sdp"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/education_level"
+
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        android:visibility="@{item.showEducationName().empty?View.GONE:View.VISIBLE}"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toEndOf="@+id/ivCalendar"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView
+                                        android:id="@+id/education"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:layout_marginStart="@dimen/_8sdp"
+                                        android:lineSpacingExtra="@dimen/_3sdp"
+                                        android:text="@{item.showEducationName()}"
+                                        android:visibility="@{item.showEducationName().empty?View.GONE:View.VISIBLE}"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toEndOf="@+id/ivCalendar"
+                                        app:layout_constraintTop_toBottomOf="@id/educationtxt" />
+
+                                    <de.hdodenhof.circleimageview.CircleImageView
+                                        android:id="@+id/ivmedal"
+                                        android:layout_width="@dimen/dimen_37dp"
+                                        android:layout_height="@dimen/dimen_34dp"
+                                        android:layout_marginTop="@dimen/_18sdp"
+                                        android:src="@drawable/special_course_work"
+                                        android:visibility="@{item.showSpecialCourse().empty ? View.GONE : View.VISIBLE}"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toBottomOf="@+id/education" />
+
+                                    <TextView
+                                        android:id="@+id/specialtxt"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/dimen_9dp"
+                                        android:layout_marginTop="@dimen/_18sdp"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/special_coursework"
+
+                                        android:textColor="@color/_898989"
+                                        android:textSize="@dimen/_12sdp"
+                                        android:visibility="@{item.showSpecialCourse().empty ? View.GONE : View.VISIBLE}"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toEndOf="@+id/ivmedal"
+                                        app:layout_constraintTop_toBottomOf="@+id/education" />
+
+                                    <TextView
+                                        android:id="@+id/specialcourse"
+                                        style="@style/tvTitleBoldStyle"
+                                        android:layout_marginStart="@dimen/dimen_9dp"
+                                        android:layout_marginBottom="@dimen/_1sdp"
+                                        android:lineSpacingExtra="@dimen/_6sdp"
+                                        android:text="@{item.showSpecialCourse()}"
+                                        android:visibility="@{item.showSpecialCourse().empty ? View.INVISIBLE : View.VISIBLE}"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toEndOf="@+id/ivmedal"
+                                        app:layout_constraintTop_toBottomOf="@id/specialtxt" />
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <View
+                                    style="@style/line_dashed_style"
+
+                                    android:visibility="@{item.educationTitle().empty?View.GONE:View.VISIBLE}" />
+
+                                <TextView
+                                    style="@style/tvTitleLightStyle"
+                                    android:text="@string/language" />
+
+                                <TextView
+                                    style="@style/tvTitleBoldStyle"
+                                    android:layout_width="match_parent"
+                                    android:layout_marginTop="@dimen/_12sdp"
+                                    android:lineSpacingExtra="@dimen/_4sdp"
+                                    android:text="@{item.showLanguage()}" />
+
+
+                            </LinearLayout>
+
+                            <View
+                                style="@style/line_dashed_style"
+                                android:layout_marginStart="@dimen/_24sdp"
+                                android:layout_marginTop="@dimen/_12sdp"
+                                android:layout_marginEnd="@dimen/_24sdp" />
+
+                            <TextView
+                                android:id="@+id/tvMainSkill"
+                                style="@style/tvTitleLightStyle"
+                                android:layout_marginStart="@dimen/_24sdp"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:layout_marginEnd="@dimen/_24sdp"
+                                android:text="@string/main_skills" />
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/recyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_24sdp"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:layout_marginEnd="@dimen/dimen_12dp"
+                                android:nestedScrollingEnabled="false"
+                                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_24sdp"
+                                android:layout_marginEnd="@dimen/_24sdp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/tvTitleLightStyle"
+                                    android:layout_marginTop="@dimen/_20sdp"
+                                    android:text="@string/cooking"
+                                    android:visibility="@{item.cooking.empty ? View.GONE : View.VISIBLE}" />
+
+                                <TextView
+                                    style="@style/tvTitleBoldStyle"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    android:lineSpacingExtra="@dimen/_3sdp"
+                                    android:text="@{item.showCooking()}"
+                                    android:visibility="@{item.cooking.empty ? View.GONE : View.VISIBLE}" />
+
+                                <TextView
+                                    style="@style/tvTitleLightStyle"
+                                    android:text="@string/additional"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_14sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp"
+                                    android:visibility="gone" />
+                                <!-- android:text="@{item.additionalSkillInfo == null ? `` : item.additionalSkillInfo.name}"-->
+                                <View
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_16sdp" />
+
+                                <TextView
+                                    android:id="@+id/txtExp"
+                                    style="@style/tvTitleLightStyle"
+                                    android:layout_marginTop="@dimen/_12sdp"
+                                    android:text="@string/work_experience" />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvExperience"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:orientation="vertical"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                    bind:listitem="@layout/item_experience_worker_details" />
+
+                                <View
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_16sdp" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_12sdp"
+                                    android:layout_marginBottom="@dimen/_14sdp"
+                                    android:gravity="center_vertical"
+                                    android:visibility="@{item.showExpectationsHeader() == true ? View.VISIBLE : View.GONE}">
+
+
+                                    <TextView
+                                        style="@style/tvTitleLightStyle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_marginTop="@dimen/dimen_0dp"
+                                        android:layout_marginEnd="@dimen/dimen_0dp"
+                                        android:text="@string/expectations" />
+
+                                    <ImageView
+                                        android:layout_width="@dimen/dimen_18dp"
+                                        android:layout_height="@dimen/dimen_18dp"
+                                        android:layout_marginStart="@dimen/dimen_10dp"
+                                        android:layout_marginTop="@dimen/dimen_2dp"
+                                        android:src="@drawable/ic_info"
+                                        android:visibility="gone" />
+
+                                </LinearLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:visibility="@{item.careNewborn == 1 ? View.VISIBLE : View.GONE}">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_centerVertical="true"
+                                        android:layout_marginEnd="@dimen/dimen_25dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/take_care_of_new_born_baby"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp" />
+
+                                    <ImageView
+                                        android:layout_width="@dimen/dimen_21dp"
+                                        android:layout_height="@dimen/dimen_21dp"
+                                        android:layout_alignParentEnd="true"
+                                        android:layout_centerVertical="true"
+                                        android:src="@{item.careNewborn == 1 ?@drawable/ic_check_green:@drawable/ic_uncheck_red}" />
+
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:visibility="@{item.shareRoom == 1 ? View.VISIBLE : View.GONE}">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_centerVertical="true"
+                                        android:layout_marginEnd="@dimen/dimen_25dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/willing_to_share_room"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp" />
+
+                                    <ImageView
+                                        android:layout_width="@dimen/dimen_21dp"
+                                        android:layout_height="@dimen/dimen_21dp"
+                                        android:layout_alignParentEnd="true"
+                                        android:layout_centerVertical="true"
+                                        android:src="@{item.shareRoom == 1 ?@drawable/ic_check_green:@drawable/ic_uncheck_red}" />
+
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:visibility="@{item.shareWork == 1 ? View.VISIBLE : View.GONE}">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_centerVertical="true"
+                                        android:layout_marginEnd="@dimen/dimen_25dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/co_worker"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp" />
+
+                                    <ImageView
+                                        android:layout_width="@dimen/dimen_21dp"
+                                        android:layout_height="@dimen/dimen_21dp"
+                                        android:layout_alignParentEnd="true"
+                                        android:layout_centerVertical="true"
+                                        android:src="@{item.shareWork == 1 ?@drawable/ic_check_green:@drawable/ic_uncheck_red}" />
+
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:visibility="@{item.dayOff.id == 3 ? View.VISIBLE : View.GONE}">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_centerVertical="true"
+                                        android:layout_marginEnd="@dimen/dimen_25dp"
+                                        android:fontFamily="@font/mabry_pro"
+                                        android:text="@string/saturday_off"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_14sdp" />
+
+                                    <ImageView
+                                        android:layout_width="@dimen/dimen_21dp"
+                                        android:layout_height="@dimen/dimen_21dp"
+                                        android:layout_alignParentEnd="true"
+                                        android:layout_centerVertical="true"
+                                        android:src="@{item.dayOff.id == 3 ?@drawable/ic_check_green:@drawable/ic_uncheck_red}" />
+
+                                </RelativeLayout>
+
+                                <View
+                                    android:id="@+id/expectations_sep_dash"
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_16sdp"
+                                    android:visibility="@{item.showExpectationsHeader() == true ? View.VISIBLE : View.GONE}" />
+
+                                <TextView
+                                    android:id="@+id/expandedProfileText"
+                                    style="@style/tvTitleLightStyle"
+                                    android:layout_width="wrap_content"
+                                    android:layout_marginTop="@dimen/_16sdp"
+                                    android:layout_marginEnd="@dimen/dimen_0dp"
+                                    android:text="@string/expanded_profile"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/txtBabyAge"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:drawablePadding="@dimen/_8sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:gravity="start|center"
+                                    android:onClick="onClick"
+                                    android:paddingTop="@dimen/_10sdp"
+                                    android:paddingBottom="@dimen/_5sdp"
+                                    android:text="@string/baby_care"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp"
+                                    android:visibility="gone"
+                                    app:drawableEndCompat="@drawable/ic_arrow_down"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@+id/expandedProfileText" />
+
+                                <TextView
+                                    android:id="@+id/hasCaredBabyCareTxt"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="@string/has_cared_for"
+                                    android:textColor="@color/_898989"
+                                    android:textSize="@dimen/_12sdp"
+                                    android:visibility="gone" />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvChildAge"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:orientation="vertical"
+                                    android:visibility="gone"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                    bind:listitem="@layout/item_expanded_list" />
+
+                                <TextView
+                                    android:id="@+id/expChildCareTxt"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_12sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="@string/experienced_in"
+
+                                    android:textColor="@color/_898989"
+                                    android:textSize="@dimen/_12sdp"
+                                    android:visibility="gone" />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvChildCare"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:orientation="vertical"
+                                    android:visibility="gone"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                    bind:listitem="@layout/item_expanded_list" />
+
+                                <View
+                                    android:id="@+id/expanded_profile_div"
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_8sdp"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/txtElderlyCare"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_8sdp"
+                                    android:drawablePadding="@dimen/_8sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:gravity="start|center"
+                                    android:onClick="onClick"
+                                    android:paddingTop="@dimen/_5sdp"
+                                    android:paddingBottom="@dimen/_5sdp"
+                                    android:text="@string/elderly_care"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp"
+                                    android:visibility="gone"
+                                    app:drawableEndCompat="@drawable/ic_arrow_down"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@+id/expandedProfileText" />
+
+                                <TextView
+                                    android:id="@+id/has_cared_elderly"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_8sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="@string/has_cared_for"
+
+                                    android:textColor="@color/_898989"
+                                    android:textSize="@dimen/_12sdp"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/age_txt_elderly"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:layout_marginEnd="@dimen/_5sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="@{item.showAge(context)}"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/exp_txt_elderly"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_8sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="@string/experienced_in"
+
+                                    android:textColor="@color/_898989"
+                                    android:textSize="@dimen/_12sdp"
+                                    android:visibility="gone" />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvElderlyCare"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:orientation="vertical"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                                <View
+                                    android:id="@+id/elderly_dash"
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/txtHouseHoldChores"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:drawablePadding="@dimen/_8sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:gravity="start|center"
+                                    android:onClick="onClick"
+                                    android:paddingTop="@dimen/_10sdp"
+                                    android:paddingBottom="@dimen/_5sdp"
+                                    android:text="@string/household_chores"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp"
+                                    android:visibility="gone"
+                                    app:drawableEndCompat="@drawable/ic_arrow_down"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@+id/expandedProfileText" />
+
+                                <TextView
+                                    android:id="@+id/expHouseHoldChores"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="@string/experienced_in"
+                                    android:textColor="@color/_898989"
+                                    android:textSize="@dimen/_12sdp"
+                                    android:visibility="gone" />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvHouseholdCare"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:orientation="vertical"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                                <View
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_8sdp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start|center"
+                                    android:layout_marginTop="@dimen/_12sdp"
+                                    android:fontFamily="@font/mabry_pro"
+                                    android:text="@string/refrence_letter_avaliable"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_14sdp"
+                                    android:visibility="@{item.referenceLetter == 1 ? View.VISIBLE : View.GONE}" />
+
+                                <View
+                                    style="@style/line_dashed_style"
+                                    android:layout_marginTop="@dimen/_12sdp"
+                                    android:visibility="@{item.referenceLetter == 1 ? View.VISIBLE : View.GONE}" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dimen_17dp"
+                                android:layout_marginEnd="@dimen/dimen_17dp"
+                                android:layout_marginBottom="@dimen/button_margin_top"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <include
+                                    android:id="@+id/layoutTwoButton"
+                                    layout="@layout/layout_two_buttons"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/dimen_20dp"
+                                    android:visibility="gone" />
+
+                                <RelativeLayout
+                                    android:id="@+id/rlInterested"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/box_height"
+                                    android:layout_marginTop="@dimen/button_margin_top"
+                                    android:background="@drawable/drawable_button_bg"
+                                    android:gravity="center"
+                                    android:onClick="@{(v)->clickListener.onClick(v)}">
+
+                                    <TextView
+                                        android:id="@+id/tv"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_centerInParent="true"
+                                        android:backgroundTint="@color/_009AFA"
+                                        android:drawablePadding="@dimen/dimen_8dp"
+                                        android:fontFamily="@font/cooper_medium"
+                                        android:gravity="center"
+                                        android:text="@string/iam_interested"
+                                        android:textColor="@color/white"
+                                        android:textSize="@dimen/_14sdp"
+                                        app:drawableStartCompat="@drawable/ic_interested_star" />
+
+                                </RelativeLayout>
+
+                                <TextView
+                                    android:id="@+id/txtShare"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_24sdp"
+                                    android:drawablePadding="@dimen/_4sdp"
+                                    android:fontFamily="@font/cooper_medium"
+                                    android:gravity="center"
+                                    android:onClick="@{(v)->clickListener.onClick(v)}"
+                                    android:text="@string/share"
+                                    android:textColor="@color/_009AFA"
+                                    android:textSize="@dimen/_14sdp"
+                                    android:visibility="visible"
+                                    app:drawableStartCompat="@drawable/ic_share_arrow" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <RelativeLayout
+                        android:id="@+id/rlProfile"
+                        android:layout_width="@dimen/_110sdp"
+                        android:layout_height="@dimen/_110sdp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="@dimen/dimen_48dp"
+                        android:elevation="@dimen/_8sdp"
+                        android:onClick="@{clickListener}">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/ic_circular_image_background"
+                            app:civ_border_color="@color/_F2F2F2"
+                            app:civ_border_overlay="true"
+                            app:civ_border_width="@dimen/_2sdp"
+                            app:civ_circle_background_color="@color/_EAEAEA" />
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/ivProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="@dimen/dimen_1dp"
+                            android:layout_marginTop="@dimen/dimen_1dp"
+                            android:layout_marginEnd="@dimen/dimen_1dp"
+                            android:layout_marginBottom="@dimen/dimen_1dp"
+                            android:onClick="@{(v)->clickListener.onClick(v)}"
+
+                            android:src="@drawable/ic_placeholder_profile"
+
+                            app:civ_border_color="@color/white"
+                            app:civ_border_width="@dimen/dimen_4dp"
+                            bind:url="@{item.image}" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <FrameLayout
+            android:id="@+id/blurView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_gravity="center"
+            android:elevation="@dimen/dimen_14dp"
+            android:gravity="center"
+            android:onClick="@{(v)->clickListener.onClick(v)}"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!--  <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="@dimen/dimen_250dp"
+                android:layout_height="@dimen/dimen_250dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                tools:ignore="ChildInNonViewGroup"
+                android:src="@drawable/ic_placeholder_profile"
+                app:civ_border_color="@color/white"
+                app:civ_border_width="@dimen/dimen_4dp"
+
+                placeholder="@{@drawable/ic_placeholder_profile}"
+                bind:url="@{item.image}" />-->
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+ <!--   </LinearLayout>-->
+</layout>
+

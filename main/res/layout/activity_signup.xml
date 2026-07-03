@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/containerMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+
+        <Spinner
+            android:id="@+id/spinner"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:padding="@dimen/_5sdp"
+            android:textSize="@dimen/_10sdp"
+            android:spinnerMode="dropdown"
+            android:visibility="visible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/imvHelper"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:background="@drawable/ic_role_helper"
+            android:layout_marginStart="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_50sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+   />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtLestStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:fontFamily="@font/cooper_light"
+            android:gravity="center"
+            android:text="@string/login_or_sign_up"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_28sdp"
+            android:textStyle="normal"
+
+
+            android:layout_centerHorizontal="true"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_14sdp"
+
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/imvHelper"
+            />
+
+<!--        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtSignup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="center"
+            android:text="@string/takes_just_a_few_minutes"
+            android:textColor="@color/_898989"
+            android:textSize="@dimen/_16sdp"
+            android:textStyle="normal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtLestStart" />-->
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/llMobile"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_32sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:background="@drawable/editext_inner_shadow"
+            android:gravity="start"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtLestStart">
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_weight="2"
+                android:visibility="visible">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_44sdp"
+                    android:layout_centerInParent="true"
+
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp" />
+
+            </RelativeLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:layout_marginBottom="@dimen/_16sdp"
+                android:layout_weight="0.06"
+                android:background="@color/black"
+                android:visibility="invisible" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/edtMobile"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_44sdp"
+                android:layout_gravity="start|center"
+                android:layout_weight="5.5"
+                android:background="@null"
+
+                android:digits="0123456789"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="center|start"
+                android:hint="@string/your_mobile_no"
+                android:inputType="number"
+                android:maxLength="14"
+                android:maxLines="1"
+
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textColorHint="@color/_898989"
+                android:textSize="@dimen/_14sdp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnGo"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="@dimen/_1sdp"
+                android:layout_weight="3.2"
+                android:background="@drawable/button_go_bg_grey"
+                android:fontFamily="@font/cooper_medium"
+                android:onClick="onClick"
+                android:text="@string/go"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_16sdp" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_32sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/_32sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="start"
+            android:paddingStart="@dimen/_8sdp"
+            android:textColor="@color/red"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llMobile" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/llEmail"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_22sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:onClick="onClick"
+            android:outlineSpotShadowColor="@color/dark_shadow_color"
+            app:cardCornerRadius="@dimen/_25sdp"
+            app:cardElevation="@dimen/_2sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtError"
+            app:rippleColor="@android:color/transparent"
+            app:strokeColor="@color/_EAEAEA"
+            app:strokeWidth="@dimen/_1sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:drawableStart="@drawable/ic_email"
+                android:drawablePadding="@dimen/_20sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="start|center"
+                android:onClick="onClick"
+                android:text="@string/continue_with_email"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/llFB"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:onClick="onClick"
+            android:outlineSpotShadowColor="@color/dark_shadow_color"
+            app:cardCornerRadius="@dimen/_25sdp"
+            app:cardElevation="@dimen/_5sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llEmail"
+            app:strokeColor="@color/_EAEAEA"
+            app:strokeWidth="@dimen/_1sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtFacebook"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:drawableStart="@drawable/icon_fb"
+                android:drawablePadding="@dimen/_20sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="start|center"
+                android:text="@string/continue_with_facebook"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/llGoogle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:onClick="onClick"
+            android:outlineSpotShadowColor="@color/dark_shadow_color"
+            app:cardCornerRadius="@dimen/_25sdp"
+            app:cardElevation="@dimen/_5sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llFB"
+            app:rippleColor="@android:color/transparent"
+            app:strokeColor="@color/_EAEAEA"
+            app:strokeWidth="@dimen/_1sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtGoogle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:drawableStart="@drawable/icon_google"
+                android:drawablePadding="@dimen/_20sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="start|center"
+                android:text="@string/continue_with_google"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal" />
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/llApple"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:onClick="onClick"
+            android:outlineSpotShadowColor="@color/dark_shadow_color"
+            app:cardCornerRadius="@dimen/_25sdp"
+            app:cardElevation="@dimen/_5sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llGoogle"
+            app:strokeColor="@color/_EAEAEA"
+            app:strokeWidth="@dimen/_1sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtApple"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:drawableStart="@drawable/icon_apple"
+                android:drawablePadding="@dimen/_20sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="start|center"
+                android:text="@string/continue_with_apple"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTermsConditionPrivacyPolicy"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_22sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginEnd="@dimen/_24sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:fontFamily="@font/mabry_pro"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:padding="@dimen/_12sdp"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintBottom_toTopOf="@+id/llLogin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llApple"
+            app:layout_constraintVertical_bias="0.8" />
+  <!--      <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/llPages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_28sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="32dp"
+            app:alignContent="flex_start"
+            app:flexWrap="wrap"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llApple">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="center"
+                android:text="@string/by_signing_up_you_agree_to_our"
+                android:textColor="@color/_898989"
+                android:textSize="@dimen/_12sdp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtTerms"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="center"
+                android:onClick="onClick"
+                android:layout_marginTop="@dimen/_1sdp"
+                android:text="@string/terms_of_use"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_12sdp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/mabry_pro"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:gravity="center"
+                android:text="@string/and"
+                android:textColor="@color/_828282"
+                android:textSize="@dimen/_12sdp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtPolicy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:ellipsize="end"
+                android:layout_marginTop="@dimen/_1sdp"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="center"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:onClick="onClick"
+                android:singleLine="true"
+                android:text="@string/privacy_policy"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_12sdp"  />
+
+        </com.google.android.flexbox.FlexboxLayout>-->
+
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/llLogin"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_60sdp"
+            android:layout_marginBottom="@dimen/_35sdp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/mabry_pro"
+                android:gravity="start"
+                android:letterSpacing="0.02"
+                android:text="@string/already_have_an_account"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtSignUp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:fontFamily="@font/mabry_pro_medium"
+                android:gravity="start"
+                android:letterSpacing="0.02"
+                android:onClick="onClick"
+                android:text="@string/login"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <View
+            android:id="@+id/viewShade"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:background="@color/white"
+            android:elevation="@dimen/_4sdp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llMobile" />
+
+        <TextView
+            android:id="@+id/app_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_4sdp"
+            android:layout_marginEnd="@dimen/_22sdp"
+            android:fontFamily="@font/mabry_pro_medium"
+            android:gravity="center"
+
+            android:text="@string/app_name"
+
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background Color -->
+    <solid android:color="#fafafa"
+        android:state_checked="false"
+        />
+    <solid android:color="#ffffff"
+        android:state_checked="true"
+        />
+    <!-- Border Color -->
+    <stroke
+        android:width="@dimen/_1sdp"
+        android:color="@color/_EAEAEA" />
+
+    <!-- Round Corners -->
+    <corners android:radius="@dimen/_25sdp" />
+
+</shape>

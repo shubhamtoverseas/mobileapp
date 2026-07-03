@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "status": 200,
+  "message": "OK",
+  "data": {
+    "id": 123,
+    "flow_type": "local",
+    "open_to_working_in": "HK",
+    "active_contract": 0,
+    "processing_contract": 0,
+    "language": "en",
+    "job_status": 1,
+    "type": 2,
+    "passport_expiry_date": "2030-01-01",
+    "experience": []
+  }
+}

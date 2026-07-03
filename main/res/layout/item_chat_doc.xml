@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="position"
+            type="int" />
+        <variable
+            name="item"
+            type="ai.maidmatch.models.ConversationListResponse" />
+        <import type="android.view.View" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+    </data>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:layout_marginTop="@dimen/chat_item_margin_top"
+        android:layout_marginStart="@dimen/left_right_margin"
+        android:layout_marginEnd="@dimen/left_right_margin"
+
+        android:orientation="vertical">
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            app:cardCornerRadius="@dimen/_10sdp"
+            app:cardElevation="@dimen/dimen_0dp"
+            app:cardBackgroundColor="@color/_4DFFD889"
+            >
+            <!--      showColor="@{item.attributes}"-->
+            <LinearLayout
+                android:id="@+id/llMain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="vertical"
+                android:padding="@dimen/chat_item_padding_main">
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:padding="@dimen/_3sdp"
+                    android:layout_marginTop="@dimen/dimen_5dp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/imgView"
+                        android:layout_width="@dimen/_40sdp"
+                        android:layout_height="@dimen/_45sdp"
+                        android:adjustViewBounds="true"
+                        android:layout_marginStart="@dimen/_1sdp"
+                        android:background="@drawable/pdf_icon" />
+
+                    <TextView
+                        android:id="@+id/file_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_toEndOf="@id/imgView"
+                        android:fontFamily="@font/mabry_pro_medium"
+                        android:gravity="start|center"
+                        android:maxLines="2"
+                        android:text="@{item.showFileName(context)}"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/file_name"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@id/imgView"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="start"
+                        android:text="@{item.documentSize}"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10sdp" />
+                </RelativeLayout>
+                <!--  showFileName="@{item.attributes}"-->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/chat_item_margin_top_time"
+                    android:fontFamily="@font/mabry_pro"
+                    android:gravity="end"
+                    android:textColor="@color/_828282"
+                    android:textSize="@dimen/_10sdp"
+                    android:text="@{item.showDate(context)}" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+
+
+</layout>

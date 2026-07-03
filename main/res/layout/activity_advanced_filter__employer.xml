@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/rlToolBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:elevation="@dimen/elevation_tool_bar"
+            android:paddingStart="@dimen/left_right_margin"
+            android:paddingEnd="@dimen/left_right_margin"
+            android:paddingBottom="@dimen/dimen_10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivFilter"
+                android:layout_width="@dimen/dimen_20dp"
+                android:layout_height="@dimen/dimen_20dp"
+                android:layout_marginTop="@dimen/dimen_20dp"
+                android:background="@drawable/ic_filter_black"
+                app:layout_constraintStart_toStartOf="parent"
+                android:visibility="gone"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_40dp"
+                android:layout_marginTop="@dimen/dimen_19dp"
+
+                android:layout_marginEnd="@dimen/dimen_25dp"
+                android:layout_toStartOf="@+id/ivCross"
+                android:layout_toEndOf="@id/ivFilter"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/cooper_light"
+                    android:singleLine="true"
+                    android:paddingStart="@dimen/_20sdp"
+                    android:text="@string/advanced_filter"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_18sdp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvResultCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_1dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:singleLine="true"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivCross"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/dimen_19dp"
+                android:onClick="onClick"
+                android:padding="@dimen/dimen_3dp"
+                android:src="@drawable/ic_cross_new" />
+        </RelativeLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nsv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/layoutTwoButton"
+            android:layout_below="@id/rlToolBar"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginEnd="@dimen/left_right_margin"
+                android:orientation="vertical">
+
+                <RelativeLayout style="@style/rlAdvanceFilterStyle"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    >
+
+                    <ImageView
+                        android:id="@+id/imvDate"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/ic_start_date_unselect" />
+
+                    <LinearLayout
+                        android:id="@+id/llStartDate"
+                        style="@style/llAdvanceFilterStyle"
+                        android:onClick="onClick">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/start_date_" />
+
+                        <TextView
+                            android:id="@+id/tvDateValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/any"
+                            android:text="" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/ivArrowDownAdvanceFilterStyle"
+                        android:src="@drawable/ic_start_date_select"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout style="@style/rlAdvanceFilterStyle"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginBottom="@dimen/_15sdp"
+                    >
+
+                    <ImageView
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_active_role" />
+
+                    <LinearLayout
+                        style="@style/llAdvanceFilterStyle"
+                        android:layout_marginEnd="@dimen/dimen_10dp"
+                        android:layout_toStartOf="@id/cvRole">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/role" />
+                    </LinearLayout>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cvRole"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_margin="@dimen/dimen_1dp"
+                        app:cardBackgroundColor="@color/_F6F7FF"
+                        app:cardCornerRadius="@dimen/_100sdp"
+                        app:cardElevation="@dimen/dimen_1dp"
+                        app:rippleColor="@android:color/transparent">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_36sdp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <TextView
+                                android:id="@+id/tvHelper"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:background="@drawable/drawable_bg_14dc35_round"
+                                android:fontFamily="@font/mabry_pro"
+                                android:gravity="center"
+                                android:letterSpacing="0.01"
+                                android:onClick="onClick"
+                                android:paddingStart="@dimen/_20sdp"
+                                android:paddingEnd="@dimen/_20sdp"
+                                android:text="@string/helper"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_14sdp" />
+
+                            <TextView
+                                android:id="@+id/tvDriver"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:fontFamily="@font/mabry_pro"
+                                android:gravity="center"
+                                android:letterSpacing="0.01"
+                                android:onClick="onClick"
+                                android:paddingStart="@dimen/_20sdp"
+                                android:paddingEnd="@dimen/_20sdp"
+                                android:text="@string/driver"
+                                android:textColor="@color/_898989"
+                                android:textSize="@dimen/_14sdp"/>
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llLanguage"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvLanguage"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_language" />
+
+                    <LinearLayout style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/language" />
+
+                        <TextView
+                            android:id="@+id/txtLanguagesValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/any"
+                            android:lineSpacingExtra="@dimen/_5sdp" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llNationalityValue"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvNationality"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_nationality" />
+
+                    <LinearLayout style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/nationality" />
+
+                        <TextView
+                            android:id="@+id/txtNationalityValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_"
+                            android:lineSpacingExtra="@dimen/_5sdp" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llLocationValue"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvLocation"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_current_location" />
+
+                    <LinearLayout style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/current_location" />
+
+                        <TextView
+                            android:id="@+id/txtLocationValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+
+                <RelativeLayout
+                    android:id="@+id/llOverseas"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvOverseas"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_overseas_experience" />
+
+                    <LinearLayout
+
+                        style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/overseas_experience_" />
+
+                        <TextView
+                            android:id="@+id/txtOverseasValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llMySkillsValue"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+                    <ImageView
+                        android:id="@+id/imvSkills"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_skills" />
+
+
+                    <LinearLayout
+
+                        style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/skills" />
+
+                        <TextView
+                            android:id="@+id/txtMySkillsValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/any"
+                            android:lineSpacingExtra="@dimen/_5sdp" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+
+                <RelativeLayout
+                    android:id="@+id/llSpecialCourseValue"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvCourse"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_active_special_course" />
+
+                    <LinearLayout
+
+                        style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/special_course" />
+
+                        <TextView
+                            android:id="@+id/txtSpecialCourseValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_"
+                            android:lineSpacingExtra="@dimen/_5sdp" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llContractStatusValus"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvContract"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_contract_status" />
+
+                    <LinearLayout style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/contract_status" />
+                        <TextView
+                            android:id="@+id/txtContractStatusValus"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_"
+                            android:lineSpacingExtra="@dimen/_5sdp" />
+
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                 android:layout_height="@dimen/_55sdp"
+                    style="@style/rlAdvanceFilterStyle">
+
+                    <ImageView
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_active_age" />
+
+                    <LinearLayout
+                        style="@style/llAdvanceFilterStyle"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:layout_toStartOf="@id/llSeekBar">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:layout_width="wrap_content"
+                            android:text="@string/age" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llSeekBar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_35sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txtMinAge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/mabry_pro"
+                            android:text="18"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/_14sdp" />
+                        <com.google.android.material.slider.RangeSlider
+                            android:id="@+id/ageSlider"
+                            android:layout_width="@dimen/_150sdp"
+                            android:layout_height="wrap_content"
+                            android:valueFrom="18"
+                            android:valueTo="60"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:stepSize="1"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            app:labelStyle="@style/CustomRangeSliderLabel"
+                            app:labelBehavior="floating"
+                            />
+
+                    <!--    <ai.maidmatch.ui.views.rangeSeekBar.RangeSeekBar
+                            android:id="@+id/ageRange"
+                            android:layout_width="@dimen/_150sdp"
+                            android:layout_height="wrap_content"
+                            android:progress="60"
+                            app:rsb_gravity="center"
+                            app:rsb_indicator_background_color="@color/white"
+                            app:rsb_indicator_radius="@dimen/dimen_0dp"
+                            app:rsb_indicator_show_mode="alwaysShowAfterTouch"
+                            app:rsb_indicator_text_color="@color/white"
+                            app:rsb_indicator_text_size="@dimen/_12sdp"
+                            app:rsb_max="60"
+                            app:rsb_min="18"
+                            app:rsb_min_interval="1"
+                            app:rsb_mode="range"
+                            app:rsb_progress_color="@color/_009AFA"
+                            app:rsb_progress_height="@dimen/_2sdp"
+                            app:rsb_thumb_drawable="@drawable/ic_filter_track"
+                            app:rsb_thumb_height="@dimen/_40sdp"
+                            app:rsb_thumb_width="@dimen/_25sdp"
+                            app:rsb_tick_mark_gravity="center"
+                            app:rsb_tick_mark_in_range_text_color="@color/black"
+                            app:rsb_tick_mark_layout_gravity="top"
+                            app:rsb_tick_mark_mode="number"
+                            app:rsb_tick_mark_text_array="@array/seekbarvalues"
+                            app:rsb_tick_mark_text_color="@color/black"
+                            app:rsb_tick_mark_text_margin="@dimen/_14sdp"
+                            app:rsb_tick_mark_text_size="0dp" />
+-->
+                        <TextView
+                            android:id="@+id/txtMaxAge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/mabry_pro"
+                            android:text="60"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/_14sdp" />
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llMaritalValue"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvMarital"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_marital_status" />
+
+                    <LinearLayout style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/marital_status" />
+
+                        <TextView
+                            android:id="@+id/txtMaritalValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llEducationValue"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvEducation"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_minimum_education" />
+
+                    <LinearLayout style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/minumum_education" />
+
+                        <TextView
+                            android:id="@+id/txtEducationValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+                <View style="@style/line_dashed_advance_filter_style" />
+
+                <!--================================================================-->
+
+                <RelativeLayout
+                    android:id="@+id/llGenderValue"
+                    style="@style/rlAdvanceFilterStyle"
+                    android:onClick="onClick">
+
+                    <ImageView
+                        android:id="@+id/imvGender"
+                        style="@style/ivAdvanceFilterStyle"
+                        android:src="@drawable/filter_inactive_gender" />
+
+                    <LinearLayout
+
+                        style="@style/llAdvanceFilterStyle">
+
+                        <TextView
+                            style="@style/tvTitleAdvanceFilterStyle"
+                            android:text="@string/gender" />
+
+                        <TextView
+                            android:id="@+id/txtGenderValue"
+                            style="@style/tvDescriptionAdvanceFilterStyle"
+                            android:hint="@string/no_preference_" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/ivArrowDownAdvanceFilterStyle" />
+                </RelativeLayout>
+
+                <!--================================================================-->
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_8dp" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <View
+            style="@style/shadowBottomStyle"
+            android:layout_height="@dimen/_10sdp"
+            android:background="@drawable/line_gradient_shadow"
+            android:layout_above="@+id/layoutTwoButton" />
+        <LinearLayout
+            android:id="@+id/layoutTwoButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="@dimen/left_right_margin"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/left_right_margin"
+            android:layout_marginBottom="@dimen/_15sdp"
+            android:weightSum="2"
+            android:orientation="horizontal">
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnClear"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_marginTop="@dimen/card_elevation_extra_small"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/card_elevation_extra_small"
+
+                android:layout_weight="1"
+                android:background="@drawable/drawable_edittext_blue_round"
+                android:fontFamily="@font/cooper_medium"
+                android:gravity="center"
+                android:onClick="onClick"
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                android:stateListAnimator="@null"
+                android:text="@string/clear"
+                android:textAllCaps="false"
+                android:textColor="@color/_009AFA"
+                android:textSize="@dimen/_14sdp" />
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSearch"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/card_elevation_extra_small"
+                android:layout_marginEnd="@dimen/card_elevation_extra_small"
+                android:layout_marginBottom="@dimen/card_elevation_extra_small"
+                android:layout_weight="1"
+                android:background="@drawable/drawable_button_bg"
+                android:fontFamily="@font/cooper_medium"
+                android:gravity="center"
+                android:onClick="onClick"
+                android:paddingTop="@dimen/_7sdp"
+                android:paddingBottom="@dimen/_7sdp"
+                android:stateListAnimator="@null"
+                android:text="@string/_search"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_14sdp" />
+        </LinearLayout>
+
+
+
+    </RelativeLayout>
+</layout>

@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.main.activities.AboutUsActivity">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_20sdp">
+
+                <TextView
+                    android:id="@+id/textView"
+                    style="@style/tvTitleStyle"
+                    android:fontFamily="@font/cooper_light"
+                    android:text="@string/surname"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etSurname"
+                    style="@style/editTextStyle"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+
+                    android:layout_marginTop="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorSurname"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_enter_surname"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etSurname" />
+
+                <TextView
+                    android:id="@+id/tvGivename"
+                    style="@style/tvTitleStyle"
+                    android:text="@string/given_name"
+                    android:layout_marginTop="@dimen/_26sdp"
+                    android:fontFamily="@font/cooper_light"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvErrorSurname" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etGivenName"
+                    style="@style/editTextStyle"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+
+                    android:layout_marginTop="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvGivename" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvErrorGivenName"
+                    style="@style/tvErrorStyle"
+                    android:text="@string/please_enter_given_name"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etGivenName" />
+
+                <View
+                    android:id="@+id/view1"
+                    style="@style/line_dashed_advance_filter_style"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginTop="@dimen/_26sdp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvErrorGivenName" />
+
+                <TextView
+                    android:id="@+id/txtContact"
+                    style="@style/tvTitleStyle"
+                    android:text="@string/contact"
+                    android:layout_marginTop="@dimen/_26sdp"
+                    android:fontFamily="@font/cooper_light"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view1" />
+
+                <TextView
+                    android:id="@+id/txtPhoneNumber"
+                    style="@style/tvTitleStyle"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/phone_number"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtContact" />
+
+                <TextView
+                    android:id="@+id/txtMobile"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="0dp"
+                    android:layout_marginTop="@dimen/_1sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPhoneNumber" />
+
+                <TextView
+                    android:id="@+id/txtMobileChnage"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/_1sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:onClick="onClick"
+                    android:text="@string/change"
+                    android:textColor="@color/_009AFA"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPhoneNumber" />
+
+                <TextView
+                    android:id="@+id/txtEmailid"
+                    style="@style/tvTitleStyle"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/email"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtMobile" />
+
+                <TextView
+                    android:id="@+id/txtEmail"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/_1sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtEmailid" />
+
+                <TextView
+                    android:id="@+id/txtEmailChnage"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/_1sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:onClick="onClick"
+                    android:text="@string/change"
+                    android:textColor="@color/_009AFA"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtEmailid" />
+
+                <View
+                    android:id="@+id/view2"
+                    style="@style/line_dashed_advance_filter_style"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:layout_marginStart="@dimen/left_right_margin"
+                    android:layout_marginEnd="@dimen/left_right_margin"
+                    android:layout_marginTop="@dimen/_26sdp"
+                    app:layout_constraintTop_toBottomOf="@+id/txtEmailChnage" />
+
+
+                <TextView
+                    android:id="@+id/txtSAccount"
+                    style="@style/tvTitleStyle"
+                    android:fontFamily="@font/cooper_light"
+                    android:text="@string/social_accounts"
+                    android:textColor="@color/black"
+                    android:layout_marginTop="@dimen/_26sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view2" />
+
+
+                <ImageView
+                    android:id="@+id/txtFacebook"
+                    android:layout_width="@dimen/_35sdp"
+                    android:layout_height="@dimen/_35sdp"
+                    android:layout_marginStart="@dimen/_15sdp"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:src="@drawable/icon_fb"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtSAccount" />
+
+                <TextView
+                    android:id="@+id/txtFb"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/mabry_pro"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:text="@string/facebook"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintStart_toEndOf="@+id/txtFacebook"
+                    app:layout_constraintTop_toBottomOf="@+id/txtSAccount" />
+
+                <TextView
+                    android:id="@+id/txtFbConnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/mabry_pro"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:text="@string/not_Connected"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_10sdp"
+                    app:layout_constraintStart_toEndOf="@+id/txtFacebook"
+                    app:layout_constraintTop_toBottomOf="@+id/txtFb" />
+
+                <TextView
+                    android:id="@+id/txtFbChnage"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/_25sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:text="@string/disconnect"
+                    android:textColor="@color/_009AFA"
+                    android:textSize="@dimen/_14sdp"
+                    android:onClick="onClick"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtSAccount" />
+
+
+                <ImageView
+                    android:id="@+id/txtGoogleView"
+                    android:layout_width="@dimen/_35sdp"
+                    android:layout_height="@dimen/_35sdp"
+                    android:layout_marginStart="@dimen/_15sdp"
+                    android:layout_marginTop="@dimen/_35sdp"
+                    android:src="@drawable/icon_google"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtFbConnect" />
+
+                <TextView
+                    android:id="@+id/txt_Google"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/mabry_pro"
+                    android:layout_marginTop="@dimen/_35sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:text="@string/google"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintStart_toEndOf="@+id/txtGoogleView"
+                    app:layout_constraintTop_toBottomOf="@+id/txtFbConnect" />
+
+                <TextView
+                    android:id="@+id/txtGoogleConnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/mabry_pro"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:text="@string/not_Connected"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_10sdp"
+                    app:layout_constraintStart_toEndOf="@+id/txtGoogleView"
+                    app:layout_constraintTop_toBottomOf="@+id/txt_Google" />
+
+                <TextView
+                    android:id="@+id/txtGoogleChnage"
+                    style="@style/tvTitleStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/_45sdp"
+                    android:fontFamily="@font/mabry_pro"
+                    android:onClick="onClick"
+                    android:text="@string/disconnect"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtFbConnect" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </ScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

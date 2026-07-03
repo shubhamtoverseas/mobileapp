@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="item"
+            type="ai.maidmatch.models.RolesResponse" />
+        <import type="ai.maidmatch.object.Constants" />
+        <import type="android.view.View" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/containerMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:onClick="@{(view) -> itemClickListener.onItemClick(view, item)}">
+
+        <TextView
+            android:id="@+id/txtmarried"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@{item.select?@drawable/drawable_bg_primary_round_20dp:null}"
+            android:fontFamily="@font/mabry_pro"
+            android:layout_margin="@dimen/_1sdp"
+            android:letterSpacing="0.01"
+            android:text="@{item.name}"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@{item.select?@color/black:@color/_898989}"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

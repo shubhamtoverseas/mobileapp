@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/layout_toolbar_grey" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/toolBar">
+
+            <TextView
+                android:id="@+id/textView"
+                style="@style/tvTitleStyleCooperLight"
+                android:text="@string/need_helper_to_start"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:lineSpacingExtra="@dimen/dimen_5dp"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cvAsSoon"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_88dp"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginTop="@dimen/margin_top_content_inner"
+                android:layout_marginEnd="@dimen/left_right_margin"
+                android:onClick="onClick"
+                android:outlineSpotShadowColor="@color/dark_shadow_color"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/dimen_10dp"
+                app:cardElevation="@dimen/card_elevation"
+                app:cardUseCompatPadding="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textView"
+                app:rippleColor="@color/transparent"
+                app:strokeColor="@color/_EAEAEA"
+                app:strokeWidth="@dimen/_1sdp">
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvAsSoonAsPossible"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/cooper_light"
+                    android:gravity="center"
+                    android:text="@string/as_soon_as_possible"
+                    android:textColor="@color/_898989"
+                    android:textSize="@dimen/_18sdp"
+                    android:textStyle="normal" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cvStartDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/left_right_margin"
+                android:layout_marginTop="@dimen/margin_top_content_inner"
+                android:layout_marginEnd="@dimen/left_right_margin"
+                android:elevation="@dimen/_100sdp"
+                android:onClick="onClick"
+                android:orientation="vertical"
+                android:outlineSpotShadowColor="@color/dark_shadow_color"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/dimen_10dp"
+                app:cardElevation="@dimen/card_elevation"
+                app:cardUseCompatPadding="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cvAsSoon"
+                app:rippleColor="@color/transparent"
+                app:strokeColor="@color/_009AFA"
+                app:strokeWidth="@dimen/_2sdp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clStartDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:paddingStart="@dimen/dimen_20dp"
+                    android:paddingTop="@dimen/dimen_23dp"
+                    android:paddingEnd="@dimen/dimen_20dp"
+                    android:paddingBottom="@dimen/dimen_24dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvStartDateTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:fontFamily="@font/cooper_light"
+                        android:gravity="center"
+                        android:text="@string/expected_start_date"
+                        android:textColor="@color/_898989"
+                        android:textSize="@dimen/_18sdp"
+                        android:textStyle="normal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/tvStartDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_45sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/editext_bg_default"
+                        android:clickable="false"
+                        android:drawableEnd="@drawable/ic_interview_icon"
+                        android:focusable="false"
+                        android:fontFamily="@font/mabry_pro"
+                        android:gravity="center|start"
+                        android:hint="@string/date_n_time"
+                        android:longClickable="false"
+                        android:paddingStart="@dimen/left_right_margin"
+                        android:paddingEnd="@dimen/dimen_8dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/_898989"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStartDateTitle" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <!--<include
+                android:id="@+id/layoutFlexible"
+                layout="@layout/layout_selection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                />-->
+
+
+            <include
+                android:id="@+id/layoutNext"
+                layout="@layout/layout_button_next"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </RelativeLayout>
+</layout>
+

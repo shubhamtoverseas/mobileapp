@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="ai.maidmatch.models.DateItem" />
+
+        <variable
+            name="itemClickListener"
+            type="ai.maidmatch.interfaces.OnItemClickListener" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_2sdp"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:onClick="@{(view)-> itemClickListener.onItemClick(view,item)}"
+        app:cardBackgroundColor="@{item.select ? @color/_99FFE9C8 : @color/white}"
+        app:cardCornerRadius="@dimen/dimen_13dp"
+        app:cardElevation="@dimen/dimen_0dp"
+        app:rippleColor="@android:color/transparent"
+        app:strokeColor="@{item.select ? @color/_FBBF2A : @color/_DADADA}"
+        app:strokeWidth="@dimen/dimen_2dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="@dimen/_16sdp"
+            android:fontFamily="@font/cooper_medium"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="@{item.showInterviewDateFilter()}"
+            android:textColor="@{item.select ? @color/black : @color/_8e8e93}"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="normal" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>
